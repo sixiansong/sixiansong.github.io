@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Sales Report Automation at Pfizer China — Sixian Song</title>
+  <meta name="description" content="An HTML tool that produces the daily sales tracking report for sales leadership in a few minutes instead of about 2 hours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">Pfizer (China) &middot; Business Analyst Intern &middot; May to Aug 2026</p>
+        <h1>Daily Sales Report Automation at Pfizer China</h1>
+        <p class="lead prose">An HTML tool that produces the daily sales tracking report for sales leadership in a few minutes, instead of about 2 hours by hand.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Automation</li>
+          <li>Reporting</li>
+          <li>Pharma</li>
+        </ul>
+        <p class="note">All figures and files shown on this page are simulated, with the same columns as the real exports. No real sales data is shown. The images are stills from a short demo video I made with simulated files.</p>
+      </section>
+
+      <section aria-labelledby="problem-title">
+        <h2 id="problem-title">The problem</h2>
+        <div class="prose">
+          <p>I was a Business Analyst Intern in the Lung Cancer &amp; Rare Disease Business Unit at Pfizer (China). Every working day, sales leadership gets a daily tracking report on two oncology products, Lorbrena and Cejemly, against the month&rsquo;s target, for the whole franchise, 3 sales groups and 12 regions. The report is one slide deck per product, 16 pages each, with two charts on every page.</p>
+        </div>
+        <figure>
+          <img src="../images/pfizer-daily-report/01-background.webp" width="1456" height="820" alt="A title slide from the demo: sales leadership at Pfizer China gets a daily tracking report every working day, for two products, Lorbrena and Cejemly, across the whole franchise, 3 sales groups and 12 regions, as one slide deck per product with 16 pages each." loading="lazy">
+          <figcaption>The background: a daily tracking report on two oncology products, Lorbrena and Cejemly.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>By hand, this meant exporting the sales data, building pivot tables in Excel and copying each region&rsquo;s running totals into think-cell charts in PowerPoint. That took about 2 hours every working day. At the start of each month, rebuilding the targets and quarterly averages by region took about 2 days.</p>
+        </div>
+        <figure>
+          <img src="../images/pfizer-daily-report/02-by-hand-pivot.webp" width="1456" height="820" alt="An Excel sheet of simulated sales rows, with the Insert tab open and the cursor on the PivotTable button. A label reads: by hand, Insert, PivotTable, on a new sheet." loading="lazy">
+          <figcaption>The old manual step: building a pivot table in Excel from the sales export.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="built-title">
+        <h2 id="built-title">What I built</h2>
+        <div class="prose">
+          <p>I built an HTML tool with AI coding assistants (Codex, then Claude). It takes today&rsquo;s sales export, the monthly targets and the sales history, and generates every page in the same layout as the old PowerPoint deck.</p>
+        </div>
+        <figure>
+          <img src="../images/pfizer-daily-report/04-the-tool.webp" width="1456" height="820" alt="A slide from the demo that introduces the real tool: today&rsquo;s sales, targets and history go in, and the report is generated. The files are simulated, with the same columns as the real exports." loading="lazy">
+          <figcaption>The tool: today&rsquo;s sales, the monthly targets and the sales history go in, and the report is generated.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/pfizer-daily-report/05-generated-report.webp" width="1456" height="820" alt="A generated report page showing two line charts, cumulative attainment by month and cumulative units by month, for the Lorbrena franchise. The page keeps the layout of the old PowerPoint deck." loading="lazy">
+          <figcaption>A generated report page, in the layout of the old PowerPoint deck.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>The tool also builds a check table, so the numbers can be compared against the sales system before the report is sent. It exports a PDF and an Excel file that match the old manual version.</p>
+        </div>
+        <figure>
+          <img src="../images/pfizer-daily-report/06-check-table.webp" width="1456" height="820" alt="The check table: one row for the Lorbrena total, three sales groups and the regions, with sales to date, target, attainment against target and packs. Figures are simulated and partly masked." loading="lazy">
+          <figcaption>The check table, used to compare against the sales system before the report is sent.</figcaption>
+        </figure>
+        <div class="prose">
+          <ul class="bullets">
+            <li>I added a &ldquo;freeze daily data&rdquo; snapshot, because the sales system updates at 1 pm and late entries change earlier days&rsquo; numbers.</li>
+            <li>I maintain the mapping of regions to regional managers when regions merge or split.</li>
+            <li>I made the changes my manager asked for.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">The result</h2>
+        <div class="prose">
+          <p>The daily report now takes a few minutes instead of about 2 hours each working day. At the start of the month, the new files go straight in. By my estimate, this gives back about 50 hours a month. My manager uses the report every morning.</p>
+        </div>
+        <figure>
+          <img src="../images/pfizer-daily-report/07-result.webp" width="1456" height="820" alt="Before and after. Every working day: about 2 hours before, a few minutes after. Start of every month: about 2 days before, no extra work after, because the files go straight in. A note says all figures in the demo are simulated." loading="lazy">
+          <figcaption>Before and after: about 2 hours a day became a few minutes, and about 2 days at the start of each month became no extra work.</figcaption>
+        </figure>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="dtp-weekly-report.html">Lorbrena DTP Weekly Report Automation</a></li>
+          <li><a href="novel-library-extension.html">Baihua Novel Library, a Chrome Extension</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
