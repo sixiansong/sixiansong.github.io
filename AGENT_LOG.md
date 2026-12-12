@@ -38,3 +38,34 @@ Set up the project and build version 1 of my portfolio website, with the About c
 - The first screenshots included the sticky section bar in the middle of the picture. It was hidden for the final screenshots, and the Explore screenshot was cropped to the filters, map and key numbers.
 - The README of the College-Town Home Sales repository says the numbers were checked independently; the word "pandas" appears in that repository's `AGENT_LOG.md`, not in its README. The page uses the wording from the prompt.
 - Added space between the Skills and Languages headings in the About section.
+
+## 2026-12-12 — Round 2: three new work items and housekeeping
+
+**Asked**
+
+Start from the latest `main` on a new branch, and do the following. Summary of the prompt:
+
+0. Housekeeping: delete the `v/` folder, keep test screenshots outside the repository and add that rule to `AGENTS.md`, and merge `origin/assets-round-2` (screenshots I prepared) into the branch so the history shows where the images came from. All sales figures in the Pfizer and DTP images are simulated, and the novel library images use sample books.
+1. College-Town Home Sales page: replace the two Explore screenshots that have no street map with `explore-map-live.webp`, optionally use the other live-site images, delete unused images, and remove the caption about missing map tiles.
+2. New work item, `work/pfizer-daily-sales-report.html`: Daily Sales Report Automation at Pfizer China, from the facts I gave (the problem, what I built, the result), with a clear note near the top that all figures and files are simulated, and captions for the six images.
+3. New work item, `work/dtp-weekly-report.html`: Lorbrena DTP Weekly Report Automation, from the facts I gave, with the two screenshots of the original tool (version r21) run again on simulated input files.
+4. New work item, `work/novel-library-extension.html`: Baihua Novel Library, a Chrome Extension, from the facts I gave, with the two sample-book screenshots.
+5. Home page: add the three new items as cards after College-Town Home Sales, in the given order, each with an image, a one-line description and two or three tags.
+6. Checks before the pull request: every page at 375, 768 and 1280 px, no sideways scrolling, no console errors, every link and image working, phone menu working; proofread the new pages and check each number against the facts; do not commit the screenshots.
+
+**Agent produced**
+
+- Branch `claude/round-2-work-items` from the latest `main`, with `origin/assets-round-2` merged in (its commit is in the history).
+- Removed the `v/` folder. The folder had been committed by mistake in round 1. Added the rule to `AGENTS.md` that test screenshots stay outside the repository.
+- College-Town Home Sales page: now uses the three live-site images (`top-live.webp`, `q4-chart-live.webp`, `explore-map-live.webp`). The four older screenshots were deleted, and the caption about the missing street map was removed. The 375 px screenshot was dropped along with the old Explore images.
+- Three new work pages, each with a "More work" list that links to the other pages. The Pfizer page and the DTP page both state near the top that the data is simulated; the novel library page states that the books are samples.
+- Home page: three new cards in the requested order. Card images are cropped to one shape (16:9) so the cards line up.
+- New styles in `css/site.css` for the notes, bullet lists, "More work" lists and uniform card images.
+
+**Checked or changed**
+
+- All five pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every internal link and anchor resolves, every image loads with alt text, width and height, and all text is `#111` or the green link color. The phone menu opens, and closes with the button, the Escape key and after a link is chosen. The test screenshots were saved outside the repository.
+- I read the text of the three new pages again and compared every number with the facts in the prompt (2 hours, 2 days, about 50 hours a month, 3 sales groups, 12 regions, 16 pages, 17 slides, 24 days, 1 pm, 15 MB). I changed British spellings to American spellings to match the rest of the site, and removed a sentence from a DTP caption that was not in the facts (about the export buttons being off).
+- The image `01-background.webp` says "sales operations intern", while the page says Business Analyst Intern, as in the facts. The image was not changed. It should be checked and, if needed, replaced.
+- Image `06-check-table.webp` names the sales system "Spider". The page calls it "the sales system", as in the facts.
+- The Chinese text in the DTP tool's run-flow steps is part of the real interface, so the page does not call the interface fully English.
