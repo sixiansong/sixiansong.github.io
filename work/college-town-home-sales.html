@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College-Town Home Sales: A Data Report Website — Sixian Song</title>
+  <meta name="description" content="A report website that answers ten questions about 35,442 home sales in 18 college-town cities and 11 campus areas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">My Website Project Part 2 &middot; BDI 475 / ACCY 593 &middot; Fall 2026</p>
+        <h1>College-Town Home Sales: A Data Report Website</h1>
+        <p class="lead prose">A report website that answers ten questions about 35,442 home sales in 18 college-town cities and 11 campus areas, with an interactive Explore section, two insights, and a data and methods section. Every number is computed in the browser from the CSV.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Data analysis</li>
+          <li>Web</li>
+          <li>Coding agent</li>
+        </ul>
+        <ul class="link-row">
+          <li><a href="https://sixiansong.github.io/accy593-campustown-home-sales-site/" rel="noopener">Open the live site</a></li>
+          <li><a href="https://github.com/sixiansong/accy593-campustown-home-sales-site" rel="noopener">View the repository on GitHub</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="did-title">
+        <h2 id="did-title">What I did</h2>
+        <div class="prose">
+          <p>This was the final project for BDI 475 / ACCY 593 at the University of Illinois, Fall 2026. I directed a coding agent (Claude Code on the web) through the build in rounds, and checked the numbers against an independent pandas calculation. The repository&rsquo;s README describes how the site was built and checked.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="findings-title">
+        <h2 id="findings-title">Headline findings</h2>
+        <div class="prose">
+          <p>These answers use the site&rsquo;s default settings.</p>
+          <ul class="findings">
+            <li><b>Q1:</b> Davis, CA has the highest median sale price, $889,000, from 941 valid sales.</li>
+            <li><b>Q3:</b> 3 cities change rank when the price rule is applied. Athens, GA moves from 9 to 11, Madison, WI from 10 to 9, and State College, PA from 11 to 10.</li>
+            <li><b>Q4:</b> University of Illinois Urbana-Champaign had the largest increase in median sale price from 2024 to 2025, +7.6%. University of California, Davis (&minus;1.7%) and The University of North Carolina at Chapel Hill (&minus;4.6%) had decreases.</li>
+            <li><b>Q5:</b> University of Georgia is the slowest campus area, with a median of 27.0 days on market. Four campus areas tie for the fastest at 7.0 days: University of Illinois Urbana-Champaign, University of Michigan, University of Virginia and University of Wisconsin-Madison.</li>
+            <li><b>Q6:</b> University of Illinois Urbana-Champaign has the highest total annual tax as a percent of sale price, at 1.9%. Purdue University has the lowest, at 0.6%.</li>
+            <li><b>Q10:</b> for University of Illinois Urbana-Champaign, at $400,000 or less with at least 3 bedrooms, the median distance to campus is 2.8 miles, from 2,601 sales.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="rule-title">
+        <h2 id="rule-title">The price rule</h2>
+        <div class="prose">
+          <p>A valid price is a sale price from $10,000 to $5,000,000, inclusive. There are 40 sales under $10,000 and 31 sales over $5,000,000, which leaves 35,371 valid sales.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="shots-title">
+        <h2 id="shots-title">Screenshots</h2>
+        <figure>
+          <img src="../images/college-town-home-sales/desktop-top.webp" width="1280" height="800" alt="Top of the report website on a desktop screen: the title, a short introduction, a section menu and the first chart, which shows the median sale price of every city with Davis, CA highest at $889,000." loading="lazy">
+          <figcaption>The top of the page, with the introduction and the first chart.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/college-town-home-sales/desktop-chart.webp" width="928" height="1634" alt="The Q4 section on a desktop screen: a bar chart of the percent change in median sale price from 2024 to 2025 for each campus area, with a table of the same figures below it." loading="lazy">
+          <figcaption>A chart section (Q4): a chart and a table for the same question.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/college-town-home-sales/desktop-explore-map.webp" width="928" height="1730" alt="The Explore the sales section on a desktop screen: filters for campus area, city, year, bedrooms, price range, living area and home features, a map with a circle for each city, and four key numbers below it." loading="lazy">
+          <figcaption>The Explore section: filters, a map where circle size shows the number of matching sales, and key numbers. The street map background is not shown in this screenshot.</figcaption>
+        </figure>
+        <figure class="shot-phone">
+          <img src="../images/college-town-home-sales/phone-explore-map.webp" width="694" height="1900" alt="The Explore the sales section on a phone screen: a Show all cities button, the map with a circle for each city, and key numbers stacked in one column." loading="lazy">
+          <figcaption>The same Explore section at phone width (375 px).</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools</h2>
+        <div class="prose">
+          <p>Plain HTML, CSS and JavaScript; Leaflet 1.9.4 with OpenStreetMap tiles for the map; GitHub Pages for publishing.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="credits-title">
+        <h2 id="credits-title">Credits</h2>
+        <div class="prose">
+          <p class="credit">Dataset: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+          <p>The map uses <a href="https://leafletjs.com/" rel="noopener">Leaflet</a> and map data from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors.</p>
+        </div>
+      </section>
+
+      <section>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
