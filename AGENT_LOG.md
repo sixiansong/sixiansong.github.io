@@ -68,4 +68,11 @@ Start from the latest `main` on a new branch, and do the following. Summary of t
 - I read the text of the three new pages again and compared every number with the facts in the prompt (2 hours, 2 days, about 50 hours a month, 3 sales groups, 12 regions, 16 pages, 17 slides, 24 days, 1 pm, 15 MB). I changed British spellings to American spellings to match the rest of the site, and removed a sentence from a DTP caption that was not in the facts (about the export buttons being off).
 - The image `01-background.webp` says "sales operations intern", while the page says Business Analyst Intern, as in the facts. The image was not changed. It should be checked and, if needed, replaced.
 - Image `06-check-table.webp` names the sales system "Spider". The page calls it "the sales system", as in the facts.
-- The Chinese text in the DTP tool's run-flow steps is part of the real interface, so the page does not call the interface fully English.
+- The first DTP screenshots showed a few Chinese labels in the tool's run-flow steps, so the page did not call the interface fully English (see the follow-up below).
+
+**Follow-up in the same round**
+
+- I pushed a new commit (`8cee83e`) to `assets-round-2` that replaces four images with English versions under the same file names (two for the DTP page, two for the novel library page). The agent merged `origin/assets-round-2` again to use them.
+- Novel library page: the note about the interface now sits next to the screenshots: "Screenshots show the interface translated into English, with sample book titles. The original interface is in Chinese." The Chinese name appears once, next to the English name, and the image descriptions were updated for the English interface.
+- DTP page: the screenshot note now says that a few labels that the tool shows only in Chinese were translated into English for these screenshots.
+- Home page: the alt text of the novel library card was updated. All pages were checked again at 375, 768 and 1280 px with no problems.
