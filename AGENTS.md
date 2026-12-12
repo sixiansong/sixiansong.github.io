@@ -23,3 +23,4 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 - Work in small steps with small commits and clear messages.
 - Add an entry to `AGENT_LOG.md` every round.
 - Open a pull request into `main` at the end of each round.
+- Keep test screenshots and other scratch files outside the repository (for example in `/tmp`). Commit only images that the site uses.

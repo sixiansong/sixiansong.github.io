@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorbrena DTP Weekly Report Automation — Sixian Song</title>
+  <meta name="description" content="An offline application that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">Pfizer (China) internship &middot; May to Aug 2026</p>
+        <h1>Lorbrena DTP Weekly Report Automation</h1>
+        <p class="lead prose">An offline application that turns two weekly workbooks into the Lorbrena DTP report, with quality checks before anything is exported.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Automation</li>
+          <li>Reporting</li>
+          <li>Pharma</li>
+        </ul>
+        <p class="note">The screenshots show the original tool (version r21, August 2026), run again in December 2026 on simulated input files with made-up numbers in arbitrary units. A few labels that the tool shows only in Chinese were translated into English for these screenshots. The 17-slide deck itself is not shown, because its template contains internal company data.</p>
+      </section>
+
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">About the tool</h2>
+        <div class="prose">
+          <p>This was my second tool during the same Pfizer (China) internship, built with Codex. DTP (Direct to Patient) is the specialty-pharmacy channel; TTH is total sales to hospitals and pharmacies. The DTP report is reviewed weekly.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="does-title">
+        <h2 id="does-title">What it does</h2>
+        <div class="prose">
+          <p>The tool is an offline local application. The analyst loads one BAI DTP workbook and one TTH history workbook. The tool then detects:</p>
+          <ul class="bullets">
+            <li>the cutoff date, the fiscal month (AP) and the time progress;</li>
+            <li>DTP and TTH totals, and DTP contribution (DTP divided by TTH);</li>
+            <li>monthly trends and the daily cumulative trend;</li>
+            <li>province results.</li>
+          </ul>
+          <p>It runs QA checks before anything is exported. It then exports the report: an Excel workbook, and a 17-slide PowerPoint deck whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
+        </div>
+        <figure>
+          <img src="../images/dtp-weekly-report/r21-inputs-recognized.webp" width="1440" height="780" alt="The DTP Sales Tracking Studio, version r21, after the two simulated workbooks are loaded. The tool shows what it recognized in each file, including the fiscal month and the cutoff day. The run summary and QA center are still empty and wait for the analysis." loading="lazy">
+          <figcaption>The two input workbooks are loaded and recognized. The run summary and QA center wait for the analysis.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/dtp-weekly-report/r21-report-generated.webp" width="1440" height="745" alt="The same screen after the report is generated. The run summary shows the DTP contribution, growth against a baseline and growth against the previous fiscal month, the QA center lists checks that passed, and the export buttons are available." loading="lazy">
+          <figcaption>After the report is generated: the run summary, the QA checks and the export buttons.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="rule-title">
+        <h2 id="rule-title">The key rule</h2>
+        <div class="prose">
+          <p>A month in progress is compared with the same number of days in earlier periods (for example, the first 24 days of each month), against the previous months and quarterly averages. This way, a partial month is not read as a drop in sales.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="delivered-title">
+        <h2 id="delivered-title">How it was delivered</h2>
+        <div class="prose">
+          <p>I built the tool on my Mac first, then packaged it as a Windows executable so the company&rsquo;s Windows laptops could run it without Python. The team used it.</p>
+        </div>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="pfizer-daily-sales-report.html">Daily Sales Report Automation at Pfizer China</a></li>
+          <li><a href="novel-library-extension.html">Baihua Novel Library, a Chrome Extension</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
