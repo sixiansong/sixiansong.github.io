@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baihua Novel Library, a Chrome Extension — Sixian Song</title>
+  <meta name="description" content="A personal Chrome extension that saves novels from Douban group posts to a private local library.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">Personal project &middot; Chrome extension (Manifest V3)</p>
+        <h1>Baihua Novel Library, a Chrome Extension</h1>
+        <p class="lead prose">A personal Chrome extension for my own reading. It saves novels from posts in a Douban group to a private library that stays in the browser.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Chrome extension</li>
+          <li>Design</li>
+          <li>Coding agent</li>
+        </ul>
+        <p class="note">The screenshots use sample book titles. The interface is in Chinese; the extension&rsquo;s name is <span lang="zh-Hans">百花组小说书库</span> (Baihua Novel Library).</p>
+      </section>
+
+      <section aria-labelledby="what-title">
+        <h2 id="what-title">What it does</h2>
+        <div class="prose">
+          <p>I designed the extension and built it with an AI coding agent (Codex), in plain HTML, CSS and JavaScript.</p>
+          <p>On a post in the Douban group <span lang="zh-Hans">百花组</span> (Baihua), I select a novel&rsquo;s title and click the extension icon. It saves the title, the post&rsquo;s title and its link to a local library. Each book has:</p>
+          <ul class="bullets">
+            <li>a status: Want to read, Reading, Finished or Dropped;</li>
+            <li>dated short notes;</li>
+            <li>saved images of passages.</li>
+          </ul>
+          <p>Right-clicking an image on the page can save it to the library on its own, or as a new book named after the post. A backup can be exported and imported as a ZIP file.</p>
+        </div>
+        <figure>
+          <img src="../images/novel-library-extension/library-shelf.webp" width="1440" height="900" alt="The library in Chinese, with sample book titles. A list of statuses on the left shows Want to read, Reading, Finished and Dropped with counts, and the shelf shows each book as a soft-coloured cover with its title, grouped by status." loading="lazy">
+          <figcaption>The library: the status list on the left (Want to read, Reading, Finished, Dropped) and the shelf of covers. The books are samples.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/novel-library-extension/library-book-detail.webp" width="1440" height="900" alt="A book&rsquo;s details in the three-part layout: the status list, the shelf, and on the right the book&rsquo;s cover, title, status buttons, the saved link to the post, and a dated reading note. The book is a sample." loading="lazy">
+          <figcaption>A book&rsquo;s details on the right: its status, the link to the post and a dated note. The book is a sample.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy by design</h2>
+        <div class="prose">
+          <p>Everything stays in the browser. Text is kept in the extension&rsquo;s local storage and images in IndexedDB (up to 15 MB each). There is no server, no network API, no page scanning and no upload.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="design-title">
+        <h2 id="design-title">Design</h2>
+        <div class="prose">
+          <p>Every book has the same cover template: a soft colour, the title and a short line. The layout has three parts: a status list, the shelf, and the book&rsquo;s details on the right. It uses a green accent colour and few boxes or labels. It was inspired by Bear and Apple Books, without copying them.</p>
+          <p>The same code can also be packaged for Safari with Apple&rsquo;s Safari Web Extension packager in Xcode.</p>
+        </div>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="pfizer-daily-sales-report.html">Daily Sales Report Automation at Pfizer China</a></li>
+          <li><a href="dtp-weekly-report.html">Lorbrena DTP Weekly Report Automation</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
