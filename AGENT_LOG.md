@@ -299,3 +299,22 @@ Start from the latest `main` on a new branch and merge `assets-round-12` (the DT
 - The video was tested through a server that supports range requests: at all three widths it loads its metadata (57.7 s), keeps a 16:9 shape (335 × 188, 728 × 410 and 984 × 554 px), and plays. The poster shows before play and the download link works.
 - The test screenshots were kept outside the repository.
 - Google Fonts cannot be reached from this environment, so the light and italic Inter files could not be loaded here; the captions were checked with the fallback font.
+
+## 2026-12-13 — Round 13: demo video on the daily report page
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `assets-round-13` (it adds `videos/daily-sales-report-demo.mp4`, 4 min 34 s with voice, 27 MB, and `images/pfizer-daily-report/video-poster.webp`). On `work/pfizer-daily-sales-report.html`: replace the note box with the given text; add a "Watch the demo" section between the note box and "The problem" using the same video block as on the DTP page, with the given caption and the download link "Download the video (MP4, 27 MB)"; change nothing else. Keep the version query at `?v=13` unless CSS or JS changes. Check the page at 375, 768 and 1280 px (the video loads and plays with sound controls, no sideways scrolling, no console errors), keep test screenshots outside the repository, add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html`: the new note box text and the "Watch the demo" section with the existing video block (poster `video-poster.webp`, width 1920 and height 1080, the given caption and download link). Nothing else on the page changed. No CSS or JavaScript file changed, so the version query stays at `?v=13`.
+- The merged branch added the video and the poster image.
+
+**Checked or changed**
+
+- The video file is 27,126,503 bytes, so "27 MB" is correct. It has an H.264 video track at 1920 x 1080 and an AAC audio track, and it is 274 seconds long.
+- At 375, 768 and 1280 px the video loads its metadata, keeps a 16:9 shape, has an audio track, is not muted, shows the browser's controls including the volume control, and plays.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px all text and images share the same edges.
+- My page check first reported one image as not loaded on this page at 768 and 1280 px. The cause was the test, not the page: it scrolled back to the top before the last lazy-loaded images had finished loading. With a short pause at the bottom of the page, all images load at all three widths. I changed the test script to pause, and the test screenshots were kept outside the repository.
+- The 27 MB video downloads only when a visitor presses play or the download link (the page loads just the video's metadata first).
