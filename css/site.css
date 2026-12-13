@@ -366,14 +366,12 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .rs-tier-1 { background: var(--accent); border-color: var(--accent); color: #fff; }
 .rs-tier-2 { background: var(--leaf); border-color: var(--leaf); }
 
-/* Light palettes for the vaccine and Schneider pages.
-   Cyan: ice-water. Mint: celadon. Only the components change color; page text, headings, header and footer keep the site style. */
-.pal-vaccine, .pal-schneider {
-  --cy-light: #D9EEF2; --cy-aux: #8FC8D4; --cy-accent: #4FA8BC; --cy-text: #2E4A52; --cy-panel: #EEF7F9;
-  --mi-light: #D8EFE2; --mi-aux: #A8D8BE; --mi-accent: #6FBF9A; --mi-text: #2C4A3E; --mi-panel: #EEF8F2;
-}
+/* Light palettes: the vaccine page uses only the ice-water cyan palette and the Schneider page only the celadon mint palette.
+   Only the components change color; page text, headings, header and footer keep the site style. */
+.pal-vaccine { --cy-light: #D9EEF2; --cy-aux: #8FC8D4; --cy-accent: #4FA8BC; --cy-text: #2E4A52; --cy-panel: #EEF7F9; }
+.pal-schneider { --mi-light: #D8EFE2; --mi-aux: #A8D8BE; --mi-accent: #6FBF9A; --mi-text: #2C4A3E; --mi-panel: #EEF8F2; }
 
-/* Vaccine page: cyan is the main palette, mint the second */
+/* Vaccine page (cyan only) */
 .pal-vaccine .vm-app { color: var(--cy-text); }
 .pal-vaccine .vm-app :focus-visible { outline-color: var(--cy-text); }
 .pal-vaccine .model-steps li { background: var(--cy-light); border-color: var(--cy-aux); color: var(--cy-text); }
@@ -392,12 +390,15 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .pal-vaccine .vm-tiles { background: var(--cy-panel); border-radius: 0.75rem; padding: 1.25rem; }
 .pal-vaccine .vm-legend { color: var(--cy-text); }
 .pal-vaccine .vm-swatch { border: 0; border-radius: 0.2rem; }
-.pal-vaccine .vm-swatch.c1 { background: var(--mi-aux); }
+.pal-vaccine .vm-swatch.c1 { background: var(--cy-accent); }
 .pal-vaccine .vm-swatch.c2 { background: var(--cy-aux); }
+.pal-vaccine .vm-swatch.c-2024 { background: var(--cy-light); border: 1px solid var(--cy-aux); }
 .pal-vaccine .vm-tag-key { background: var(--cy-light); border-color: var(--cy-aux); color: var(--cy-text); }
 .pal-vaccine .vm-chart svg text { fill: var(--cy-text); }
-.pal-vaccine .vm-chart .vm-c1 { fill: var(--mi-aux); stroke: #fff; stroke-width: 1.5; }
+.pal-vaccine .vm-chart .vm-c1 { fill: var(--cy-accent); stroke: #fff; stroke-width: 1.5; }
 .pal-vaccine .vm-chart .vm-c2 { fill: var(--cy-aux); stroke: #fff; stroke-width: 1.5; }
+.pal-vaccine #vm-chart2 .vm-c1 { fill: var(--cy-light); stroke: var(--cy-aux); stroke-width: 1; }
+.pal-vaccine #vm-chart2 .vm-c2 { stroke: none; }
 .pal-vaccine .vm-chart .vm-axis { stroke: var(--cy-aux); stroke-width: 1.5; }
 .pal-vaccine .vm-chart .vm-grid { stroke: var(--cy-light); stroke-width: 1; }
 .pal-vaccine .vm-chart .vm-tagbox { fill: var(--cy-light); stroke: var(--cy-aux); stroke-width: 1; }
@@ -405,27 +406,24 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .pal-vaccine .vtable thead th { border-bottom-color: var(--cy-aux); }
 .pal-vaccine .vtable .vm-total:first-of-type th, .pal-vaccine .vtable .vm-total:first-of-type td { border-top-color: var(--cy-aux); }
 
-/* Schneider page: mint is the main palette, cyan the second */
-.pal-schneider .rs-card, .pal-schneider .rs-stage, .pal-schneider .rs-step, .pal-schneider .rs-tier, .pal-schneider .rs-callout, .pal-schneider .rs-timeline, .pal-schneider .rs-stat, .pal-schneider .chart { color: var(--mi-text); }
+/* Schneider page (mint only). rs-tint = light mint, rs-pale = pale mint */
+.pal-schneider .rs-card, .pal-schneider .rs-stage, .pal-schneider .rs-step, .pal-schneider .rs-tier, .pal-schneider .rs-callout, .pal-schneider .rs-timeline, .pal-schneider .rs-stat, .pal-schneider .chart, .pal-schneider .chart-source { color: var(--mi-text); }
 .pal-schneider .rs-card { background: #fff; border: 1px solid var(--mi-aux); }
-.pal-schneider .rs-mint { background: var(--mi-light); border-color: var(--mi-aux); color: var(--mi-text); }
-.pal-schneider .rs-cyan { background: var(--cy-light); border-color: var(--cy-aux); color: var(--cy-text); }
+.pal-schneider .rs-tint { background: var(--mi-light); }
+.pal-schneider .rs-pale { background: var(--mi-panel); }
 .pal-schneider .rs-card-key { background: var(--mi-light); border: 2px solid var(--mi-accent); }
 .pal-schneider .rs-stage { border: 1px solid var(--mi-aux); border-top: 6px solid var(--mi-aux); }
-.pal-schneider .rs-stage.rs-cyan { border: 1px solid var(--cy-aux); border-top: 6px solid var(--cy-aux); }
+.pal-schneider .rs-stage.rs-pale { border-top-color: var(--mi-accent); }
 .pal-schneider .rs-stage:not(:last-child)::after { color: var(--mi-text); }
 .pal-schneider .rs-tag { background: #fff; border: 1px solid var(--mi-aux); color: var(--mi-text); }
 .pal-schneider .rs-meter { background: var(--mi-light); border: 1.5px solid var(--mi-aux); }
 .pal-schneider .rs-meter span, .pal-schneider .rs-card-key .rs-meter span { background: var(--mi-aux); }
-.pal-schneider .rs-cyan .rs-meter { background: var(--cy-light); border-color: var(--cy-aux); }
-.pal-schneider .rs-cyan .rs-meter span { background: var(--cy-aux); }
-.pal-schneider .rs-step { background: var(--mi-light); border-color: var(--mi-aux); }
-.pal-schneider .rs-step:nth-child(-n+2) { background: var(--cy-light); border-color: var(--cy-aux); color: var(--cy-text); }
+.pal-schneider .rs-step { background: var(--mi-light); border-color: var(--mi-accent); }
+.pal-schneider .rs-step:nth-child(-n+2) { background: var(--mi-panel); border-color: var(--mi-aux); }
 .pal-schneider .rs-tier-1 { background: var(--mi-aux); border: 1px solid var(--mi-aux); color: var(--mi-text); }
-.pal-schneider .rs-tier-2 { background: var(--cy-aux); border: 1px solid var(--cy-aux); color: var(--cy-text); }
-.pal-schneider .rs-tier-3 { background: var(--mi-light); border: 1px solid var(--mi-aux); color: var(--mi-text); }
-.pal-schneider .rs-badge { background: var(--mi-light); border: 2px solid var(--mi-aux); color: var(--mi-text); }
-.pal-schneider .rs-cyan .rs-badge { background: var(--cy-light); border-color: var(--cy-aux); color: var(--cy-text); }
+.pal-schneider .rs-tier-2 { background: var(--mi-light); border: 1px solid var(--mi-aux); color: var(--mi-text); }
+.pal-schneider .rs-tier-3 { background: var(--mi-panel); border: 1px solid var(--mi-aux); color: var(--mi-text); }
+.pal-schneider .rs-badge { background: #fff; border: 2px solid var(--mi-aux); color: var(--mi-text); }
 .pal-schneider .rs-stat { background: var(--mi-panel); border-left-color: var(--mi-accent); }
 .pal-schneider .rs-timeline { border-left-color: var(--mi-aux); }
 .pal-schneider .rs-timeline li::before { background: var(--mi-accent); }
@@ -433,6 +431,5 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .pal-schneider .rs-callout li { border-left-color: var(--mi-accent); }
 .pal-schneider .chart svg text { fill: var(--mi-text); }
 .pal-schneider .chart .bar { fill: var(--mi-aux); }
-.pal-schneider .chart .bar-forecast { fill: var(--cy-light); stroke: var(--cy-aux); }
+.pal-schneider .chart .bar-forecast { fill: var(--mi-panel); stroke: var(--mi-accent); }
 .pal-schneider .chart .axis { stroke: var(--mi-aux); }
-.pal-schneider .chart-source { color: var(--mi-text); }

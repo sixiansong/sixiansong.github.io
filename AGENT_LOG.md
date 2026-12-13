@@ -523,3 +523,20 @@ Merge `origin/assets-round-24` (three animated WebP images with stills) and use 
 - The three animations showed several distinct frames over several seconds, and with reduced motion all four images (including the save animation) load their stills.
 - The calculator numbers are unchanged (36,540 and 44,533, CAGR 3.35%) and match the Python model. Moving the growth and Class II sliders updates both charts. The Class I slider changes only the first chart, because chart 2 holds only Class II vaccines.
 - The bars in the vaccine charts have no outline, as in your color list, so they are separated by thin white lines. They are light, so their contrast against white is low; the values are written next to each bar.
+
+## 2026-12-13 — Round 25: one palette per page
+
+**Asked**
+
+The vaccine page must use only the ice-water cyan palette and the Schneider page only the celadon mint palette, with no color of the other palette on either page. Where two groups must be told apart, use different shades of the same palette. Raise the version query to 19, check both pages at 375 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- The palette variables are now scoped per page: only the cyan ones on the vaccine page and only the mint ones on the Schneider page.
+- Vaccine page: chart 1 uses `#8FC8D4` for Class II and `#4FA8BC` for Class I, and chart 2 uses `#8FC8D4` for 2030 and `#D9EEF2` with a 1 px `#8FC8D4` outline for 2024. The legends match.
+- Schneider page: the card, step, chart, tier, badge and regional-card colors follow your list of mint shades. The card classes are renamed from `rs-mint` and `rs-cyan` to `rs-tint` and `rs-pale`.
+- The version query is `?v=19` on all pages and in `AGENTS.md`.
+
+**Checked or changed**
+
+- A scan of the computed colors (text, background, border, fill, stroke) of the components found no color of the other palette on either page, and no deep or saturated green. Both pages at 375 and 1280 px have no sideways scrolling and no console errors. All nine pages passed the standard checks. The calculator numbers still match the Python model. Test screenshots were kept outside the repository.
