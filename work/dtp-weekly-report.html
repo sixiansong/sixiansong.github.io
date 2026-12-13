@@ -39,7 +39,7 @@
           <li>Reporting</li>
           <li>Pharma</li>
         </ul>
-        <p class="note">All numbers on this page are made up for this example. The video and the screenshots show the original tool (version r21, August 2026), run on example input files. In the video, the Excel, PowerPoint and think-cell windows of the manual routine are re-drawn with the same made-up numbers. The report page is re-drawn in the layout of the weekly deck with the same made-up numbers. A few labels that the tool shows only in Chinese were translated into English.</p>
+        <p class="note">All numbers on this page are made up for this example. The video and the screenshots show the original tool (version r21, August 2026), run on example input files. In the video, the Excel, PowerPoint and think-cell windows of the manual routine are re-drawn with the same made-up numbers. The report page is re-drawn in the layout of the weekly deck with the same made-up numbers. A few labels that the tool shows only in Chinese were translated into English. The pointer in the animations was added afterwards.</p>
       </section>
 
       <section aria-labelledby="about-title">
@@ -89,19 +89,32 @@
           <li>
             <p><b>Load the two weekly workbooks.</b> The tool reads the fiscal month (AP), the cutoff date and the time progress, and lists the comparison lines it can draw.</p>
           <figure>
-            <img src="../images/dtp-weekly-report/step2-loaded.webp" width="1600" height="900" alt="The DTP Sales Tracking Studio with both example workbooks loaded: the readouts show AP6, cutoff 2026-05-24, and the comparison lines." loading="lazy">
-            <figcaption>Both workbooks loaded and recognized, with AP5 picked as an extra comparison line.</figcaption>
+            <picture>
+              <source srcset="../images/dtp-weekly-report/dtp-step1-load-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/dtp-weekly-report/dtp-step1-load.webp" width="1120" height="630" alt="An animation of loading the two weekly workbooks: the tool reads the period and adds AP5 as a comparison line." loading="lazy">
+            </picture>
+            <figcaption>Loading the two weekly workbooks. The tool reads the period, and AP5 is added as a comparison line.</figcaption>
           </figure>
           </li>
           <li>
             <p><b>Generate the report.</b> Five steps run in order, and the run summary and the QA checks appear. Nothing is exported until the checks pass.</p>
           <figure>
-            <img src="../images/dtp-weekly-report/step3-generated.webp" width="1600" height="900" alt="The tool after generating the report: run flow steps all ready, the run summary with DTP contribution 34.3%, and the QA center with passed checks." loading="lazy">
-            <figcaption>After generating: the run summary, the QA checks and the export buttons.</figcaption>
+            <picture>
+              <source srcset="../images/dtp-weekly-report/dtp-step2-generate-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/dtp-weekly-report/dtp-step2-generate.webp" width="1120" height="630" alt="An animation of generating the report: the five run steps turn to Ready, then the run summary and the QA checks fill in." loading="lazy">
+            </picture>
+            <figcaption>Generating: the five steps turn to Ready, then the run summary and the QA checks fill in.</figcaption>
           </figure>
           </li>
           <li>
             <p><b>Export.</b> The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell; the deck is then saved to PDF from PowerPoint.</p>
+          <figure>
+            <picture>
+              <source srcset="../images/dtp-weekly-report/dtp-step3-export-still.webp" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/dtp-weekly-report/dtp-step3-export.webp" width="1120" height="560" alt="An animation of exporting the think-cell deck: a chart in the exported deck is still a think-cell chart, and its datasheet already holds the new numbers." loading="lazy">
+            </picture>
+            <figcaption>Exporting think-cell PPT: in the exported deck, each chart is still a think-cell chart, and its datasheet already holds the new numbers. The deck is re-drawn with made-up numbers.</figcaption>
+          </figure>
           <figure>
             <img src="../images/dtp-weekly-report/report-page-example.webp" width="1600" height="900" alt="A DTP report page with three charts: DTP share of total sales by period, monthly sales split into days 1 to 24 and 25 to 31, and daily cumulative sales against Q4 and Q1 averages and earlier months." loading="lazy">
             <figcaption>One page of the deck, re-drawn with made-up numbers: DTP contribution, the monthly trend, and the daily running total against earlier periods.</figcaption>
