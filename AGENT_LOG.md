@@ -215,3 +215,22 @@ Start from the latest `main` on a new branch. On the home page, keep the "Work" 
 - All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. The heading order has no skipped levels on any page, and each page has one h1. The test screenshots were kept outside the repository.
 - On wide screens the four internship cards wrap as three plus one, because the grid fits three cards in a row. I left this as it is.
 - Follow-up in the same round: at my request, both groups are now 2 × 2 (two cards per row) from 640 px wide upward, including at 768 and 1280 px, so neither group ends with a single card on its own row. On phones there is still one card per row. This replaced the three plus one wrap noted above. I re-ran all the checks (all nine pages at 375, 768 and 1280 px): no sideways scrolling, no console errors, links, images and the phone menu work, and the heading order has no skipped levels.
+
+## 2026-12-13 — Round 9: a third group, an even layout and a cache fix
+
+**Asked**
+
+Start from the latest `main` on a new branch. (1) Move Baihua Novel Library out of Projects into a new third group, "Personal tools" (id `personal-tools`, intro "Small tools I built for my own use."), and split the "More work" lists on every work page into the same three groups. (2) Replace the card grid with one item per row in every group: on wide screens the image on the left (about 40% of the width, the same size in every row) and the text on the right, top-aligned; on phones the image on top. (3) One consistent vertical rhythm, a larger equal space before each group heading with a thin divider above the second and third, clear space after the tags, and no grey text. (4) Add a version query to every stylesheet and script link, and note in `AGENTS.md` that it must be raised when a CSS or JS file changes. Same checks as before, then a log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `index.html`: three groups (Internship work with 4 items, Projects with 3, Personal tools with 1). The card text, images and tags are unchanged.
+- `css/site.css`: the card grid is replaced by one item per row. From 48 em (768 px) upward, the image takes 40% of the width on the left and the title, description and tags sit on the right, top-aligned. Below that, the image is on top. The gap between rows is the same in every group, each group after the first has a larger space and a thin divider above its heading, and the tags have clear space below.
+- `work/*.html`: "More work" is split into the same three groups, in the same order, without the page itself (a group with no other page is left out).
+- Cache fix: all stylesheet and script links on all nine pages now end in `?v=9` (including `js/vaccine-model.js`). `AGENTS.md` has a new rule to raise the number on every page whenever a CSS or JS file changes.
+
+**Checked or changed**
+
+- All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
+- I measured the home page at all three widths: every card image has the same size, and the space between rows inside a group is 56 px everywhere. I looked at the group transitions on a phone and on a desktop.
+- The divider is a thin light green-grey line, not text, so the no-grey-text rule is not affected.
