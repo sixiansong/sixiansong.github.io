@@ -158,3 +158,27 @@ Start from the latest `main` on a new branch and merge `origin/assets-round-5` (
 - All eight pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling (including the calculator, chart and table), no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. The Excel and CSV downloads return successfully. The test screenshots were kept outside the repository.
 - One addition beyond the listed assumptions: the Inputs sheet has an extra "volume growth adjustment" cell (default 0), so that the Excel file and the calculator have the same controls. At the default it changes nothing.
 - The external links and the Inter font could not be tested from this environment.
+
+## 2026-12-13 — Round 6: machine translation research item (the eighth and last)
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `assets-round-6` (it adds the English project poster and the card image). Summary of the prompt:
+
+- A new work item, `work/machine-translation-research.html`: Machine Translation of Financial Texts: A Research Project and Paper. The page content came from text I supplied (the agent could fix grammar and layout, but had to keep every fact, name and date exactly as written and add nothing). Chinese words go in `lang="zh"` spans. No link, DOI or download for the paper, because it is not online.
+- Sections: the project, the two published papers, my paper (what it covers, what we compared, what we looked at, an example, findings), the project poster, and credits.
+- The poster shown like the Becker's one: a figure that links to the full-size image, a caption that says to click or tap it, the given note above it and the given alt text.
+- Home page: a card after the vaccine model item, with the supplied card image and alt text. The page is added to the "More work" lists on all other work pages, and the other pages to its list.
+- The usual checks at 375, 768 and 1280 px, plus checking that the Chinese characters display. Then today's log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `work/machine-translation-research.html` with the sections above. The Chinese title, journal names and example terms are in `lang="zh"` spans. There is no link to the paper.
+- The poster figure links to `images/machine-translation-research/project-poster-en.webp` with width and height set (1600 x 2588).
+- Home page: a new card after the vaccine model item, using `project-card.webp`. The "More work" lists on all other work pages include the new page.
+
+**Checked or changed**
+
+- All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. I looked at the new page at phone width, and the Chinese characters display. The test screenshots were kept outside the repository.
+- I compared the page text with the prompt. Layout changes only: headings for the parts of my paper, bullet lists, and curly quotation marks. Journal names are in italics.
+- The external links and the Inter font could not be tested from this environment.
