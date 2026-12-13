@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Powering Medical Labs and Infectious-Disease Hospitals in China — Sixian Song</title>
+  <meta name="description" content="Industry research from my internship in the Healthcare Business Unit at Schneider Electric (China).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">Schneider Electric (China) &middot; Sales Data Analyst Intern &middot; Jan to Apr 2026</p>
+        <h1>Powering Medical Labs and Infectious-Disease Hospitals in China</h1>
+        <p class="lead prose">Industry research from my internship in the Healthcare Business Unit at Schneider Electric (China).</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Industry research</li>
+          <li>Healthcare</li>
+          <li>Market analysis</li>
+        </ul>
+        <p class="note">This page is an English summary of desk research I did from public sources. Company-specific strategy, customer information and data from paid databases are left out.</p>
+      </section>
+
+      <section aria-labelledby="why-title">
+        <h2 id="why-title">Why this research</h2>
+        <div class="prose">
+          <p>The healthcare unit sells power distribution and energy management systems for hospital buildings. I researched two customer segments, medical laboratories and infectious-disease hospitals, to understand how each market works and why their power needs differ.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="chain-title">
+        <h2 id="chain-title">1. Medical laboratories: the industry chain</h2>
+        <div class="prose">
+          <ul class="bullets">
+            <li><b>Two kinds of labs:</b> labs inside hospitals (clinical laboratory, pathology, nuclear medicine), and independent clinical laboratories (ICLs), licensed companies that run tests for hospitals and other clients.</li>
+            <li><b>Upstream:</b> lab infrastructure (power distribution, UPS and emergency power; HVAC and clean rooms; building automation) and core equipment (analyzers, automated lines, IT systems).</li>
+            <li><b>Midstream:</b> lab construction and system integration (EPC contractors, design institutes), and equipment and system suppliers (energy management, automation, EMS and BMS platforms).</li>
+            <li><b>Downstream:</b> hospitals, ICLs, biopharma companies and research institutions.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="labs-power-title">
+        <h2 id="labs-power-title">2. Why labs need such reliable power</h2>
+        <table class="compare" aria-labelledby="labs-power-title">
+          <thead><tr><th scope="col"><span class="sr-only">Topic</span></th><th scope="col">Office or commercial building</th><th scope="col">Data center</th><th scope="col">Medical lab</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tolerance for power interruptions</th><td data-label="Office or commercial building">High (minutes)</td><td data-label="Data center">Very low (millisecond switchover)</td><td data-label="Medical lab">Very low (millisecond switchover plus long-term continuity)</td></tr>
+            <tr><th scope="row">Load</th><td data-label="Office or commercial building">Mostly linear</td><td data-label="Data center">Constant IT load</td><td data-label="Medical lab">Complex: centrifuge surges and harmonics</td></tr>
+            <tr><th scope="row">Main design standard</th><td data-label="Office or commercial building">GB 50052</td><td data-label="Data center">GB 50174</td><td data-label="Medical lab">GB 50346 and GB 50333</td></tr>
+            <tr><th scope="row">Main concern</th><td data-label="Office or commercial building">Comfort and lighting</td><td data-label="Data center">No data loss</td><td data-label="Medical lab">Air pressure, sample viability and accurate results</td></tr>
+          </tbody>
+        </table>
+        <div class="prose">
+          <p>The biosafety level sets the power class (GB 50346):</p>
+          <ul class="bullets">
+            <li>P1 and P2 labs need a stable supply, with UPS or backup power for key equipment.</li>
+            <li>P3 labs need reliable backup power for their safety systems.</li>
+            <li>P4 labs need a dual power supply plus emergency power for key safety systems.</li>
+          </ul>
+          <p>Priorities also differ by type of lab. Top-tier (Grade 3A) hospital labs need 24/7 continuity: the UPS covers the whole automated line, not single machines, because samples such as blood are time-sensitive. ICLs such as KingMed and Dian run like factories and focus on cost and availability. Many sit in converted factory buildings, where power quality matters: harmonics from variable-frequency equipment can disturb precise instruments.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="market-title">
+        <h2 id="market-title">3. Market size and policy drivers</h2>
+        <figure class="chart">
+          <h3 class="chart-title" id="chart-title">China ICL routine market, RMB billion</h3>
+    <svg viewBox="0 0 360 290" aria-hidden="true" focusable="false">
+      <rect class="bar" x="36.0" y="146.8" width="48" height="85.2"/>
+      <text x="60.0" y="138.8" text-anchor="middle" font-size="15" font-weight="700">22.3</text>
+      <text x="60.0" y="254" text-anchor="middle" font-size="14" font-weight="600">2021</text>
+      <rect class="bar" x="96.0" y="133.4" width="48" height="98.6"/>
+      <text x="120.0" y="125.4" text-anchor="middle" font-size="15" font-weight="700">25.8</text>
+      <text x="120.0" y="254" text-anchor="middle" font-size="14" font-weight="600">2022</text>
+      <rect class="bar" x="156.0" y="97.1" width="48" height="134.9"/>
+      <text x="180.0" y="89.1" text-anchor="middle" font-size="15" font-weight="700">35.3</text>
+      <text x="180.0" y="254" text-anchor="middle" font-size="14" font-weight="600">2023</text>
+      <rect class="bar" x="216.0" y="83.8" width="48" height="148.2"/>
+      <text x="240.0" y="75.8" text-anchor="middle" font-size="15" font-weight="700">38.8</text>
+      <text x="240.0" y="254" text-anchor="middle" font-size="14" font-weight="600">2024</text>
+      <rect class="bar bar-forecast" x="276.0" y="62.0" width="48" height="170.0"/>
+      <text x="300.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700">44.5</text>
+      <text x="300.0" y="254" text-anchor="middle" font-size="14" font-weight="600">2025</text>
+      <text x="300.0" y="272" text-anchor="middle" font-size="13" font-weight="600">(forecast)</text>
+      <line class="axis" x1="28.0" y1="232" x2="332.0" y2="232"/>
+    </svg>
+          <table class="sr-only">
+            <caption>China ICL routine market, RMB billion</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">RMB billion</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">2021</th><td>22.3</td></tr>
+            <tr><th scope="row">2022</th><td>25.8</td></tr>
+            <tr><th scope="row">2023</th><td>35.3</td></tr>
+            <tr><th scope="row">2024</th><td>38.8</td></tr>
+            <tr><th scope="row">2025 (forecast)</th><td>44.5</td></tr>
+            </tbody>
+          </table>
+          <p class="chart-source">Sources: KingMed and Dian 2021 annual reports; Frost &amp; Sullivan; Adicon prospectus; Huajing Industry Research Institute (2025 forecast).</p>
+        </figure>
+        <div class="prose">
+          <p>The market roughly doubled in four years.</p>
+          <h3>Policies behind the demand</h3>
+          <ul class="bullets">
+            <li><b>March 2024,</b> Large-Scale Equipment Renewal Action Plan: supports upgrading old, energy-intensive medical equipment.</li>
+            <li><b>May 2024,</b> WS/T 418-2024: for the first time, separates hospital labs from independent labs when hospitals choose a lab to refer tests to.</li>
+            <li><b>2023,</b> the &ldquo;Thousand Counties Project&rdquo;: shared testing centers at county hospitals.</li>
+            <li><b>January 2026,</b> National Health Work Conference: more test results mutually recognized across hospitals.</li>
+          </ul>
+          <p><b>Takeaway:</b> older labs will be renewed, labs will become more standardized and digital, and regional testing centers will matter more.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="idh-title">
+        <h2 id="idh-title">4. Infectious-disease hospitals vs specialty disease-prevention institutes</h2>
+        <table class="compare" aria-labelledby="idh-title">
+          <thead><tr><th scope="col"><span class="sr-only">Topic</span></th><th scope="col">Infectious-disease hospital</th><th scope="col">Specialty disease-prevention institute</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Core role</th><td data-label="Infectious-disease hospital">Clinical treatment, severe and complex cases, clinical research</td><td data-label="Specialty disease-prevention institute">Screening, disease surveillance, chronic infectious-disease management, technical guidance</td></tr>
+            <tr><th scope="row">Layout</th><td data-label="Infectious-disease hospital">Strict green, yellow and red zones, negative-pressure wards, clean labs, separate CT rooms</td><td data-label="Specialty disease-prevention institute">Clinics, testing labs, health-education halls, mobile screening vehicles</td></tr>
+            <tr><th scope="row">Typical equipment</th><td data-label="Infectious-disease hospital">Ventilators, ECMO, large imaging equipment, central monitoring</td><td data-label="Specialty disease-prevention institute">Digital X-ray, automated biochemistry analyzers, cold storage</td></tr>
+            <tr><th scope="row">Energy demand</th><td data-label="Infectious-disease hospital">Very high: 24-hour ventilation, energy-heavy negative-pressure systems, key equipment must never lose power</td><td data-label="Specialty disease-prevention institute">Medium: lab environment monitoring and power for vaccine and drug cold chains</td></tr>
+          </tbody>
+        </table>
+        <div class="prose">
+          <ul class="bullets">
+            <li>Negative-pressure wards must keep a pressure difference of &minus;10 to &minus;20 Pa.</li>
+            <li><b>Peacetime&ndash;emergency dual use:</b> since SARS (2003) and COVID-19 (2020), these hospitals run normal specialist care and can convert within 24 hours into fully enclosed treatment centers.</li>
+            <li><b>The national &ldquo;1+5+N&rdquo; layout:</b> one national center, regional centers covering seven regions, and at least one high-level infectious-disease hospital in every province.</li>
+            <li><b>Regional patterns:</b> eastern hubs focus on smart, digital operations; central, western and border areas on basic capacity and reliable power; smaller cities and counties on retrofits such as fever clinics and added negative-pressure systems, where switching off energy-heavy ventilation in normal times saves operating costs.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="took-title">
+        <h2 id="took-title">What I took from it</h2>
+        <div class="prose">
+          <p>The research turned sales numbers into customer needs. In healthcare buildings, reliability, power quality and energy management drive what clients buy, and national policy is what creates new construction and upgrade projects.</p>
+        </div>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="pfizer-daily-sales-report.html">Daily Sales Report Automation at Pfizer China</a></li>
+          <li><a href="dtp-weekly-report.html">Lorbrena DTP Weekly Report Automation</a></li>
+          <li><a href="beckers-executive-contacts.html">Keeping Executive Healthcare Contacts Current (Becker&rsquo;s Healthcare)</a></li>
+          <li><a href="novel-library-extension.html">Baihua Novel Library, a Chrome Extension</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>

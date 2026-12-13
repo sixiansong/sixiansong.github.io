@@ -101,3 +101,30 @@ Start from the latest `main` on a new branch, merge `origin/assets-round-3` (the
 - I compared the text of the page with the facts in the prompt and with the poster. The text does not restate the poster's evaluation numbers; the only numbers are the ones given for the current state (60 executives, 3 tools), the 2 sources rule, and the version 4 rules.
 - The card image is cropped to the card's shape, so the right-hand logo is partly cut off on the home page. The full poster on the work page is not cropped.
 - Fixed the intro paragraph that sat too close to the tags, and the heading that wrapped to four lines.
+
+## 2026-12-13 — Round 4: Schneider Electric research item and a card fix
+
+**Asked**
+
+Start from the latest `main` on a new branch, and do the following. Summary of the prompt:
+
+- Small fix: crop the Becker's card image on the home page so both logos show.
+- New work item, `work/schneider-healthcare-research.html`: Powering Medical Labs and Infectious-Disease Hospitals in China, industry research from my Schneider Electric (China) internship. A text page with two tables and one chart, written from the text I supplied (the agent could fix grammar and layout, but had to keep every fact and number exactly as written and add nothing). It has an eyebrow line, a subtitle, three tags, a note near the top about the sources, the sections "Why this research", the four numbered sections (the industry chain, why labs need such reliable power, market size and policy drivers, infectious-disease hospitals vs specialty disease-prevention institutes), and "What I took from it".
+- The chart: a bar chart of the China ICL routine market, drawn as inline SVG from my numbers, with a value label on each bar, the 2025 bar visibly different and labelled as a forecast, the sources line under it, and a text alternative for screen readers.
+- Home page: a card after Baihua Novel Library, with an image made by rendering the chart (or the top of the page) in headless Chromium and saving it under `images/schneider-healthcare-research/`. Add the item to the "More work" lists on the other work pages.
+- Same checks as before (375, 768 and 1280 px; no sideways scrolling, especially for the two tables and the chart; no console errors; links and images work; phone menu), with test screenshots kept outside the repository. Then add today's log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- Card fix: a new image, `images/beckers-executive-contacts/beckers-card.webp`, cropped to the card's 16:9 shape from the top of the full poster, so both logos and the title show. The old top crop of the poster, `beckers-poster-top.webp`, is no longer used on the site, so it was deleted.
+- `work/schneider-healthcare-research.html` with all the text from the prompt, two comparison tables, and the bar chart as inline SVG. The chart has a value on every bar, an outlined 2025 bar labelled "(forecast)", the sources line, and a hidden table with the same numbers for screen readers.
+- Tables: on wide screens they have columns. On phones each row turns into a stacked block, with the column name above each value, so nothing scrolls sideways.
+- Home page: a new card after Baihua Novel Library, with a rendered image of the chart (`images/schneider-healthcare-research/icl-market-chart.webp`). The "More work" lists on all other work pages now include the new page.
+- `css/site.css`: styles for the tables, the chart and screen-reader-only text.
+
+**Checked or changed**
+
+- All seven pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling (including the tables and the chart), no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. I looked at the new page at phone and desktop width. The test screenshots were kept outside the repository.
+- I read the new page against the prompt and kept the facts, numbers, names and standards as written. Layout changes only: the numbered sections, bullet lists, and splitting the biosafety levels P1 and P2, P3 and P4 into a short list.
+- The 2025 bar is outlined with a dashed line and labelled "(forecast)", so it does not rely on color alone.
+- One item to double-check in the source text: the "1+5+N" layout is described as one national center and regional centers covering seven regions. The page keeps it exactly as written.
