@@ -556,3 +556,17 @@ Fix the vaccine note, lead and description (the Excel file is no longer offered)
 
 - All nine pages passed at 375, 768 and 1280 px: no console errors, no failed requests, no sideways scrolling. Nothing else needed changing. Test screenshots were not needed this round.
 - Not changed, for you to decide: the About section writes "Benhealth" while the vaccine page writes "BenHealth", and the home card image for the vaccine item (`calculator-chart.webp`) still shows the older green chart, although its alt text is still accurate.
+
+## 2026-12-13 — Round 27: new home card image for the vaccine model
+
+**Asked**
+
+Merge `origin/assets-round-27`, which replaces `images/vaccine-market-model/calculator-chart.webp` (1280 x 720) with the two current cyan charts, without editing it. Update the card's alt text, make no CSS or JavaScript change (keep `?v=19`), check the home page at 375 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- The merged image is unchanged (1280 x 720, 44 KB). The alt text of the vaccine card in `index.html` is now: "Two charts with simulated numbers: market value by year from 2024 to 2030, split into Class I and Class II, and the 8 largest vaccines in 2024 and 2030."
+
+**Checked or changed**
+
+- The home page at 375 and 1280 px has no sideways scrolling, no console errors and no broken images, and the card shows the two cyan charts. All nine pages passed the standard checks. This also settles the open point from round 26 about the old green card image.
