@@ -7,9 +7,9 @@
   <meta name="description" content="An offline application that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=12">
-  <script src="../js/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=13">
+  <script src="../js/site.js?v=13" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +39,8 @@
           <li>Reporting</li>
           <li>Pharma</li>
         </ul>
-        <p class="note">The screenshots show the original tool (version r21, August 2026), run again in December 2026 on simulated input files with made-up numbers in arbitrary units. A few labels that the tool shows only in Chinese were translated into English for these screenshots. The 17-slide deck itself is not shown, because its template contains internal company data.</p>
+        <p class="note">All numbers on this page are made up for this example. The video and the screenshots show the original tool (version r21, August 2026), run again in December 2026 on example input files. The report page is re-drawn in the layout of the weekly deck with the same made-up numbers. A few labels that the tool shows only in Chinese were translated into English.</p>
+</p>
       </section>
 
       <section aria-labelledby="about-title">
@@ -47,6 +48,18 @@
         <div class="prose">
           <p>This was my second tool during the same Pfizer (China) internship, built with Codex. DTP (Direct to Patient) is the specialty-pharmacy channel; TTH is total sales to hospitals and pharmacies. The DTP report is reviewed weekly.</p>
         </div>
+      </section>
+
+      <section aria-labelledby="watch-title">
+        <h2 id="watch-title">Watch the demo</h2>
+        <figure class="video-block">
+          <video controls preload="metadata" playsinline width="1920" height="1080" poster="../images/dtp-weekly-report/video-poster.webp">
+            <source src="../videos/dtp-weekly-report-demo.mp4" type="video/mp4">
+            Your browser cannot play this video. You can download it below.
+          </video>
+          <figcaption>A one-minute demo of the original tool, run on example files with made-up numbers.</figcaption>
+          <p class="video-link"><a href="../videos/dtp-weekly-report-demo.mp4" download>Download the video (MP4)</a></p>
+        </figure>
       </section>
 
       <section aria-labelledby="does-title">
@@ -61,14 +74,33 @@
           </ul>
           <p>It runs QA checks before anything is exported. It then exports the report: an Excel workbook, and a 17-slide PowerPoint deck whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
         </div>
-        <figure>
-          <img src="../images/dtp-weekly-report/r21-inputs-recognized.webp" width="1440" height="780" alt="The DTP Sales Tracking Studio, version r21, after the two simulated workbooks are loaded. The tool shows what it recognized in each file, including the fiscal month and the cutoff day. The run summary and QA center are still empty and wait for the analysis." loading="lazy">
-          <figcaption>The two input workbooks are loaded and recognized. The run summary and QA center wait for the analysis.</figcaption>
-        </figure>
-        <figure>
-          <img src="../images/dtp-weekly-report/r21-report-generated.webp" width="1440" height="745" alt="The same screen after the report is generated. The run summary shows the DTP contribution, growth against a baseline and growth against the previous fiscal month, the QA center lists checks that passed, and the export buttons are available." loading="lazy">
-          <figcaption>After the report is generated: the run summary, the QA checks and the export buttons.</figcaption>
-        </figure>
+      </section>
+
+      <section aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <p><b>Load the two weekly workbooks.</b> The tool reads the fiscal month (AP), the cutoff date and the time progress, and lists the comparison lines it can draw.</p>
+          <figure>
+            <img src="../images/dtp-weekly-report/step2-loaded.webp" width="1600" height="900" alt="The DTP Sales Tracking Studio with both example workbooks loaded: the readouts show AP6, cutoff 2026-05-24, and the comparison lines." loading="lazy">
+            <figcaption>Both workbooks loaded and recognized, with AP5 picked as an extra comparison line.</figcaption>
+          </figure>
+          </li>
+          <li>
+            <p><b>Generate the report.</b> Five steps run in order, and the run summary and the QA checks appear. Nothing is exported until the checks pass.</p>
+          <figure>
+            <img src="../images/dtp-weekly-report/step3-generated.webp" width="1600" height="900" alt="The tool after generating the report: run flow steps all ready, the run summary with DTP contribution 34.3%, and the QA center with passed checks." loading="lazy">
+            <figcaption>After generating: the run summary, the QA checks and the export buttons.</figcaption>
+          </figure>
+          </li>
+          <li>
+            <p><b>Export.</b> The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell; the deck is then saved to PDF from PowerPoint.</p>
+          <figure>
+            <img src="../images/dtp-weekly-report/report-page-example.webp" width="1600" height="900" alt="A DTP report page with three charts: DTP share of total sales by period, monthly sales split into days 1 to 24 and 25 to 31, and daily cumulative sales against Q4 and Q1 averages and earlier months." loading="lazy">
+            <figcaption>One page of the deck, re-drawn with made-up numbers: DTP contribution, the monthly trend, and the daily running total against earlier periods.</figcaption>
+          </figure>
+          </li>
+        </ol>
       </section>
 
       <section aria-labelledby="rule-title">
