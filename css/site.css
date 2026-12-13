@@ -130,7 +130,7 @@ p { margin: 0 0 1rem; }
 
 /* Work item pages */
 .back-link { display: inline-block; font-weight: 600; margin-bottom: 1.5rem; }
-.work-page h1 { max-width: 20ch; }
+.work-page h1 { max-width: 26ch; }
 .work-page section { padding: 2rem 0; }
 .link-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .link-row a { font-weight: 600; }
@@ -161,3 +161,4 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 /* Poster on a work page */
 .poster { max-width: 52rem; margin-top: 1.5rem; }
 .poster a img { cursor: zoom-in; }
+.tags + .prose { margin-top: 1.5rem; }

@@ -76,3 +76,28 @@ Start from the latest `main` on a new branch, and do the following. Summary of t
 - Novel library page: the note about the interface now sits next to the screenshots: "Screenshots show the interface translated into English, with sample book titles. The original interface is in Chinese." The Chinese name appears once, next to the English name, and the image descriptions were updated for the English interface.
 - DTP page: the screenshot note now says that a few labels that the tool shows only in Chinese were translated into English for these screenshots.
 - Home page: the alt text of the novel library card was updated. All pages were checked again at 375, 768 and 1280 px with no problems.
+
+## 2026-12-13 — Round 3: Becker's Healthcare work item
+
+**Asked**
+
+Start from the latest `main` on a new branch, merge `origin/assets-round-3` (the full poster, 1600 x 2400, and its top part for the card), and add one new work item. Summary of the prompt:
+
+- New page `work/beckers-executive-contacts.html`: Keeping Executive Healthcare Contacts Current (Becker's Healthcare), a Chicago LEAD student project with Northwestern FORGE, Fall 2026. Only the facts I gave: the team, the client and the poster session; the problem; the four-step agentic workflow; the key finding that full automation was not the right answer; what we tested (without restating the poster's numbers); my part (the Business Priorities and Validation workstream, the Snowflake SQL queries written with Jiayi Zheng, and the final version 4 evidence rules run with Firecrawl); and the current state from the poster.
+- Show the full poster on the page with my note next to it, and make it open at full size when clicked or tapped, because its text is small. Credit the team and the client on the page.
+- Home page: add the item as a card after the Pfizer and DTP items and before Baihua Novel Library, using the top part of the poster. Add it to the "More work" lists on the other work pages.
+- Same checks as before (375, 768 and 1280 px; no sideways scrolling; no console errors; links and images work; phone menu), with test screenshots kept outside the repository. Then add today's log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- Branch `claude/round-3-beckers` from the latest `main`, with `origin/assets-round-3` merged in (its commit is in the history).
+- `work/beckers-executive-contacts.html`: the context and credits, the problem, the four steps, the key finding, what we tested, my part, the current state, and the full poster. The poster image is a link to the image file, and the caption also has a text link to it.
+- Home page: a new card after DTP and before Baihua Novel Library. The "More work" lists on the four other work pages now include the new page.
+- `css/site.css`: styles for the poster, a little more space under the tags on work pages, and a wider heading limit so long titles wrap less.
+
+**Checked or changed**
+
+- All six pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. Clicking or tapping the poster opens the full-size image at both phone and desktop width. The test screenshots were kept outside the repository.
+- I compared the text of the page with the facts in the prompt and with the poster. The text does not restate the poster's evaluation numbers; the only numbers are the ones given for the current state (60 executives, 3 tools), the 2 sources rule, and the version 4 rules.
+- The card image is cropped to the card's shape, so the right-hand logo is partly cut off on the home page. The full poster on the work page is not cropped.
+- Fixed the intro paragraph that sat too close to the tags, and the heading that wrapped to four lines.
