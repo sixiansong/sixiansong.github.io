@@ -425,3 +425,26 @@ Start from the latest `main` on a new branch and merge `origin/assets-round-19`,
 - On the DTP page at 375 and 1280 px, the poster shows before play (the title card with the blue accent line), and the player shows 5:01. The video keeps a 16:9 shape, plays from the start, and plays through to the end (it reached the "ended" event from 4 seconds before the end). There were no console errors and no sideways scrolling. At 768 px it also loads and plays.
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The test screenshots were kept outside the repository.
 - I did not play all 5 minutes in real time; I tested the start, and the last seconds through the end event.
+
+## 2026-12-13 — Round 20: no downloads anywhere, and a more visual vaccine model page
+
+**Asked**
+
+Nothing on the site may be downloadable. On the vaccine model page, delete the "Download the Excel file" section and the CSV link, move the 14 input rows into `js/vaccine-model.js` and delete the CSV and the Excel file. On both Pfizer pages add `controlslist="nodownload"` and turn off the right-click menu on the video. Replace the numbered steps with a five-step diagram, and replace the single wide chart with two charts side by side (value by year and class; value by vaccine, 2024 vs 2030) whose text is 13 to 15 px and at most about 320 px tall. Keep the four result tiles, the "By vaccine" table and the default numbers. Raise the version query to 15, run the checks, add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- Deleted `data/vaccine-model-inputs.csv` and `files/vaccine-market-model-simulated.xlsx` (and the empty folders). The calculator now holds the 14 input rows as a constant and no longer fetches anything. No page has a `download` attribute or a link to a .xlsx, .csv, .pdf, .zip or .docx file. I added this rule to `AGENTS.md` as well.
+- Both Pfizer videos have `controlslist="nodownload"` and `oncontextmenu="return false"`.
+- "How the model works" is now a five-step diagram (five in a row from 64em wide, two columns from 40em, stacked on phones), each step with a title, one short line and a formula chip.
+- Two charts, drawn at their real pixel width so the text stays 13 px: stacked columns by year and class with the total above each column, and paired 2024/2030 bars for the eight vaccines with the largest 2030 value, with an "I" or "II" tag. Both have a legend, a hidden data table and the "All values are simulated" line, and they sit in two columns from 900 px.
+- The version query is `?v=15` on all pages.
+
+**Checked or changed**
+
+- Defaults: 36,540 and 44,533 RMB million, CAGR 3.35%, Class II share 93.5% in 2030 (90.8% in 2024), 473.0 million doses. These match the earlier Python model, now run from a copy of the CSV kept outside the repository.
+- Six settings (including EUR at 7.5, 8.2 and 7.8) matched the Python calculation on all 39 values each, and the chart 2 values and order matched too. Reset works, every control has a label and the live region announces the results.
+- Chart text is 13 px in solid `#111`. The charts are 300 and 292 px tall and at most 576 px wide. Moving the growth and Class II price sliders changes both charts. The Class I price slider changes only chart 1, because all Class I vaccines are below the top eight by 2030 value.
+- Two layout problems found and fixed: the hidden data table of chart 2 caused sideways scrolling at 375 px, and neighboring column totals touched at 375 px.
+- All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, links, images and the phone menu work, heading order is correct and section gaps are 64 px. Test screenshots were kept outside the repository.
+- The page's meta description, introduction and note box still mention the Excel file (your earlier wording). Please say if they should change now that the file is gone.
