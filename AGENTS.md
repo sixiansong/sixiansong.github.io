@@ -5,13 +5,14 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 ## Technology
 - Plain HTML, CSS and JavaScript. No build step and no framework.
 - Shared styles live in `css/site.css`. Use JavaScript only where it is needed, such as the phone menu (`js/site.js`).
-- Every stylesheet and script link carries a version query, for example `css/site.css?v=14`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
+- Every stylesheet and script link carries a version query, for example `css/site.css?v=15`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
 - GitHub Pages publishes the repository root from the `main` branch. Use relative paths, and match the exact upper and lower case of file names.
 
 ## Content
 - Never invent facts or numbers. Every claim on the site must come from text the owner gave you or from files in this repository.
 - If a page shows sample or illustrative data, label it as sample data on that page.
 - Never put phone numbers, home addresses, passwords, API keys or private documents (such as a resume file) in the repository.
+- Nothing on the site may be downloadable: no `download` attributes, no links to .xlsx, .csv, .pdf, .zip or .docx files, and videos use `controlslist="nodownload"`. Images that open at full size are fine.
 - Credit group work, data sources and other people's code on the page where they are used.
 - No placeholder text, no leftover agent or AI wording, and no raw code dumps on the site.
 

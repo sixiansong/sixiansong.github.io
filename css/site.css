@@ -250,7 +250,6 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .vtable .vm-total:first-of-type th, .vtable .vm-total:first-of-type td { border-top: 2px solid var(--text); }
 @media (max-width: 30em) { .vtable { font-size: 0.85rem; } .vtable th, .vtable td { padding-right: 0.3rem; } }
 
-.download { margin: 1rem 0 0; font-weight: 600; }
 
 /* Numbered walkthrough and video block */
 .steps { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: step; }
@@ -266,3 +265,19 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .work-page section:not(.more-work) > .steps > li:last-child > figure:last-child { margin-bottom: 0; }
 .work-page .bullets li:last-child { margin-bottom: 0; }
 .work-page .findings li:last-child { margin-bottom: 0; }
+
+/* Vaccine model page: step diagram and the two charts */
+.model-steps { list-style: none; margin: 1.5rem 0 1.25rem; padding: 0; display: grid; gap: 1rem; counter-reset: ms; }
+@media (min-width: 40em) { .model-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .model-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; } }
+.model-steps li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: #fff; min-width: 0; }
+.ms-num { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent); font-weight: 700; font-size: 0.95rem; }
+.ms-title { font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.ms-line { font-size: 0.95rem; line-height: 1.45; }
+.ms-chip { margin-top: auto; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 0.4rem; padding: 0.25rem 0.5rem; font-size: 0.85rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.vm-charts { display: grid; gap: 2.5rem; margin: 1.5rem 0 0; }
+@media (min-width: 56.25em) { .vm-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; } }
+.vm-chart { margin: 0; min-width: 0; position: relative; overflow: hidden; }
+.vm-chart-box { max-width: 36rem; min-width: 0; }
+.vm-chart svg { display: block; width: auto; max-width: none; height: auto; }
+.vm-tag-key { display: inline-block; min-width: 1.5rem; text-align: center; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 0.25rem; font-weight: 700; font-size: 0.85rem; padding: 0 0.3rem; }

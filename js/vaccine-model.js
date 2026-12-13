@@ -1,5 +1,5 @@
 // Calculator for the simulated vaccine market model.
-// It reads data/vaccine-model-inputs.csv and uses the same formulas as the Excel file:
+// All inputs below are simulated (made-up numbers). It uses the same formulas as my Excel model:
 //   doses(year) = doses_2024 x (1 + growth + adjustment)^(year - 2024)
 //   value(year) = doses(year) x price x (1 + price change of the class)^(year - 2024)
 (function () {
@@ -10,9 +10,26 @@
   var DEFAULTS = { adj: 0, p1: 0, p2: 0, fx: 7.8, cur: 'RMB' };
   var MINUS = '−';
 
+  // Simulated inputs: vaccine, class, doses in 2024 (million), price (RMB per dose), annual volume growth (%).
+  var INPUTS = [
+    ['Hepatitis B', 'Class I', 30, 10, -3],
+    ['DTaP', 'Class I', 40, 15, -2],
+    ['MMR', 'Class I', 35, 20, -1],
+    ['Japanese encephalitis', 'Class I', 45, 12, -1],
+    ['Polio (IPV)', 'Class I', 25, 30, -4],
+    ['Meningococcal polysaccharide', 'Class I', 60, 8, -5],
+    ['Rabies', 'Class II', 80, 60, -2],
+    ['Influenza', 'Class II', 70, 80, 6],
+    ['Pneumococcal conjugate (PCV13)', 'Class II', 12, 450, 4],
+    ['HPV', 'Class II', 20, 350, 5],
+    ['Varicella', 'Class II', 25, 120, 1],
+    ['Herpes zoster', 'Class II', 2, 1300, 12],
+    ['Rotavirus', 'Class II', 15, 150, 3],
+    ['EV71', 'Class II', 14, 180, -2]
+  ];
+
   var app = document.getElementById('vm-app');
   if (!app) return;
-  var csvUrl = app.getAttribute('data-csv');
 
   var el = {
     adj: document.getElementById('vm-adj'),
@@ -25,7 +42,6 @@
     p1Out: document.getElementById('vm-p1-out'),
     p2Out: document.getElementById('vm-p2-out'),
     reset: document.getElementById('vm-reset'),
-    status: document.getElementById('vm-status'),
     live: document.getElementById('vm-live'),
     results: document.getElementById('vm-results'),
     v24: document.getElementById('vm-v24'),
@@ -38,39 +54,18 @@
     chartTitle: document.getElementById('vm-chart-title'),
     chart: document.getElementById('vm-chart'),
     chartData: document.getElementById('vm-chart-data'),
+    chart2Title: document.getElementById('vm-chart2-title'),
+    chart2: document.getElementById('vm-chart2'),
+    chart2Data: document.getElementById('vm-chart2-data'),
     tableBody: document.getElementById('vm-table-body'),
     tableHead: document.getElementById('vm-table-head')
   };
 
-  var rows = [];
+  var rows = INPUTS.map(function (r) {
+    return { vaccine: r[0], cls: r[1], doses: r[2], price: r[3], growth: r[4] / 100 };
+  });
   var liveTimer = null;
-
-  function showStatus(msg) {
-    el.status.textContent = msg;
-    el.status.hidden = !msg;
-  }
-
-  // ---- data ----
-  function parseCsv(text) {
-    var lines = text.replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() !== ''; });
-    var head = lines[0].split(',').map(function (h) { return h.trim(); });
-    var idx = function (name) { return head.indexOf(name); };
-    var iV = idx('vaccine'), iC = idx('class'), iD = idx('doses_2024_million'),
-        iP = idx('price_rmb_per_dose'), iG = idx('annual_volume_growth_pct');
-    if (iV < 0 || iC < 0 || iD < 0 || iP < 0 || iG < 0) throw new Error('Unexpected columns');
-    return lines.slice(1).map(function (l) {
-      var c = l.split(',');
-      var r = {
-        vaccine: c[iV].trim(),
-        cls: c[iC].trim(),
-        doses: parseFloat(c[iD]),
-        price: parseFloat(c[iP]),
-        growth: parseFloat(c[iG]) / 100
-      };
-      if (!isFinite(r.doses) || !isFinite(r.price) || !isFinite(r.growth)) throw new Error('Bad number');
-      return r;
-    });
-  }
+  var current = null;
 
   // ---- state ----
   function num(input, fallback) {
@@ -137,13 +132,6 @@
   function unitLabel(s) { return s.cur + ' million'; }
 
   // ---- rendering ----
-  function niceStep(max) {
-    var raw = max / 5, pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
-    var f = raw / pow;
-    var m = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
-    return m * pow;
-  }
-
   function svgEl(name, attrs, text) {
     var n = document.createElementNS('http://www.w3.org/2000/svg', name);
     Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
@@ -151,35 +139,43 @@
     return n;
   }
 
-  function drawChart(m, s) {
+  // Both charts are drawn at the size they are shown (1 SVG unit = 1 screen pixel),
+  // so their text stays at 13 px and is never scaled up.
+  var FONT = 13;
+  function boxWidth(node) {
+    var w = Math.floor(node.clientWidth);
+    return w > 0 ? w : 320;
+  }
+  function textW(str, bold) { return str.length * (bold ? 7.9 : 7.3); }
+
+  function drawYearChart(m, s) {
     var conv = function (x) { return s.cur === 'EUR' ? x / s.fx : x; };
-    var W = 360, left = 46, plotW = 240, top = 8, rowH = 30, barH = 20;
-    var H = top + YEARS.length * rowH + 44;
+    var W = Math.max(240, boxWidth(el.chart)), H = 300;
+    var padL = 8, padR = 8, top = 44, bottom = 30;
+    var base = H - bottom, plotH = base - top;
+    var slot = (W - padL - padR) / YEARS.length;
+    var colW = Math.min(46, slot * 0.64);
     var maxTot = Math.max.apply(null, m.tot.map(conv));
-    var step = niceStep(maxTot);
-    var axisMax = Math.ceil(maxTot / step) * step;
-    var scale = plotW / axisMax;
-    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var k = plotH / maxTot;
+    var longest = textW(money(Math.max.apply(null, m.tot), s), true);
+    var stagger = slot < longest + 6;
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
 
-    for (var t = 0; t <= axisMax + step / 2; t += step) {
-      var x = left + t * scale;
-      svg.appendChild(svgEl('line', { x1: x, y1: top, x2: x, y2: top + YEARS.length * rowH, stroke: '#d9e2dc', 'stroke-width': 1 }));
-      svg.appendChild(svgEl('text', { x: x, y: top + YEARS.length * rowH + 16, 'text-anchor': 'middle', 'font-size': 11 }, nf0.format(t)));
-    }
-    svg.appendChild(svgEl('text', { x: left + plotW / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600 }, unitLabel(s)));
-    svg.appendChild(svgEl('line', { x1: left, y1: top, x2: left, y2: top + YEARS.length * rowH, stroke: '#111', 'stroke-width': 1.5 }));
-
+    var prevY = 0;
     YEARS.forEach(function (y, i) {
-      var yy = top + i * rowH + (rowH - barH) / 2;
-      var w1 = conv(m.v1[i]) * scale, w2 = conv(m.v2[i]) * scale;
-      svg.appendChild(svgEl('text', { x: left - 6, y: yy + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600 }, String(y)));
-      svg.appendChild(svgEl('rect', { x: left, y: yy, width: w1, height: barH, fill: '#bfe0cb', stroke: '#0a6b36', 'stroke-width': 1.5 }));
-      svg.appendChild(svgEl('rect', { x: left + w1, y: yy, width: w2, height: barH, fill: '#0a6b36' }));
-      svg.appendChild(svgEl('text', { x: left + w1 + w2 + 5, y: yy + barH / 2 + 4, 'font-size': 12, 'font-weight': 700 }, money(m.tot[i], s)));
+      var cx = padL + slot * (i + 0.5);
+      var h1 = conv(m.v1[i]) * k, h2 = conv(m.v2[i]) * k;
+      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1, width: colW, height: h1, fill: '#bfe0cb', stroke: '#0a6b36', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1 - h2, width: colW, height: h2, fill: '#0a6b36' }));
+      var ly = base - h1 - h2 - 7;
+      if (stagger && i % 2 === 1) { ly = Math.min(ly, prevY) - 17; }
+      prevY = ly;
+      svg.appendChild(svgEl('text', { x: cx, y: ly, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 700 }, money(m.tot[i], s)));
+      svg.appendChild(svgEl('text', { x: cx, y: base + 20, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 600 }, String(y)));
     });
+    svg.appendChild(svgEl('line', { x1: padL, y1: base, x2: W - padR, y2: base, stroke: '#111', 'stroke-width': 1.5 }));
     el.chart.replaceChildren(svg);
 
-    // Text alternative for screen readers: the same numbers as a table.
     var tb = '';
     YEARS.forEach(function (y, i) {
       tb += '<tr><th scope="row">' + y + '</th><td>' + money(m.v1[i], s) + '</td><td>' + money(m.v2[i], s) + '</td><td>' + money(m.tot[i], s) + '</td></tr>';
@@ -187,7 +183,68 @@
     el.chartData.innerHTML =
       '<caption>Market value by class and year, ' + unitLabel(s) + '</caption>' +
       '<thead><tr><th scope="col">Year</th><th scope="col">Class I</th><th scope="col">Class II</th><th scope="col">Total</th></tr></thead><tbody>' + tb + '</tbody>';
-    el.chartTitle.textContent = 'Market value by year, Class I and Class II (' + unitLabel(s) + ')';
+    el.chartTitle.textContent = 'Market value by year, by class (' + unitLabel(s) + ')';
+  }
+
+  function wrapLabel(name, maxChars) {
+    var words = name.split(' '), lines = [], cur = '';
+    words.forEach(function (w) {
+      if (cur && (cur + ' ' + w).length > maxChars) { lines.push(cur); cur = w; }
+      else { cur = cur ? cur + ' ' + w : w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawVaccineChart(m, s) {
+    var conv = function (x) { return s.cur === 'EUR' ? x / s.fx : x; };
+    var last = YEARS.length - 1;
+    var order = rows.map(function (r, k) { return k; })
+      .sort(function (a, b) { return m.val[b][last] - m.val[a][last]; })
+      .slice(0, 8);
+    var W = Math.max(280, boxWidth(el.chart2));
+    var labelW = W < 400 ? 122 : 176, tagW = 26, valueW = 52, pad = 4;
+    var barX = labelW + tagW + 6, plotW = W - barX - valueW - pad;
+    var rowH = 36, barH = 14, top = 4, H = top + order.length * rowH;
+    var maxV = Math.max.apply(null, order.map(function (k) { return Math.max(m.val[k][0], m.val[k][last]); }).map(conv));
+    var scale = plotW / maxV;
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var maxChars = Math.floor(labelW / 7.3);
+
+    svg.appendChild(svgEl('line', { x1: barX, y1: top, x2: barX, y2: H - 4, stroke: '#111', 'stroke-width': 1.5 }));
+    order.forEach(function (k, i) {
+      var r = rows[k], y0 = top + i * rowH + 3;
+      var mid = y0 + barH + 0.5;
+      var lines = wrapLabel(r.vaccine, maxChars);
+      lines.forEach(function (line, li) {
+        var ty = mid + 4.5 - (lines.length - 1) * 8 + li * 16;
+        svg.appendChild(svgEl('text', { x: labelW, y: ty, 'text-anchor': 'end', 'font-size': FONT, 'font-weight': 600 }, line));
+      });
+      var tag = r.cls === 'Class I' ? 'I' : 'II';
+      svg.appendChild(svgEl('rect', { x: labelW + 5, y: mid - 9, width: tagW - 4, height: 18, rx: 4, fill: '#e8f4ec', stroke: '#0a6b36', 'stroke-width': 1 }));
+      svg.appendChild(svgEl('text', { x: labelW + 5 + (tagW - 4) / 2, y: mid + 4.5, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 700 }, tag));
+      var w24 = conv(m.val[k][0]) * scale, w30 = conv(m.val[k][last]) * scale;
+      svg.appendChild(svgEl('rect', { x: barX, y: y0, width: Math.max(w24, 1), height: barH, fill: '#bfe0cb', stroke: '#0a6b36', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: barX + w24 + 5, y: y0 + barH - 2, 'font-size': FONT, 'font-weight': 500 }, money(m.val[k][0], s)));
+      svg.appendChild(svgEl('rect', { x: barX, y: y0 + barH + 1, width: Math.max(w30, 1), height: barH, fill: '#0a6b36' }));
+      svg.appendChild(svgEl('text', { x: barX + w30 + 5, y: y0 + 2 * barH - 1, 'font-size': FONT, 'font-weight': 700 }, money(m.val[k][last], s)));
+    });
+    el.chart2.replaceChildren(svg);
+
+    var tb = '';
+    order.forEach(function (k) {
+      tb += '<tr><th scope="row">' + rows[k].vaccine + ' (' + rows[k].cls + ')</th><td>' + money(m.val[k][0], s) + '</td><td>' + money(m.val[k][last], s) + '</td></tr>';
+    });
+    el.chart2Data.innerHTML =
+      '<caption>The 8 vaccines with the largest value in 2030, ' + unitLabel(s) + '</caption>' +
+      '<thead><tr><th scope="col">Vaccine</th><th scope="col">2024</th><th scope="col">2030</th></tr></thead><tbody>' + tb + '</tbody>';
+    el.chart2Title.textContent = 'Value by vaccine, 2024 vs 2030 (' + unitLabel(s) + ')';
+  }
+
+  function drawCharts() {
+    if (!current) return;
+    drawYearChart(current.m, current.s);
+    drawVaccineChart(current.m, current.s);
   }
 
   function cell(tag, text, cls, attrs) {
@@ -252,7 +309,8 @@
     el.share.textContent = pct(m.share2, 1);
     el.doses.textContent = nf1.format(m.doses24);
 
-    drawChart(m, s);
+    current = { m: m, s: s };
+    drawCharts();
     drawTable(m, s);
 
     var msg = 'Market value in 2030: ' + s.cur + ' ' + money(m.tot[last], s) + ' million. ' +
@@ -270,8 +328,7 @@
     render();
   }
 
-  function init(data) {
-    rows = data;
+  function init() {
     [el.adj, el.p1, el.p2, el.fx, el.curRmb, el.curEur].forEach(function (c) {
       c.addEventListener('input', render);
       c.addEventListener('change', render);
@@ -279,18 +336,24 @@
     el.reset.addEventListener('click', reset);
     app.classList.add('vm-ready');
     el.results.hidden = false;
-    showStatus('');
     render();
+
+    // Redraw the charts at their new size when the layout changes.
+    if (window.ResizeObserver) {
+      var widths = [el.chart.clientWidth, el.chart2.clientWidth], frame = null;
+      var ro = new ResizeObserver(function () {
+        var now = [el.chart.clientWidth, el.chart2.clientWidth];
+        if (now[0] === widths[0] && now[1] === widths[1]) return;
+        widths = now;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(drawCharts);
+      });
+      ro.observe(el.chart);
+      ro.observe(el.chart2);
+    } else {
+      window.addEventListener('resize', drawCharts);
+    }
   }
 
-  showStatus('Loading the data…');
-  fetch(csvUrl)
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    })
-    .then(function (t) { init(parseCsv(t)); })
-    .catch(function () {
-      showStatus('The calculator could not load its data file. Please reload the page, or use the Excel file below, which has the same model.');
-    });
+  init();
 })();
