@@ -149,7 +149,7 @@ p { margin: 0 0 1rem; }
 
 figure { margin: 0 0 2.5rem; }
 figure img { width: 100%; border: 1px solid var(--line); border-radius: 0.5rem; }
-figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; }
+figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-style: italic; line-height: 1.5; color: var(--text); }
 
 .credit { font-weight: 500; }
 
@@ -251,3 +251,12 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; }
 @media (max-width: 30em) { .vtable { font-size: 0.85rem; } .vtable th, .vtable td { padding-right: 0.3rem; } }
 
 .download { margin: 1rem 0 0; font-weight: 600; }
+
+/* Numbered walkthrough and video block */
+.steps { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: step; }
+.steps > li { counter-increment: step; margin: 0 0 3rem; }
+.steps > li > p::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; margin-right: 0.75rem; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent); font-weight: 700; font-size: 0.95rem; vertical-align: 0.05rem; }
+.steps > li > figure { margin: 1.25rem 0 0; }
+.steps > li > figure + figure { margin-top: 2rem; }
+.video-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 0.5rem; }
+.video-block .video-link { margin: 0.6rem 0 0; font-weight: 500; }

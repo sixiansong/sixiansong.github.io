@@ -270,3 +270,32 @@ Start from the latest `main` on a new branch. Text on the work pages stopped at 
 - All nine pages were opened at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
 - At full width the Schneider chart is very large, with oversized labels, because the chart scales with its width.
 - Follow-up in the same round, at my request: (1) The Schneider chart is redrawn for the full width instead of scaled up. A new wide layout (viewBox 984 × 380, bars spread across the width) is used from 768 px wide upward, so at 1280 px it is 380 px tall and its text is 17 px. Below 768 px the earlier compact chart is used (at most 360 px wide, text 12 to 14 px at 375 px). The numbers, the dashed forecast bar, the "(forecast)" label and the screen-reader table are unchanged. At exactly 768 px the wide chart's text is about 12.6 px. (2) In About, Experience now has the full content width, one item per row with the job title and then the organization and dates on one line (on phones the dates may wrap), and Skills and Languages sit below it side by side from 640 px wide upward. The version query is now `?v=12` on all pages. I re-ran all checks on all nine pages at 375, 768 and 1280 px: no sideways scrolling, no console errors, links, images and the phone menu work, no skipped heading levels, and text blocks and images still share the same edges.
+
+## 2026-12-13 — Round 12: rework of the two Pfizer pages and a new caption style
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `assets-round-12` (the DTP demo video and its poster, new DTP and Pfizer screenshots). Summary of the prompt:
+
+- Captions on every page: smaller (about 0.875rem), light (weight 300), italic, still solid `#111`; load Inter light and italic in the Google Fonts link on every page.
+- A reusable video block (a figure with a native `<video controls preload="metadata" playsinline>`, the poster, width and height, a caption and a "Download the video (MP4)" link) that fills the content width, keeps 16:9 and works on phones.
+- DTP page: a new note, a "Watch the demo" section after "About the tool", and a numbered "How it works" walkthrough with three steps, each with its image, caption and alt text; the two old screenshots removed and deleted; "What it does", "The key rule" and "How it was delivered" kept; the home card image changed to `report-page-example.webp`.
+- Daily report page: a new note; the new pivot image; a numbered "How it works" walkthrough with four steps (five images); the three "I added / I maintain / I made" bullets replaced by a "Keeping it reliable" section with three points; the new result image; the unused old image files deleted; the home card image changed to `report-page-franchise.webp`; room left for a demo video in the next round.
+- Version query `?v=13` on all pages, the usual checks including that the video loads and plays, then a log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `css/site.css`: figure captions are 0.875rem, weight 300, italic, in `#111`. New styles for the numbered walkthrough (a number badge in front of each step, images at the full content width) and for the video block (full width, 16:9, rounded border, download link below).
+- The Google Fonts link on all nine pages now also loads Inter light and the italics.
+- `work/dtp-weekly-report.html`: the new note, the "Watch the demo" section with the video block (`videos/dtp-weekly-report-demo.mp4`, poster `video-poster.webp`), and the three-step "How it works" walkthrough with the requested text, captions and alt text. The two old r21 screenshots are gone from the page and deleted.
+- `work/pfizer-daily-sales-report.html`: the new note, the new pivot and result images, the four-step "How it works" walkthrough inside "What I built", and the "Keeping it reliable" section. The five old stills (02, 04, 05, 06, 07) are deleted; `01-background.webp` is still used.
+- `index.html`: the two cards use the new images and alt text.
+- Every stylesheet and script link ends in `?v=13`, and `AGENTS.md` shows `?v=13`.
+- Nothing visible was added for the next video on the daily report page; the new walkthrough section simply has no gaps in it that need rebuilding.
+
+**Checked or changed**
+
+- All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px all text blocks and images share the same left and right edges.
+- The video was tested through a server that supports range requests: at all three widths it loads its metadata (57.7 s), keeps a 16:9 shape (335 × 188, 728 × 410 and 984 × 554 px), and plays. The poster shows before play and the download link works.
+- The test screenshots were kept outside the repository.
+- Google Fonts cannot be reached from this environment, so the light and italic Inter files could not be loaded here; the captions were checked with the fallback font.
