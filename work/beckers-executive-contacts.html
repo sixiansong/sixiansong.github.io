@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keeping Executive Healthcare Contacts Current (Becker’s Healthcare) — Sixian Song</title>
+  <meta name="description" content="A Chicago LEAD student project for Becker&rsquo;s Healthcare: an agentic workflow that finds out-of-date executive records, with people making every final decision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">Chicago LEAD with Northwestern FORGE &middot; Fall 2026 &middot; Team project</p>
+        <h1>Keeping Executive Healthcare Contacts Current (Becker&rsquo;s Healthcare)</h1>
+        <p class="lead prose">An agentic workflow that finds out-of-date executive records for Becker&rsquo;s Healthcare and gives people a short weekly list of suggested changes to review.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Healthcare</li>
+          <li>Agentic workflow</li>
+          <li>Team project</li>
+        </ul>
+        <div class="prose">
+          <p>This was a Chicago LEAD student project with Northwestern FORGE, Fall 2026, for the client Becker&rsquo;s Healthcare, a healthcare media company for hospital and health system executives. The team was Swathishri Balachandar, Jiayi Zheng, Sixian Song and Zhansaya Batyrbek. We presented the poster at the FORGE poster session in Evanston on December 7, 2026.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="problem-title">
+        <h2 id="problem-title">The problem</h2>
+        <div class="prose">
+          <p>Becker&rsquo;s needs to find executive records that are out of date, learn what changed, and keep them current, without checking tens of thousands of records by hand. Records are merged from several sources, and executives change jobs often. Today, errors surface only when an editor spots one.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">Our approach</h2>
+        <div class="prose">
+          <p>We built an agentic workflow: an AI agent that searches the web, reads pages and applies our rules step by step. It has four steps.</p>
+          <ol class="bullets">
+            <li><b>Prioritize:</b> rank records by how likely they are out of date.</li>
+            <li><b>Search:</b> look for public evidence that something changed.</li>
+            <li><b>Evaluate:</b> check the evidence against clear rules. A change needs 2 sources that agree, and weak evidence goes on a WATCH list for next week.</li>
+            <li><b>Review:</b> a person makes every final decision, from a short weekly list of suggested changes with evidence.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="finding-title">
+        <h2 id="finding-title">Key finding</h2>
+        <div class="prose">
+          <p class="lead">Full automation was not the right answer. AI investigates, people decide.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="tested-title">
+        <h2 id="tested-title">What we tested</h2>
+        <div class="prose">
+          <ul class="bullets">
+            <li>Whether the priority score finds outdated records first.</li>
+            <li>Which of three web tools works best: TinyFish, Firecrawl and Exa.</li>
+            <li>Whether revising the evidence rules helped.</li>
+          </ul>
+          <p>The details are on the poster below.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="part-title">
+        <h2 id="part-title">My part</h2>
+        <div class="prose">
+          <p>I was responsible for the team&rsquo;s Business Priorities and Validation workstream. I co-wrote the SQL queries in Snowflake with my teammate Jiayi Zheng to pull the records for review, and I ran the final (version 4) evidence rules with Firecrawl, one of the three tools we compared.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="state-title">
+        <h2 id="state-title">Current state</h2>
+        <div class="prose">
+          <ul class="bullets">
+            <li><b>Built and tested:</b> the priority score, and the agent with its rules, tested on 60 executives with 3 tools.</li>
+            <li><b>Mockup:</b> the weekly review list.</li>
+            <li><b>Not built yet:</b> the weekly automatic run, and the approval and database update.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="poster-title">
+        <h2 id="poster-title">The poster</h2>
+        <p class="note">Web version of our team poster. Three unfinished placeholder notes and two database-size figures were removed; everything else is as presented. Names and organizations in the example are fictional.</p>
+        <figure class="poster">
+          <a href="../images/beckers-executive-contacts/beckers-poster-web.webp"><img src="../images/beckers-executive-contacts/beckers-poster-web.webp" width="1600" height="2400" alt="Team poster titled Keeping Executive Healthcare Contacts Current with Agentic Workflows, with the key finding that full automation was not the right answer. Its sections are the problem, users and use, approach, architecture and weekly workflow, an example record, evaluation of three questions, current state and next steps." loading="lazy"></a>
+          <figcaption>The full poster. <a href="../images/beckers-executive-contacts/beckers-poster-web.webp">Open it at full size</a> (click or tap the poster), because its text is small.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="credits-title">
+        <h2 id="credits-title">Credits</h2>
+        <div class="prose">
+          <p>Client: Becker&rsquo;s Healthcare. Program: Chicago LEAD with Northwestern FORGE, Fall 2026. Team: Swathishri Balachandar, Jiayi Zheng, Sixian Song and Zhansaya Batyrbek.</p>
+        </div>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="pfizer-daily-sales-report.html">Daily Sales Report Automation at Pfizer China</a></li>
+          <li><a href="dtp-weekly-report.html">Lorbrena DTP Weekly Report Automation</a></li>
+          <li><a href="novel-library-extension.html">Baihua Novel Library, a Chrome Extension</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
