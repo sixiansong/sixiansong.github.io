@@ -182,3 +182,18 @@ Start from the latest `main` on a new branch and merge `assets-round-6` (it adds
 - All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. I looked at the new page at phone width, and the Chinese characters display. The test screenshots were kept outside the repository.
 - I compared the page text with the prompt. Layout changes only: headings for the parts of my paper, bullet lists, and curly quotation marks. Journal names are in italics.
 - The external links and the Inter font could not be tested from this environment.
+
+## 2026-12-13 — Round 7: graduation date fix
+
+**Asked**
+
+Start from the latest `main` on a new branch. In the About section of `index.html`, change "with an expected graduation in January 2028" to "with an expected graduation in December 2027", and change nothing else. Check the home page at 375 and 1280 px, add a short log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- One word change in the About paragraph of `index.html`: the expected graduation is now December 2027. No other file was changed except this log.
+
+**Checked or changed**
+
+- I searched the site's HTML and the README for other mentions of the old date and found none.
+- The home page was opened in headless Chromium at 375 and 1280 px: no sideways scrolling and no console errors, and the About paragraph shows the new date. Test screenshots were kept outside the repository.
