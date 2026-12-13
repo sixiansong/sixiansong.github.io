@@ -6,7 +6,6 @@
   --accent-soft: #e8f4ec;
   --line: #d9e2dc;
   --wide: 64rem;
-  --prose: 40rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -53,7 +52,6 @@ a:hover { text-decoration-thickness: 2px; }
 .skip-link:focus { top: 1rem; }
 
 .wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem; }
-.prose { max-width: var(--prose); }
 
 /* Header */
 .site-header { padding: 1.25rem 0; }
@@ -141,7 +139,6 @@ p { margin: 0 0 1rem; }
 
 /* Work item pages */
 .back-link { display: inline-block; font-weight: 600; margin-bottom: 1.5rem; }
-.work-page h1 { max-width: 26ch; }
 .work-page section { padding: 2rem 0; }
 .link-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .link-row a { font-weight: 600; }
@@ -150,8 +147,8 @@ p { margin: 0 0 1rem; }
 .findings b { font-weight: 700; }
 
 figure { margin: 0 0 2.5rem; }
-figure img { border: 1px solid var(--line); border-radius: 0.5rem; }
-figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width: var(--prose); }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 0.5rem; }
+figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; }
 
 .credit { font-weight: 500; }
 
@@ -162,7 +159,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .about-grid h3:not(:first-child) { margin-top: 2rem; }
 
 /* Work item pages: notes and lists */
-.note { border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; font-weight: 600; margin: 1.5rem 0 0; max-width: var(--prose); }
+.note { border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; font-weight: 600; margin: 1.5rem 0 0; }
 .bullets { margin: 0 0 1rem; padding-left: 1.25rem; }
 .bullets li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
 .more-work h2 { font-size: 1.2rem; }
@@ -173,7 +170,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .more-work li { margin-bottom: 0.5rem; }
 
 /* Poster on a work page */
-.poster { max-width: 52rem; margin-top: 1.5rem; }
+.poster { margin-top: 1.5rem; }
 .poster a img { cursor: zoom-in; }
 .tags + .prose { margin-top: 1.5rem; }
 
@@ -181,7 +178,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* Comparison tables: columns on wide screens, stacked rows on phones */
-.compare { width: 100%; max-width: 56rem; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 1rem; line-height: 1.5; }
+.compare { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 1rem; line-height: 1.5; }
 .compare th, .compare td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 .compare thead th { font-weight: 700; border-bottom: 2px solid var(--text); }
 .compare tbody th { font-weight: 700; width: 20%; }
@@ -197,12 +194,12 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 /* Bar chart drawn as inline SVG */
 .chart { margin: 1.5rem 0 2rem; }
 .chart-title { font-size: 1.1rem; margin: 0 0 0.75rem; }
-.chart svg { display: block; width: 100%; max-width: 32rem; height: auto; }
+.chart svg { display: block; width: 100%; height: auto; }
 .chart svg text { fill: #111; font-family: inherit; }
 .chart .bar { fill: var(--accent); }
 .chart .bar-forecast { fill: #fff; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .chart .axis { stroke: #111; stroke-width: 1.5; }
-.chart-source { margin-top: 0.75rem; font-size: 0.95rem; max-width: var(--prose); }
+.chart-source { margin-top: 0.75rem; font-size: 0.95rem; }
 
 /* Vaccine model calculator */
 .vm-app { margin-top: 1.5rem; }
@@ -230,7 +227,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .vm-tile dt { font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
 .vm-tile dd { margin: 0.2rem 0 0; font-weight: 700; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; }
 .vm-unit { display: block; font-size: 0.9rem; font-weight: 500; letter-spacing: 0; margin-top: 0.15rem; }
-.vm-note { max-width: var(--prose); }
+.vm-note { }
 
 .vm-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 0.5rem; padding: 0; font-weight: 500; }
 .vm-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -238,7 +235,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .vm-swatch.c1 { background: #bfe0cb; }
 .vm-swatch.c2 { background: var(--accent); }
 
-.vtable { width: 100%; max-width: 56rem; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; line-height: 1.4; }
+.vtable { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; line-height: 1.4; }
 .vtable th, .vtable td { padding: 0.55rem 0.5rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
 .vtable thead th { font-weight: 700; border-bottom: 2px solid var(--text); vertical-align: bottom; }
 .vtable tbody th { font-weight: 600; }

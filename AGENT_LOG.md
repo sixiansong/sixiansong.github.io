@@ -250,3 +250,22 @@ Start from the latest `main` on a new branch. Remove `max-width: var(--prose)` f
 
 - At 1280 px all three intro lines fit on one line. At 768 px the first intro takes two lines and the other two take one; at 375 px they take three, two and one. The introduction paragraph under the name is unchanged.
 - All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
+
+## 2026-12-13 — Round 11: text as wide as the images, on every page
+
+**Asked**
+
+Start from the latest `main` on a new branch. Text on the work pages stopped at 40rem while the screenshots used the full content width. Make every text block use the same full content width as the images, on all nine pages: `.prose` paragraphs and lists, the home page introduction, the About text, `figcaption`, `.note`, `.chart-source`, `.vm-note`, any other text block and the work page h1 (remove `max-width: 26ch`). Tables, the posters and the Schneider chart should also use the full width. Search the CSS, HTML and JavaScript for any other width limits on text and remove them. Keep phones as they are. Raise the version query to `?v=11`. Check every page at 1280 px for shared left and right edges, and at 375 and 768 px for the usual checks. Then a log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `css/site.css`: removed the width limits on `.prose`, `figcaption`, `.note`, `.chart-source`, `.vm-note`, the work page h1 (26ch), `.poster` (52rem), `.compare` and `.vtable` (56rem) and `.chart svg` (32rem), and deleted the now unused `--prose` variable. The screenshots on the College-Town page are narrower than the content width as files, so figure images now fill the width (`width: 100%`).
+- I searched all HTML files and the JavaScript for inline styles or other width limits on text and found none. The only remaining `max-width` rules are the 984 px content column, `img { max-width: 100% }` and the phone breakpoints.
+- Every stylesheet and script link on all nine pages now ends in `?v=11`, and the example in `AGENTS.md` shows `?v=11`.
+
+**Checked or changed**
+
+- At 1280 px I measured the left and right edges of every paragraph, caption, note, heading, image, table, poster and chart on all nine pages: they share the same edges (148 and 1132 px), and no wrapped text block ends well before the right edge. The only exceptions are by design: the home card images (40% column) and the cells and tiles inside tables and the calculator grid.
+- The home page About section keeps its two-column block (Experience on the left, Skills and Languages on the right) under the full-width paragraph. The block itself spans the full content width.
+- All nine pages were opened at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
+- At full width the Schneider chart is very large, with oversized labels, because the chart scales with its width.
