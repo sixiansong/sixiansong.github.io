@@ -338,3 +338,22 @@ Start from the latest `main` on a new branch. (1) Daily report page: replace the
 - Both videos still load and play at 375 and 1280 px, and the 768 px layout was checked for overflow.
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px all text and images share the same edges. The test screenshots were kept outside the repository.
 - The CSS change applies to all work pages, so the gaps between sections are now even on every work page, not only on the two Pfizer pages.
+
+## 2026-12-13 — Round 15: new DTP demo video, and the Windows .exe made clear
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `origin/assets-round-15`, which replaces `videos/dtp-weekly-report-demo.mp4` (now a 3:23 walkthrough with voice, 8.8 MB) and `images/dtp-weekly-report/video-poster.webp`; these two files must not be edited. On the DTP page: a new video caption, the video fallback text reduced to "Your browser cannot play this video.", a new meta description, a new first sentence in "What it does", and "How it was delivered" moved right after "What it does", renamed "Packaged as a Windows .exe", with two new paragraphs; and the stray "</p>" line after the note removed. On the daily report page: the same fallback text and the same stray line removed. No CSS or JavaScript change, so the version query stays at `?v=14`. Check both pages at 375 and 1280 px, add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- The merged branch replaced the DTP video (8,765,935 bytes, 1920 x 1080, 202.6 s with an audio track) and its poster (1600 x 900). I did not edit either file.
+- `work/dtp-weekly-report.html`: the new figcaption, the shorter fallback text, the new meta description, the new first sentence of "What it does" (the rest of the paragraph is unchanged), the section moved right after "What it does" with the heading "Packaged as a Windows .exe" and the two new paragraphs (with `&rsquo;` and `&ldquo;`/`&rdquo;` entities), and the stray line removed. The page order is now: About the tool, Watch the demo, What it does, Packaged as a Windows .exe, How it works, The key rule.
+- `work/pfizer-daily-sales-report.html`: the shorter fallback text, and the stray line removed.
+- No CSS or JavaScript changed, so the version query stays `?v=14`.
+
+**Checked or changed**
+
+- Both videos load and play at 375, 768 and 1280 px, keep a 16:9 shape, and have controls and sound. The new DTP video reports a duration of 202.7 s.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px text and images share the same edges. The gaps between sections on both pages are all 64 px, including the moved section. The test screenshots were kept outside the repository.
+- The stray "</p>" line was a leftover from my round 14 edit of the note box; it is now removed from both pages, and no other page has one.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lorbrena DTP Weekly Report Automation — Sixian Song</title>
-  <meta name="description" content="An offline application that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.">
+  <meta name="description" content="A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap">
@@ -40,7 +40,6 @@
           <li>Pharma</li>
         </ul>
         <p class="note">All numbers on this page are made up for this example. The video and the screenshots show the original tool (version r21, August 2026), run on example input files. The report page is re-drawn in the layout of the weekly deck with the same made-up numbers. A few labels that the tool shows only in Chinese were translated into English.</p>
-</p>
       </section>
 
       <section aria-labelledby="about-title">
@@ -56,16 +55,16 @@
         <figure class="video-block">
           <video controls preload="metadata" playsinline width="1920" height="1080" poster="../images/dtp-weekly-report/video-poster.webp">
             <source src="../videos/dtp-weekly-report-demo.mp4" type="video/mp4">
-            Your browser cannot play this video. You can download it below.
+            Your browser cannot play this video.
           </video>
-          <figcaption>A one-minute demo of the original tool, run on example files with made-up numbers.</figcaption>
+          <figcaption>A walkthrough with voice: what DTP is, the weekly routine by hand, the key rule, how the tool was packaged as a Windows .exe, the tool itself, the exports and the result. All figures in the video are made up.</figcaption>
         </figure>
       </section>
 
       <section aria-labelledby="does-title">
         <h2 id="does-title">What it does</h2>
         <div class="prose">
-          <p>The tool is an offline local application. The analyst loads one BAI DTP workbook and one TTH history workbook. The tool then detects:</p>
+          <p>The tool is a Windows application that runs locally on the laptop. The analyst loads one BAI DTP workbook and one TTH history workbook. The tool then detects:</p>
           <ul class="bullets">
             <li>the cutoff date, the fiscal month (AP) and the time progress;</li>
             <li>DTP and TTH totals, and DTP contribution (DTP divided by TTH);</li>
@@ -73,6 +72,14 @@
             <li>province results.</li>
           </ul>
           <p>It runs QA checks before anything is exported. It then exports the report: an Excel workbook, and a 17-slide PowerPoint deck whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="delivered-title">
+        <h2 id="delivered-title">Packaged as a Windows .exe</h2>
+        <div class="prose">
+          <p>I built and tested the tool on my Mac with Codex. The team works on Windows laptops without Python, so I packaged it with PyInstaller as a single Windows .exe. On a company laptop, the analyst unzips one folder and double-clicks to start.</p>
+          <p>The tool runs locally on the laptop and uses the laptop&rsquo;s own Excel, PowerPoint and think-cell for the exports. The Excel export has a &ldquo;chart data&rdquo; sheet with exactly the numbers sent to think-cell, and after export the tool checks every chart and rejects an incomplete deck. The team used it.</p>
         </div>
       </section>
 
@@ -107,13 +114,6 @@
         <h2 id="rule-title">The key rule</h2>
         <div class="prose">
           <p>A month in progress is compared with the same number of days in earlier periods (for example, the first 24 days of each month), against the previous months and quarterly averages. This way, a partial month is not read as a drop in sales.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="delivered-title">
-        <h2 id="delivered-title">How it was delivered</h2>
-        <div class="prose">
-          <p>I built the tool on my Mac first, then packaged it as a Windows executable so the company&rsquo;s Windows laptops could run it without Python. The team used it.</p>
         </div>
       </section>
 
