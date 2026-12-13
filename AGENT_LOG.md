@@ -390,3 +390,20 @@ Start from the latest `main` on a new branch and merge `origin/assets-round-17`,
 - On the DTP page at 375 and 1280 px, the video loads its metadata (301.4 s), keeps a 16:9 shape, plays from the start, and plays through to the end (it reached the "ended" event from 4 seconds before the end). There were no console errors and no sideways scrolling. At 768 px it also loads and plays.
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The test screenshots were kept outside the repository.
 - I did not play all 5 minutes in real time; I tested the start, and the last seconds through the end event.
+
+## 2026-12-13 — Round 18: DTP demo video with its own color
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `origin/assets-round-18`, which replaces `videos/dtp-weekly-report-demo.mp4` (now 5:05, 18.4 MB) and `images/dtp-weekly-report/video-poster.webp`. In the new version, the scenes drawn for the video (title card, chapter labels, diagrams, result page) use a green accent, so it looks different from the daily report video; the screen recordings of the tool itself are unchanged. Neither file may be edited. No HTML, CSS or JavaScript change, and the caption stays. Check the DTP page at 375 and 1280 px (the new poster shows, the video loads and plays to the end, no console errors), add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- The merged branch replaced the video (18,391,375 bytes, 1920 x 1080, 304.5 s with an audio track) and the poster (1600 x 900, 33,044 bytes). I did not edit either file. No HTML, CSS or JavaScript changed, and the caption is as before.
+
+**Checked or changed**
+
+- The whole video file decodes without errors (checked with ffmpeg).
+- On the DTP page at 375 and 1280 px, the new poster shows before play (the title card with the green accent line), and the video loads its metadata (the player shows 5:04, the file is 304.5 s), keeps a 16:9 shape, plays from the start, and plays through to the end (it reached the "ended" event from 4 seconds before the end). There were no console errors and no sideways scrolling. At 768 px it also loads and plays.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The test screenshots were kept outside the repository.
+- I did not play all 5 minutes in real time; I tested the start, and the last seconds through the end event.
