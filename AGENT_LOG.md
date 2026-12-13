@@ -128,3 +128,33 @@ Start from the latest `main` on a new branch, and do the following. Summary of t
 - I read the new page against the prompt and kept the facts, numbers, names and standards as written. Layout changes only: the numbered sections, bullet lists, and splitting the biosafety levels P1 and P2, P3 and P4 into a short list.
 - The 2025 bar is outlined with a dashed line and labelled "(forecast)", so it does not rely on color alone.
 - One item to double-check in the source text: the "1+5+N" layout is described as one national center and regional centers covering seven regions. The page keeps it exactly as written.
+
+## 2026-12-13 — Round 5: vaccine market model, Excel file and calculator
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `origin/assets-round-5` (it adds `data/vaccine-model-inputs.csv`). Summary of the prompt:
+
+- A new work item that rebuilds, with simulated numbers, a vaccine market-sizing method from my BenHealth (Shanghai) Medical Consulting internship. Every number is made up; no real market figures, client names or report names.
+- The method in five steps: base-year doses for 2024; doses for 2025 to 2030 from each vaccine's own growth rate; value as doses times price, with an optional annual price change for Class I and Class II (default 0%); grouping into Class I (government-funded) and Class II (self-paid); and the results (total value, year-on-year growth, CAGR 2024 to 2030, class shares, and the value in EUR at 7.8 RMB per EUR).
+- With the defaults, the results must be RMB 36,540 million in 2024 and RMB 44,533 million in 2030, CAGR 3.35%, Class II share 90.8% and 93.5%, Class I CAGR −2.54%, Class II CAGR 3.86%, and 473.0 million doses in 2024.
+- An Excel file, `files/vaccine-market-model-simulated.xlsx`, built with openpyxl and real formulas, with the sheets Read me, Inputs, Volume, Value and Summary (with a stacked column chart). Input cells in blue, everything else black, no grey text. Recalculate it and confirm the default results.
+- A page, `work/vaccine-market-model.html`, with the given title, eyebrow, tags and note box; "My part" with one sentence only; the five steps in plain words; an interactive calculator that reads the CSV and uses the same formulas as the Excel file (growth adjustment, price change for each class, RMB or EUR with an exchange rate, results that update at once, a labeled stacked bar chart in inline SVG, a table by vaccine, polite announcements for screen readers, labeled controls and a Reset button); and a download link for the Excel file with its size.
+- A home card after the Schneider item, with an image rendered from the calculator's chart in headless Chromium, and the item added to the "More work" lists.
+- The usual checks at 375, 768 and 1280 px, and at least three non-default settings in the page compared with the same calculation in Python. Then today's log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `files/vaccine-market-model-simulated.xlsx` (23 KB) with the five sheets and live formulas: Volume and Value refer to Inputs, class rows use SUMIF, and Value has year-on-year growth, CAGR, class shares and the EUR total. Number formats, frozen header rows and column widths are set. The file was recalculated in LibreOffice so that it opens with values already filled in; the formulas are kept.
+- `work/vaccine-market-model.html` with all the required sections, and `js/vaccine-model.js`, which reads `data/vaccine-model-inputs.csv` and computes everything in the browser. The stacked bar chart is inline SVG with a value at the end of each bar and a hidden table with the same numbers; the by-vaccine table also shows the Class I, Class II and total rows. Result changes are announced in a polite live region.
+- `css/site.css`: styles for the calculator, the by-vaccine table and the download block.
+- Home page: a new card after the Schneider item, with `images/vaccine-market-model/calculator-chart.webp`, rendered from the calculator's own chart at its default settings. The "More work" lists on all other work pages include the new page.
+
+**Checked or changed**
+
+- A Python version of the method gives all the required default results: 36,540 and 44,533 million RMB, CAGR 3.35%, Class II share 90.8% and 93.5%, Class I CAGR −2.54%, Class II CAGR 3.86%, and 473.0 million doses.
+- The recalculated Excel file has no formula errors on any sheet and matches the required default results. Two non-default input sets also matched Python.
+- The page was tested at the defaults and at five non-default settings (including negative and positive growth adjustments, price changes for each class, and EUR with exchange rates 7.5 and 8.2). For each, 39 values were compared with Python (the result tiles, all 14 vaccine values for 2024 and 2030, the class and total rows and their CAGRs), with no mismatches. Reset returns to the defaults.
+- All eight pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling (including the calculator, chart and table), no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. The Excel and CSV downloads return successfully. The test screenshots were kept outside the repository.
+- One addition beyond the listed assumptions: the Inputs sheet has an extra "volume growth adjustment" cell (default 0), so that the Excel file and the calculator have the same controls. At the default it changes nothing.
+- The external links and the Inter font could not be tested from this environment.
