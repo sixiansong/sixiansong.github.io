@@ -570,3 +570,22 @@ Merge `origin/assets-round-27`, which replaces `images/vaccine-market-model/calc
 **Checked or changed**
 
 - The home page at 375 and 1280 px has no sideways scrolling, no console errors and no broken images, and the card shows the two cyan charts. All nine pages passed the standard checks. This also settles the open point from round 26 about the old green card image.
+
+## 2026-12-13 — Round 28: visual polish, one palette per page
+
+**Asked**
+
+New home card images for the vaccine and Schneider items (from `origin/assets-round-28`); remove the old dark green from the whole site and use the ice-water cyan palette by default and the mint palette on the Schneider page; step rows on the vaccine page; a flatter Schneider page; "BenHealth" in About; `?v=20`.
+
+**Agent produced**
+
+- Card images `card-results-charts.webp` and `card-market-policy.webp` with your alt texts; the two old card images are deleted.
+- `css/site.css`: the default palette in `:root` is cyan and `.pal-schneider` overrides it with mint. Links are `#111` with an accent underline (2 px on hover), the focus outline is 3 px in the darkest color, tags use the lightest color, step numbers follow the page palette, and no white text on dark fills is left. No old green remains in any CSS, HTML or JS file.
+- Vaccine page: the five steps are full-width rows from 48em, with the formula chip in a fixed right-hand column on one line. Phones keep the stacked cards.
+- Schneider page: cards are white with a mint border. Only the Medical lab card, the P4 step, the National tier, the takeaway and the "roughly doubled" line keep a fill. The regional and 1+5+N rows size to their own content.
+- About: "BenHealth". Version query `?v=20` on all pages and in `AGENTS.md`.
+
+**Checked or changed**
+
+- The chip column is 20rem wide, not about 17rem: the longest formula measures 316 px on one line, so a narrower column would break it. All five chips fit at 768 and 1280 px.
+- All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no 404s. A computed-color scan found none of the old greens. The calculator still matches the Python model and both charts update with the sliders. Test screenshots stayed outside the repository.

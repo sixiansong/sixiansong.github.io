@@ -5,7 +5,7 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 ## Technology
 - Plain HTML, CSS and JavaScript. No build step and no framework.
 - Shared styles live in `css/site.css`. Use JavaScript only where it is needed, such as the phone menu (`js/site.js`).
-- Every stylesheet and script link carries a version query, for example `css/site.css?v=19`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
+- Every stylesheet and script link carries a version query, for example `css/site.css?v=20`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
 - GitHub Pages publishes the repository root from the `main` branch. Use relative paths, and match the exact upper and lower case of file names.
 
 ## Content
