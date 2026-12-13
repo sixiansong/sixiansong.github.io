@@ -122,8 +122,9 @@ p { margin: 0 0 1rem; }
 .tags li { background: var(--accent-soft); color: var(--text); font-size: 0.875rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; }
 
 /* About */
-.about-grid { display: grid; gap: 2.25rem 3rem; margin-top: 2rem; }
-@media (min-width: 52em) { .about-grid { grid-template-columns: 1.4fr 1fr; } }
+.about-grid { display: grid; gap: 2.25rem; margin-top: 2rem; }
+.about-split { display: grid; gap: 2.25rem 3rem; }
+@media (min-width: 40em) { .about-split { grid-template-columns: 1fr 1fr; } }
 .about-grid h3 { margin-bottom: 0.6rem; }
 .plain-list { list-style: none; margin: 0 0 1rem; padding: 0; }
 .plain-list li { margin-bottom: 0.9rem; }
@@ -195,6 +196,9 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; }
 .chart { margin: 1.5rem 0 2rem; }
 .chart-title { font-size: 1.1rem; margin: 0 0 0.75rem; }
 .chart svg { display: block; width: 100%; height: auto; }
+.chart .chart-wide { display: none; }
+.chart .chart-narrow { max-width: 22.5rem; }
+@media (min-width: 48em) { .chart .chart-wide { display: block; } .chart .chart-narrow { display: none; } }
 .chart svg text { fill: #111; font-family: inherit; }
 .chart .bar { fill: var(--accent); }
 .chart .bar-forecast { fill: #fff; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
