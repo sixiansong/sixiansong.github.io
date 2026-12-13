@@ -318,3 +318,23 @@ Start from the latest `main` on a new branch and merge `assets-round-13` (it add
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px all text and images share the same edges.
 - My page check first reported one image as not loaded on this page at 768 and 1280 px. The cause was the test, not the page: it scrolled back to the top before the last lazy-loaded images had finished loading. With a short pause at the bottom of the page, all images load at all three widths. I changed the test script to pause, and the test screenshots were kept outside the repository.
 - The 27 MB video downloads only when a visitor presses play or the download link (the page loads just the video's metadata first).
+
+## 2026-12-13 — Round 14: text and spacing fixes on the two Pfizer pages
+
+**Asked**
+
+Start from the latest `main` on a new branch. (1) Daily report page: replace the note box with the given text. (2) DTP page: replace the note box and the subtitle with the given texts, and make "About the tool" explain DTP, TTH and the weekly report first, then keep the sentence that this was my second tool, built with Codex. (3) On both pages remove the "Download the video" link, and make the space after a video block the same as after any other figure; check that all section gaps on the two pages look even. If CSS changes, raise the version query to `?v=14`. Check both pages at 375, 768 and 1280 px (videos still play, no sideways scrolling, no console errors), add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html`: the new note text, and the download link removed.
+- `work/dtp-weekly-report.html`: the new note text, the new subtitle, "About the tool" rewritten as two paragraphs (the terms first, in the requested order, then "This was my second tool during the same Pfizer (China) internship, built with Codex."), and the download link removed.
+- `css/site.css`: the unused rule for the download link is deleted. The extra space after the video came from the link's paragraph on top of the figure's own bottom margin. After the link was removed, the video gap matched the other figures, but the gaps between sections still varied (80, 104 or 112 px depending on what ended the previous section), so I added a rule that the last item in a section adds no bottom margin. All gaps between sections on the work pages are now 64 px.
+- The version query is `?v=14` on all pages, and `AGENTS.md` shows `?v=14`.
+
+**Checked or changed**
+
+- I measured the gap before every section heading on all eight work pages at 375 and 1280 px: all are 64 px, including the two Pfizer pages (the gap after the video block is the same as every other).
+- Both videos still load and play at 375 and 1280 px, and the 768 px layout was checked for overflow.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px all text and images share the same edges. The test screenshots were kept outside the repository.
+- The CSS change applies to all work pages, so the gaps between sections are now even on every work page, not only on the two Pfizer pages.

@@ -259,4 +259,10 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .steps > li > figure { margin: 1.25rem 0 0; }
 .steps > li > figure + figure { margin-top: 2rem; }
 .video-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 0.5rem; }
-.video-block .video-link { margin: 0.6rem 0 0; font-weight: 500; }
+
+/* Even gaps between sections on work pages: the last item of a section adds no extra space */
+.work-page section:not(.more-work) > :last-child,
+.work-page section:not(.more-work) > :last-child > :last-child { margin-bottom: 0; }
+.work-page section:not(.more-work) > .steps > li:last-child > figure:last-child { margin-bottom: 0; }
+.work-page .bullets li:last-child { margin-bottom: 0; }
+.work-page .findings li:last-child { margin-bottom: 0; }
