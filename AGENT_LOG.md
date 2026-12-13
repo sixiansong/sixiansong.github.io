@@ -234,3 +234,19 @@ Start from the latest `main` on a new branch. (1) Move Baihua Novel Library out 
 - All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
 - I measured the home page at all three widths: every card image has the same size, and the space between rows inside a group is 56 px everywhere. I looked at the group transitions on a phone and on a desktop.
 - The divider is a thin light green-grey line, not text, so the no-grey-text rule is not affected.
+
+## 2026-12-13 — Round 10: group intro lines use the full width
+
+**Asked**
+
+Start from the latest `main` on a new branch. Remove `max-width: var(--prose)` from `.group-intro` only, so the three group intro lines on the home page can use the full content width and do not wrap early on wide screens. Leave body paragraphs as they are. Raise the version query on all pages to `?v=10`. Check the home page at 375, 768 and 1280 px (at 1280 px each intro should fit on one line), add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- `css/site.css`: `.group-intro` no longer has a maximum width. No other rule changed.
+- Every stylesheet and script link on all nine pages now ends in `?v=10`, and the example in `AGENTS.md` shows `?v=10`.
+
+**Checked or changed**
+
+- At 1280 px all three intro lines fit on one line. At 768 px the first intro takes two lines and the other two take one; at 375 px they take three, two and one. The introduction paragraph under the name is unchanged.
+- All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, and the heading order has no skipped levels. The test screenshots were kept outside the repository.
