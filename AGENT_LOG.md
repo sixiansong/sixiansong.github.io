@@ -448,3 +448,21 @@ Nothing on the site may be downloadable. On the vaccine model page, delete the "
 - Two layout problems found and fixed: the hidden data table of chart 2 caused sideways scrolling at 375 px, and neighboring column totals touched at 375 px.
 - All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, links, images and the phone menu work, heading order is correct and section gaps are 64 px. Test screenshots were kept outside the repository.
 - The page's meta description, introduction and note box still mention the Excel file (your earlier wording). Please say if they should change now that the file is gone.
+
+## 2026-12-13 — Round 21: the Schneider research page made more visual
+
+**Asked**
+
+Make `work/schneider-healthcare-research.html` more visual with much less text: a flow diagram for the lab industry chain, cards with a tolerance scale for the three building types, a P1 to P4 ladder, hospital-lab and ICL cards, a smaller chart beside a policy timeline with a "roughly doubled" highlight and a takeaway callout, two cards with energy meters for infectious-disease hospitals and prevention institutes, a "1+5+N" tier diagram and two badges, and three regional cards. Keep every fact, the header, the note box and "More work". Put the styles in `css/site.css`, raise the version query to 16, check at 375, 768 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- New HTML for all sections except the header, note box and "More work", and a new block of `rs-` styles in `css/site.css`. All text is `#111` or the green link color.
+- The ICL chart is redrawn at 460 x 280 (text 14 px, 280 px tall) beside the policy timeline (55% and 45% from 900 px, stacked below). The dashed 2025 forecast bar, the hidden data table and the sources line are kept.
+- The version query is `?v=16` on all pages, and in `AGENTS.md`.
+
+**Checked or changed**
+
+- All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, heading order correct, section gaps 64 px, phone menu works. Chart text is 13 to 14 px on screen on every width. Test screenshots were kept outside the repository.
+- The body text is about 10% shorter by word count (669 to 603 words, counted from "Why this research" to "More work"), not half. The facts you listed are all still there, and I did not cut them. Most of the change is in layout: lists and tables became cards, a ladder, a timeline and badges.
+- I did not put a "5" in the "1+5+N" diagram. It shows national, regional (centers covering seven regions) and provincial tiers, so it does not contradict the seven regions.
