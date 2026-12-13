@@ -373,3 +373,20 @@ Start from the latest `main` on a new branch and merge `origin/assets-round-16`,
 
 - The video loads and plays at 375, 768 and 1280 px, keeps a 16:9 shape, has controls and sound, and reports a duration of 235.8 s.
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The gaps between sections on the DTP page are still all 64 px. The test screenshots were kept outside the repository.
+
+## 2026-12-13 — Round 17: updated DTP demo video, again
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `origin/assets-round-17`, which replaces `videos/dtp-weekly-report-demo.mp4` (now 5:01, 18.4 MB). The new version adds the Excel steps of the manual routine (pivot table, daily trend running totals, the VLOOKUP sheet, the TTH sheet) and shows all three think-cell datasheets being updated. The video file must not be edited, and the poster and the caption stay as they are. No HTML, CSS or JavaScript change. Check the DTP page at 375 and 1280 px (the video loads and plays to the end, no console errors), add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- The merged branch replaced the video: 18,448,658 bytes, 1920 x 1080, 301.3 s of video with 301.4 s of audio. I did not edit it. No HTML, CSS or JavaScript changed, and the poster and caption are as before.
+
+**Checked or changed**
+
+- The whole file decodes without errors (checked with ffmpeg).
+- On the DTP page at 375 and 1280 px, the video loads its metadata (301.4 s), keeps a 16:9 shape, plays from the start, and plays through to the end (it reached the "ended" event from 4 seconds before the end). There were no console errors and no sideways scrolling. At 768 px it also loads and plays.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The test screenshots were kept outside the repository.
+- I did not play all 5 minutes in real time; I tested the start, and the last seconds through the end event.
