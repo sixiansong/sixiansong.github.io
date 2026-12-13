@@ -540,3 +540,19 @@ The vaccine page must use only the ice-water cyan palette and the Schneider page
 **Checked or changed**
 
 - A scan of the computed colors (text, background, border, fill, stroke) of the components found no color of the other palette on either page, and no deep or saturated green. Both pages at 375 and 1280 px have no sideways scrolling and no console errors. All nine pages passed the standard checks. The calculator numbers still match the Python model. Test screenshots were kept outside the repository.
+
+## 2026-12-13 — Round 26: text that no longer matched the site
+
+**Asked**
+
+Fix the vaccine note, lead and description (the Excel file is no longer offered), the vaccine and DTP card descriptions, the DTP note (video windows re-drawn), and the novel library note (animations, added pointer). Then read every page once more and fix any other text, caption, alt text or description that no longer matches the site, without changing what is still correct. No CSS or JavaScript change; keep `?v=19`.
+
+**Agent produced**
+
+- The four requested text changes, with your wording.
+- A read-through of the home page and all eight work pages (visible text, captions, alt texts, meta descriptions and titles), and a search for "above", "below", "download", "Excel file", "CSV" and removed names. Two further fixes: the vaccine card title on the home page now uses a typographic apostrophe like the page title, and `README.md` now says "About section" instead of "About page".
+
+**Checked or changed**
+
+- All nine pages passed at 375, 768 and 1280 px: no console errors, no failed requests, no sideways scrolling. Nothing else needed changing. Test screenshots were not needed this round.
+- Not changed, for you to decide: the About section writes "Benhealth" while the vaccine page writes "BenHealth", and the home card image for the vaccine item (`calculator-chart.webp`) still shows the older green chart, although its alt text is still accurate.
