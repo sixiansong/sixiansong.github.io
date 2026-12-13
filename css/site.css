@@ -157,3 +157,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .more-work h2 { font-size: 1.2rem; }
 .more-work ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
 .more-work li { margin-bottom: 0.5rem; }
+
+/* Poster on a work page */
+.poster { max-width: 52rem; margin-top: 1.5rem; }
+.poster a img { cursor: zoom-in; }
