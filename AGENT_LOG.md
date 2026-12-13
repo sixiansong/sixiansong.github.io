@@ -502,3 +502,24 @@ Merge `origin/assets-round-23`, which replaces `notes-timeline.webp` and `note-e
 **Checked or changed**
 
 - At 375 and 1280 px both images load at their real size (900 x 750), appear side by side from 640 px and stacked below, and show the edited note with its confirm and cancel buttons. There was no sideways scrolling and no console errors. All nine pages still pass the standard page checks, and the version query is still `?v=17`. Test screenshots stayed outside the repository.
+
+## 2026-12-13 — Round 24: animated reading-notes images, and lighter palettes for two pages
+
+**Asked**
+
+Merge `origin/assets-round-24` (three animated WebP images with stills) and use them in "Reading notes" on the novel library page, each as a `<picture>` with the still for reduced motion. Delete the three images they replace. Recolor the charts, diagrams and cards on the vaccine and Schneider pages with two light palettes (ice-water cyan and celadon mint), with no deep or saturated green in those components. Raise the version query to 18, check every page at 375, 768 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- The merged animations and stills are unchanged. "Reading notes" now uses `notes-write.webp`, `note-edit-anim.webp` and `image-viewer-anim.webp`, each in a `<picture>` whose reduced-motion source is the still, with the right width and height, new captions and new alt texts. I deleted `notes-timeline.webp`, `note-edit.webp` and `image-viewer.webp`.
+- Palettes are CSS variables scoped to `.pal-vaccine` and `.pal-schneider` in `css/site.css`. On the vaccine page the step cards, sliders (track, fill and thumb), radio buttons, Reset button, result panel, chart bars, gridlines, axes, legends and class tags follow your color list. On the Schneider page the chain cards, building cards, medical lab card, meters, P1 to P4 ladder, ICL chart, timeline, callout, hospital and institute cards, tiers, badges and regional cards follow it too.
+- The vaccine charts now take their colors from CSS classes (instead of colors set in the script), and I added light gridlines to both charts.
+- The version query is `?v=18` on all pages and in `AGENTS.md`. I added a line to `AGENTS.md` saying that the two palette text colors on these two pages are allowed (they are dark blue-green, not grey).
+
+**Checked or changed**
+
+- All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no 404s, heading order correct, section gaps 64 px, phone menu works. Test screenshots were kept outside the repository.
+- A scan of the computed colors of the components on both pages found no `#0a6b36`, `#8cc63f` or old tint. The page text, headings, note box, tags and links keep the site style.
+- The three animations showed several distinct frames over several seconds, and with reduced motion all four images (including the save animation) load their stills.
+- The calculator numbers are unchanged (36,540 and 44,533, CAGR 3.35%) and match the Python model. Moving the growth and Class II sliders updates both charts. The Class I slider changes only the first chart, because chart 2 holds only Class II vaccines.
+- The bars in the vaccine charts have no outline, as in your color list, so they are separated by thin white lines. They are light, so their contrast against white is low; the values are written next to each bar.

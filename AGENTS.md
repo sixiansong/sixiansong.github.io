@@ -5,7 +5,7 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 ## Technology
 - Plain HTML, CSS and JavaScript. No build step and no framework.
 - Shared styles live in `css/site.css`. Use JavaScript only where it is needed, such as the phone menu (`js/site.js`).
-- Every stylesheet and script link carries a version query, for example `css/site.css?v=17`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
+- Every stylesheet and script link carries a version query, for example `css/site.css?v=18`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
 - GitHub Pages publishes the repository root from the `main` branch. Use relative paths, and match the exact upper and lower case of file names.
 
 ## Content
@@ -18,6 +18,7 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 
 ## Design
 - All text is solid black (`#000` or `#111`) on a light background. Never use grey text. Show hierarchy with size and weight instead.
+- Exception: the charts, diagrams and cards on the vaccine model and Schneider research pages use the dark text colors of their light palettes (#2E4A52 and #2C4A3E), which are dark blue-green and not grey.
 - Every page must work at 375 px wide: readable without zooming, nothing cut off, no sideways scrolling, and navigation that works on a phone.
 - Images: compressed (WebP, or JPEG/PNG under about 400 KB each), with alt text and width and height set.
 

@@ -161,19 +161,23 @@
     var stagger = slot < longest + 6;
     var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
 
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var gy = base - plotH * f;
+      svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, class: 'vm-grid' }));
+    });
     var prevY = 0;
     YEARS.forEach(function (y, i) {
       var cx = padL + slot * (i + 0.5);
       var h1 = conv(m.v1[i]) * k, h2 = conv(m.v2[i]) * k;
-      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1, width: colW, height: h1, fill: '#8cc63f', stroke: '#0a6b36', 'stroke-width': 1.5 }));
-      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1 - h2, width: colW, height: h2, fill: '#0a6b36' }));
+      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1, width: colW, height: h1, class: 'vm-c1' }));
+      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1 - h2, width: colW, height: h2, class: 'vm-c2' }));
       var ly = base - h1 - h2 - 7;
       if (stagger && i % 2 === 1) { ly = Math.min(ly, prevY) - 17; }
       prevY = ly;
       svg.appendChild(svgEl('text', { x: cx, y: ly, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 700 }, money(m.tot[i], s)));
       svg.appendChild(svgEl('text', { x: cx, y: base + 20, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 600 }, String(y)));
     });
-    svg.appendChild(svgEl('line', { x1: padL, y1: base, x2: W - padR, y2: base, stroke: '#111', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('line', { x1: padL, y1: base, x2: W - padR, y2: base, class: 'vm-axis' }));
     el.chart.replaceChildren(svg);
 
     var tb = '';
@@ -211,7 +215,10 @@
     var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
     var maxChars = Math.floor(labelW / 7.3);
 
-    svg.appendChild(svgEl('line', { x1: barX, y1: top, x2: barX, y2: H - 4, stroke: '#111', 'stroke-width': 1.5 }));
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      svg.appendChild(svgEl('line', { x1: barX + plotW * f, y1: top, x2: barX + plotW * f, y2: H - 4, class: 'vm-grid' }));
+    });
+    svg.appendChild(svgEl('line', { x1: barX, y1: top, x2: barX, y2: H - 4, class: 'vm-axis' }));
     order.forEach(function (k, i) {
       var r = rows[k], y0 = top + i * rowH + 3;
       var mid = y0 + barH + 0.5;
@@ -221,12 +228,12 @@
         svg.appendChild(svgEl('text', { x: labelW, y: ty, 'text-anchor': 'end', 'font-size': FONT, 'font-weight': 600 }, line));
       });
       var tag = r.cls === 'Class I' ? 'I' : 'II';
-      svg.appendChild(svgEl('rect', { x: labelW + 5, y: mid - 9, width: tagW - 4, height: 18, rx: 4, fill: '#e8f4ec', stroke: '#0a6b36', 'stroke-width': 1 }));
+      svg.appendChild(svgEl('rect', { x: labelW + 5, y: mid - 9, width: tagW - 4, height: 18, rx: 4, class: 'vm-tagbox' }));
       svg.appendChild(svgEl('text', { x: labelW + 5 + (tagW - 4) / 2, y: mid + 4.5, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 700 }, tag));
       var w24 = conv(m.val[k][0]) * scale, w30 = conv(m.val[k][last]) * scale;
-      svg.appendChild(svgEl('rect', { x: barX, y: y0, width: Math.max(w24, 1), height: barH, fill: '#8cc63f', stroke: '#0a6b36', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('rect', { x: barX, y: y0, width: Math.max(w24, 1), height: barH, class: 'vm-c1' }));
       svg.appendChild(svgEl('text', { x: barX + w24 + 5, y: y0 + barH - 2, 'font-size': FONT, 'font-weight': 500 }, money(m.val[k][0], s)));
-      svg.appendChild(svgEl('rect', { x: barX, y: y0 + barH + 1, width: Math.max(w30, 1), height: barH, fill: '#0a6b36' }));
+      svg.appendChild(svgEl('rect', { x: barX, y: y0 + barH + 1, width: Math.max(w30, 1), height: barH, class: 'vm-c2' }));
       svg.appendChild(svgEl('text', { x: barX + w30 + 5, y: y0 + 2 * barH - 1, 'font-size': FONT, 'font-weight': 700 }, money(m.val[k][last], s)));
     });
     el.chart2.replaceChildren(svg);
@@ -297,6 +304,9 @@
     var m = compute(s);
     var last = YEARS.length - 1;
 
+    Array.prototype.forEach.call(document.querySelectorAll('.vm-field input[type="range"]'), function (r) {
+      r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+    });
     el.adjOut.textContent = signed(s.adj * 100, ' percentage points', 1);
     el.p1Out.textContent = signed(s.p1 * 100, '%', 1) + ' a year';
     el.p2Out.textContent = signed(s.p2 * 100, '%', 1) + ' a year';
