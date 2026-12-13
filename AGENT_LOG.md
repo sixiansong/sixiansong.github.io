@@ -589,3 +589,20 @@ New home card images for the vaccine and Schneider items (from `origin/assets-ro
 
 - The chip column is 20rem wide, not about 17rem: the longest formula measures 316 px on one line, so a narrower column would break it. All five chips fit at 768 and 1280 px.
 - All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no 404s. A computed-color scan found none of the old greens. The calculator still matches the Python model and both charts update with the sliders. Test screenshots stayed outside the repository.
+
+## 2026-12-13 — Round 29: step animations on the two Pfizer pages
+
+**Asked**
+
+Merge `origin/assets-round-29` (seven animated WebP images with stills) and use them in "How it works" on the daily report and DTP pages, with new captions and alt texts, a note sentence about the pointer, and deletion of the replaced images.
+
+**Agent produced**
+
+- Daily report page: four animations (load, generate, pages, check), each a `<picture>` with its still for reduced motion, width and height set, `loading="lazy"` and your captions. The single step 3 animation replaces both report-page images.
+- DTP page: step 1 and step 2 animations replace the two screenshots, and the export animation sits before the existing report-page image, which keeps its caption.
+- Both notes say "The pointer in the animations was added afterwards."; the daily note says "screenshots and animations".
+- Deleted the six replaced images, which nothing else used. No CSS or JavaScript changed, so the version query stays `?v=20`.
+
+**Checked or changed**
+
+- Both pages at 375 and 1280 px: no sideways scrolling, no console errors, all animations load at the full content width, and with reduced motion the stills load instead. All nine pages passed the standard checks, and the section gaps are 64 px. Test screenshots stayed outside the repository.
