@@ -466,3 +466,25 @@ Make `work/schneider-healthcare-research.html` more visual with much less text: 
 - All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, heading order correct, section gaps 64 px, phone menu works. Chart text is 13 to 14 px on screen on every width. Test screenshots were kept outside the repository.
 - The body text is about 10% shorter by word count (669 to 603 words, counted from "Why this research" to "More work"), not half. The facts you listed are all still there, and I did not cut them. Most of the change is in layout: lists and tables became cards, a ladder, a timeline and badges.
 - I did not put a "5" in the "1+5+N" diagram. It shows national, regional (centers covering seven regions) and provincial tiers, so it does not contradict the seven regions.
+
+## 2026-12-13 — Round 22: novel library page reworked, renamed, and a second chart color
+
+**Asked**
+
+Merge `origin/assets-round-22` (six new images, including an animated one). Rename the item to "Novel Library, a Chrome Extension" everywhere and remove the Chinese name and every mention of the forum group from the site. Rebuild the page with short text and pictures first: the save animation with a still for reduced motion, a four-step row, reading notes, the library, and shorter privacy and design sections. Give the vaccine and Schneider charts and diagrams two clearly different greens (deep `#0a6b36` and leaf `#8cc63f`) plus the light tint. Raise the version query to 17, check at 375, 768 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- The merged images are unchanged. I deleted `library-shelf.webp` and `library-book-detail.webp`, which nothing uses any more.
+- New page structure: header and note box, "Save a book from a post" (animation in a `<picture>` with the still for `prefers-reduced-motion: reduce`, and a four-step row), "Reading notes" (two images side by side from 640 px, a short list, the image viewer), "The library", and two-sentence "Privacy by design" and "Design". Backups appear as one clause (a ZIP file) in the privacy text.
+- The home card and every "More work" link now say "Novel Library, a Chrome Extension". The card uses `library-notes.webp` with a new alt text.
+- Colors: vaccine charts use leaf green for Class I and 2024 and deep green for Class II and 2030, with matching legends. On the Schneider page the chart bars are deep green and the 2025 forecast bar is dashed leaf green, and the chain cards, hospital cards, meters, P1 to P4 ladder and 1+5+N tiers use the two colors. Text is `#111` (white only on the deep green "National" tier).
+- The version query is `?v=17` on all pages, and in `AGENTS.md`.
+
+**Checked or changed**
+
+- All nine pages passed at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, heading order correct, links, images and the phone menu work, section gaps 64 px. No page mentions Baihua, Douban or the Chinese name, and no page has a download attribute or a link to a downloadable file. Test screenshots stayed outside the repository.
+- The animation loops forever (loop count 0) and showed six different frames over 12 seconds. With reduced motion the still is used instead.
+- The calculator still matches the Python model on all test settings, and both charts still update with the sliders.
+- The earlier entries in this log still mention the old name, because they describe past rounds. I left them as they are.
+- I dropped the Safari packaging sentence from the Design section, to keep it to two sentences.

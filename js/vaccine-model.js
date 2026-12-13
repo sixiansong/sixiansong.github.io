@@ -165,7 +165,7 @@
     YEARS.forEach(function (y, i) {
       var cx = padL + slot * (i + 0.5);
       var h1 = conv(m.v1[i]) * k, h2 = conv(m.v2[i]) * k;
-      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1, width: colW, height: h1, fill: '#bfe0cb', stroke: '#0a6b36', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1, width: colW, height: h1, fill: '#8cc63f', stroke: '#0a6b36', 'stroke-width': 1.5 }));
       svg.appendChild(svgEl('rect', { x: cx - colW / 2, y: base - h1 - h2, width: colW, height: h2, fill: '#0a6b36' }));
       var ly = base - h1 - h2 - 7;
       if (stagger && i % 2 === 1) { ly = Math.min(ly, prevY) - 17; }
@@ -224,7 +224,7 @@
       svg.appendChild(svgEl('rect', { x: labelW + 5, y: mid - 9, width: tagW - 4, height: 18, rx: 4, fill: '#e8f4ec', stroke: '#0a6b36', 'stroke-width': 1 }));
       svg.appendChild(svgEl('text', { x: labelW + 5 + (tagW - 4) / 2, y: mid + 4.5, 'text-anchor': 'middle', 'font-size': FONT, 'font-weight': 700 }, tag));
       var w24 = conv(m.val[k][0]) * scale, w30 = conv(m.val[k][last]) * scale;
-      svg.appendChild(svgEl('rect', { x: barX, y: y0, width: Math.max(w24, 1), height: barH, fill: '#bfe0cb', stroke: '#0a6b36', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('rect', { x: barX, y: y0, width: Math.max(w24, 1), height: barH, fill: '#8cc63f', stroke: '#0a6b36', 'stroke-width': 1.5 }));
       svg.appendChild(svgEl('text', { x: barX + w24 + 5, y: y0 + barH - 2, 'font-size': FONT, 'font-weight': 500 }, money(m.val[k][0], s)));
       svg.appendChild(svgEl('rect', { x: barX, y: y0 + barH + 1, width: Math.max(w30, 1), height: barH, fill: '#0a6b36' }));
       svg.appendChild(svgEl('text', { x: barX + w30 + 5, y: y0 + 2 * barH - 1, 'font-size': FONT, 'font-weight': 700 }, money(m.val[k][last], s)));
