@@ -1,6 +1,6 @@
 # Sixian Song — Portfolio
 
-A personal portfolio website with an About page, contact links and a growing set of work items.
+A personal portfolio website with an About section, contact links and a set of work items.
 
 **Live site:** https://sixiansong.github.io/
 
