@@ -488,3 +488,17 @@ Merge `origin/assets-round-22` (six new images, including an animated one). Rena
 - The calculator still matches the Python model on all test settings, and both charts still update with the sliders.
 - The earlier entries in this log still mention the old name, because they describe past rounds. I left them as they are.
 - I dropped the Safari packaging sentence from the Design section, to keep it to two sentences.
+
+## 2026-12-13 — Round 23: the two reading-notes images fixed
+
+**Asked**
+
+Merge `origin/assets-round-23`, which replaces `notes-timeline.webp` and `note-edit.webp` (both now 900 x 750, and the second now shows a note being edited in place). Update their width and height attributes, captions and alt texts. No CSS or JavaScript change, keep `?v=17`, check the page at 375 and 1280 px, add a log entry and open a pull request.
+
+**Agent produced**
+
+- The merged images are unchanged. On `work/novel-library-extension.html` both now have `width="900" height="750"`. The captions read "Notes as a timeline, newest first, with a screenshot of a passage and a comment." and "Editing a note in place: change the text, then confirm or cancel." The alt texts match.
+
+**Checked or changed**
+
+- At 375 and 1280 px both images load at their real size (900 x 750), appear side by side from 640 px and stacked below, and show the edited note with its confirm and cancel buttons. There was no sideways scrolling and no console errors. All nine pages still pass the standard page checks, and the version query is still `?v=17`. Test screenshots stayed outside the repository.
