@@ -357,3 +357,19 @@ Start from the latest `main` on a new branch and merge `origin/assets-round-15`,
 - Both videos load and play at 375, 768 and 1280 px, keep a 16:9 shape, and have controls and sound. The new DTP video reports a duration of 202.7 s.
 - All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, the phone menu opens and closes, the heading order has no skipped levels, and at 1280 px text and images share the same edges. The gaps between sections on both pages are all 64 px, including the moved section. The test screenshots were kept outside the repository.
 - The stray "</p>" line was a leftover from my round 14 edit of the note box; it is now removed from both pages, and no other page has one.
+
+## 2026-12-13 — Round 16: updated DTP demo video
+
+**Asked**
+
+Start from the latest `main` on a new branch and merge `origin/assets-round-16`, which replaces `videos/dtp-weekly-report-demo.mp4` (now 3:56, 12.7 MB) with a version that also shows the think-cell datasheet steps; the poster stays the same, and the video file must not be edited. On the DTP page, replace the video figcaption with the given text. No CSS or JavaScript change, so the version query stays `?v=14`. Check the page at 375 and 1280 px, add a log entry and open a pull request into `main`.
+
+**Agent produced**
+
+- The merged branch replaced the video (12,713,829 bytes, 1920 x 1080, 235.8 s with an audio track). I did not edit it, and the poster is unchanged.
+- `work/dtp-weekly-report.html`: the new figcaption ("... the weekly routine by hand in Excel and think-cell ..."). Nothing else changed.
+
+**Checked or changed**
+
+- The video loads and plays at 375, 768 and 1280 px, keeps a 16:9 shape, has controls and sound, and reports a duration of 235.8 s.
+- All nine pages were checked at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, and the phone menu opens and closes. The gaps between sections on the DTP page are still all 64 px. The test screenshots were kept outside the repository.
