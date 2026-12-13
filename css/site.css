@@ -189,3 +189,50 @@ figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; max-width
 .chart .bar-forecast { fill: #fff; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .chart .axis { stroke: #111; stroke-width: 1.5; }
 .chart-source { margin-top: 0.75rem; font-size: 0.95rem; max-width: var(--prose); }
+
+/* Vaccine model calculator */
+.vm-app { margin-top: 1.5rem; }
+.vm-status { font-weight: 600; margin: 0 0 1rem; }
+.vm-app:not(.vm-ready) .vm-body { display: none; }
+.vm-fields { border: 0; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.5rem 2rem; }
+@media (min-width: 40em) { .vm-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vm-fields legend { font-size: 1.2rem; font-weight: 700; padding: 0; margin-bottom: 1rem; }
+.vm-field { min-width: 0; }
+.vm-field > label, .vm-field > .vm-label { display: block; font-weight: 700; margin-bottom: 0.15rem; }
+.vm-hint { display: block; font-size: 0.95rem; font-weight: 400; margin-bottom: 0.4rem; }
+.vm-field input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.25rem; }
+.vm-field output { display: block; font-weight: 700; }
+.vm-field input[type="number"] { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--text); border-radius: 0.4rem; padding: 0.5rem 0.7rem; width: 7rem; min-height: 2.75rem; }
+.vm-radios { border: 0; margin: 0; padding: 0; min-width: 0; }
+.vm-radios legend { font-size: 1rem; font-weight: 700; margin: 0 0 0.4rem; padding: 0; }
+.vm-radios label { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1.25rem; min-height: 2.75rem; font-weight: 500; }
+.vm-radios input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.vm-button { font: inherit; font-weight: 600; color: var(--text); background: #fff; border: 1px solid var(--text); border-radius: 0.4rem; padding: 0.5rem 1.1rem; min-height: 2.75rem; cursor: pointer; }
+.vm-button:hover { background: var(--accent-soft); }
+
+.vm-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; margin: 0 0 1rem; }
+@media (min-width: 52em) { .vm-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.vm-tile { margin: 0; }
+.vm-tile dt { font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+.vm-tile dd { margin: 0.2rem 0 0; font-weight: 700; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; }
+.vm-unit { display: block; font-size: 0.9rem; font-weight: 500; letter-spacing: 0; margin-top: 0.15rem; }
+.vm-note { max-width: var(--prose); }
+
+.vm-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 0.5rem; padding: 0; font-weight: 500; }
+.vm-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.vm-swatch { display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--accent); }
+.vm-swatch.c1 { background: #bfe0cb; }
+.vm-swatch.c2 { background: var(--accent); }
+
+.vtable { width: 100%; max-width: 56rem; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; line-height: 1.4; }
+.vtable th, .vtable td { padding: 0.55rem 0.5rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.vtable thead th { font-weight: 700; border-bottom: 2px solid var(--text); vertical-align: bottom; }
+.vtable tbody th { font-weight: 600; }
+.vtable .num { text-align: right; white-space: nowrap; padding-right: 0.5rem; font-variant-numeric: tabular-nums; }
+.vtable thead .num { white-space: normal; }
+.vm-class { display: block; font-size: 0.85rem; font-weight: 400; }
+.vtable .vm-total th, .vtable .vm-total td { font-weight: 700; }
+.vtable .vm-total:first-of-type th, .vtable .vm-total:first-of-type td { border-top: 2px solid var(--text); }
+@media (max-width: 30em) { .vtable { font-size: 0.85rem; } .vtable th, .vtable td { padding-right: 0.3rem; } }
+
+.download { margin: 1rem 0 0; font-weight: 600; }
