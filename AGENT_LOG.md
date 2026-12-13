@@ -197,3 +197,21 @@ Start from the latest `main` on a new branch. In the About section of `index.htm
 
 - I searched the site's HTML and the README for other mentions of the old date and found none.
 - The home page was opened in headless Chromium at 375 and 1280 px: no sideways scrolling and no console errors, and the About paragraph shows the new date. Test screenshots were kept outside the repository.
+
+## 2026-12-13 — Round 8: Work section split into two groups
+
+**Asked**
+
+Start from the latest `main` on a new branch. On the home page, keep the "Work" heading and split the cards into two groups with their own subheadings (h3, with card titles one level below) and a short intro line each: "Internship work" (Daily Sales Report Automation at Pfizer China; Lorbrena DTP Weekly Report Automation; Powering Medical Labs and Infectious-Disease Hospitals in China; Sizing China's Vaccine Market) and "Projects" (College-Town Home Sales; Keeping Executive Healthcare Contacts Current; Machine Translation of Financial Texts; Baihua Novel Library). Keep the card text, images and tags; make the groups easy to tell apart without grey text; give the groups the ids `internship-work` and `projects`. On every work page, split the "More work" list the same way under two small labels, leaving out the page itself. Same checks as before, including heading order. Then a log entry and a pull request into `main`.
+
+**Agent produced**
+
+- `index.html`: two groups inside the Work section, each with an h3 subheading, its intro line and its own card grid, in the requested order. The card titles are now h4. The card text, images and tags are unchanged.
+- `work/*.html`: the "More work" list on all eight work pages is split under the labels "Internship work" and "Projects" (h3), in the same order, without the page itself.
+- `css/site.css`: spacing and size for the group headings, the h4 card titles with the same look as before, and the "More work" labels. All text stays `#111`.
+
+**Checked or changed**
+
+- All nine pages were opened in headless Chromium at 375, 768 and 1280 px: no sideways scrolling, no console errors, no failed requests, every link and image works, all text is `#111` or the green link color, and the phone menu opens and closes. The heading order has no skipped levels on any page, and each page has one h1. The test screenshots were kept outside the repository.
+- On wide screens the four internship cards wrap as three plus one, because the grid fits three cards in a row. I left this as it is.
+- Follow-up in the same round: at my request, both groups are now 2 × 2 (two cards per row) from 640 px wide upward, including at 768 and 1280 px, so neither group ends with a single card on its own row. On phones there is still one card per row. This replaced the three plus one wrap noted above. I re-ran all the checks (all nine pages at 375, 768 and 1280 px): no sideways scrolling, no console errors, links, images and the phone menu work, and the heading order has no skipped levels.
