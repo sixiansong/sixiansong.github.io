@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sizing China’s Vaccine Market: A Model with Simulated Data — Sixian Song</title>
+  <meta name="description" content="A vaccine market-sizing method rebuilt with simulated numbers, as an Excel model and an interactive calculator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/vaccine-model.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Sixian Song</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="work-page">
+    <div class="wrap">
+      <section>
+        <a class="back-link" href="../index.html#work">&larr; All work</a>
+        <p class="eyebrow">BenHealth (Shanghai) Medical Consulting &middot; Industry Research Intern &middot; Jun to Aug 2025</p>
+        <h1>Sizing China&rsquo;s Vaccine Market: A Model with Simulated Data</h1>
+        <p class="lead prose">A market-sizing method rebuilt with simulated numbers, as an Excel model and an interactive calculator.</p>
+        <ul class="tags" aria-label="Tags">
+          <li>Market sizing</li>
+          <li>Forecasting</li>
+          <li>Healthcare</li>
+        </ul>
+        <p class="note">All numbers on this page and in the Excel file are simulated. The method is based on a vaccine market-sizing model I worked on during my internship at BenHealth. No figures, estimates or client information from that project are shown.</p>
+      </section>
+
+      <section aria-labelledby="part-title">
+        <h2 id="part-title">My part</h2>
+        <div class="prose">
+          <p>I helped collect the volume data and worked on the calculations.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-title">
+        <h2 id="how-title">How the model works</h2>
+        <div class="prose">
+          <ol class="bullets">
+            <li><b>Start with doses.</b> Take the doses of each vaccine in the base year, 2024, in million doses. In the real project, the base volumes came from public batch-release data and industry databases, combined with the firm&rsquo;s own estimates.</li>
+            <li><b>Grow the volumes.</b> For 2025 to 2030, each vaccine grows by its own annual volume growth rate: doses in a year = doses in 2024 &times; (1 + growth)<sup>(year &minus; 2024)</sup>.</li>
+            <li><b>Turn doses into value.</b> Market value = doses &times; price per dose (RMB). The price can also change each year, with one rate for Class I and one for Class II (default 0%): price in a year = price &times; (1 + price change)<sup>(year &minus; 2024)</sup>.</li>
+            <li><b>Group by class.</b> Class I vaccines are government-funded and part of the national immunization program. Class II vaccines are self-paid.</li>
+            <li><b>Report the results.</b> Total market value, year-on-year growth, the compound annual growth rate (CAGR) from 2024 to 2030, each class&rsquo;s share, and the value in EUR at 7.8 RMB per EUR (an input).</li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="try-title">
+        <h2 id="try-title">Try the model</h2>
+        <div class="prose">
+          <p>The calculator reads the simulated inputs in <a href="../data/vaccine-model-inputs.csv">data/vaccine-model-inputs.csv</a> and computes everything in your browser, with the same formulas as the Excel file. Move a control and the results update. With the default settings, the results are the same as in the Excel file.</p>
+        </div>
+        <noscript><p class="note">The calculator needs JavaScript. The Excel file below contains the same model.</p></noscript>
+
+        <div class="vm-app" id="vm-app" data-csv="../data/vaccine-model-inputs.csv">
+          <p class="vm-status" id="vm-status" role="status"></p>
+          <div class="vm-body">
+            <fieldset class="vm-fields">
+              <legend>Assumptions</legend>
+              <div class="vm-field">
+                <label for="vm-adj">Volume growth adjustment</label>
+                <span class="vm-hint" id="vm-adj-hint">Added to every vaccine&rsquo;s own growth rate, from &minus;5 to +5 percentage points.</span>
+                <input type="range" id="vm-adj" min="-5" max="5" step="0.5" value="0" aria-describedby="vm-adj-hint">
+                <output id="vm-adj-out" for="vm-adj">0.0 percentage points</output>
+              </div>
+              <div class="vm-field">
+                <label for="vm-p1">Annual price change, Class I</label>
+                <span class="vm-hint" id="vm-p1-hint">From &minus;5% to +5% a year.</span>
+                <input type="range" id="vm-p1" min="-5" max="5" step="0.5" value="0" aria-describedby="vm-p1-hint">
+                <output id="vm-p1-out" for="vm-p1">0.0% a year</output>
+              </div>
+              <div class="vm-field">
+                <label for="vm-p2">Annual price change, Class II</label>
+                <span class="vm-hint" id="vm-p2-hint">From &minus;5% to +5% a year.</span>
+                <input type="range" id="vm-p2" min="-5" max="5" step="0.5" value="0" aria-describedby="vm-p2-hint">
+                <output id="vm-p2-out" for="vm-p2">0.0% a year</output>
+              </div>
+              <div class="vm-field">
+                <fieldset class="vm-radios">
+                  <legend>Show values in</legend>
+                  <label><input type="radio" name="vm-cur" id="vm-cur-rmb" value="RMB" checked> RMB</label>
+                  <label><input type="radio" name="vm-cur" id="vm-cur-eur" value="EUR"> EUR</label>
+                </fieldset>
+                <label for="vm-fx">Exchange rate (RMB per EUR)</label>
+                <span class="vm-hint" id="vm-fx-hint">Used when EUR is selected.</span>
+                <input type="number" id="vm-fx" min="0.1" step="0.1" value="7.8" inputmode="decimal" aria-describedby="vm-fx-hint">
+              </div>
+              <div class="vm-field">
+                <button type="button" class="vm-button" id="vm-reset">Reset to defaults</button>
+              </div>
+            </fieldset>
+
+            <div id="vm-results" hidden>
+              <h3>Results</h3>
+              <dl class="vm-tiles">
+                <div class="vm-tile"><dt>Market value, 2024</dt><dd><span id="vm-v24"></span><span class="vm-unit" id="vm-unit24"></span></dd></div>
+                <div class="vm-tile"><dt>Market value, 2030</dt><dd><span id="vm-v30"></span><span class="vm-unit" id="vm-unit30"></span></dd></div>
+                <div class="vm-tile"><dt>CAGR, 2024 to 2030</dt><dd><span id="vm-cagr"></span><span class="vm-unit">a year</span></dd></div>
+                <div class="vm-tile"><dt>Class II share, 2030</dt><dd><span id="vm-share"></span><span class="vm-unit">of total value</span></dd></div>
+              </dl>
+              <p class="vm-note">Total doses in 2024: <b id="vm-doses"></b> million.</p>
+
+              <figure class="chart">
+                <h3 class="chart-title" id="vm-chart-title"></h3>
+                <ul class="vm-legend" aria-label="Legend">
+                  <li><span class="vm-swatch c1"></span> Class I (government-funded)</li>
+                  <li><span class="vm-swatch c2"></span> Class II (self-paid)</li>
+                </ul>
+                <div id="vm-chart"></div>
+                <table class="sr-only" id="vm-chart-data"></table>
+                <p class="chart-source">The number at the end of each bar is the total for that year. All values are simulated.</p>
+              </figure>
+
+              <h3>By vaccine</h3>
+              <table class="vtable">
+                <caption class="sr-only">Market value by vaccine, with the growth rate from 2024 to 2030</caption>
+                <thead id="vm-table-head"></thead>
+                <tbody id="vm-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="sr-only" id="vm-live" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="excel-title">
+        <h2 id="excel-title">Download the Excel file</h2>
+        <div class="prose">
+          <p>The Excel file has the same model with live formulas, so you can change an input and see every sheet update. It has a Read me sheet, an Inputs sheet, and Volume, Value and Summary sheets.</p>
+          <p class="download"><a href="../files/vaccine-market-model-simulated.xlsx" download>Download vaccine-market-model-simulated.xlsx</a> (Excel file, 23 KB)</p>
+          <p class="download"><a href="../data/vaccine-model-inputs.csv" download>Download vaccine-model-inputs.csv</a> (the simulated inputs, 1 KB)</p>
+        </div>
+      </section>
+
+      <section class="more-work" aria-labelledby="more-title">
+        <h2 id="more-title">More work</h2>
+        <ul>
+          <li><a href="college-town-home-sales.html">College-Town Home Sales: A Data Report Website</a></li>
+          <li><a href="pfizer-daily-sales-report.html">Daily Sales Report Automation at Pfizer China</a></li>
+          <li><a href="dtp-weekly-report.html">Lorbrena DTP Weekly Report Automation</a></li>
+          <li><a href="beckers-executive-contacts.html">Keeping Executive Healthcare Contacts Current (Becker&rsquo;s Healthcare)</a></li>
+          <li><a href="novel-library-extension.html">Baihua Novel Library, a Chrome Extension</a></li>
+          <li><a href="schneider-healthcare-research.html">Powering Medical Labs and Infectious-Disease Hospitals in China</a></li>
+        </ul>
+        <p><a href="../index.html#work">&larr; Back to all work</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Sixian Song</p>
+    </div>
+  </footer>
+</body>
+</html>
