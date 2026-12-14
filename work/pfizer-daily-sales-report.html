@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=20">
-  <script src="../js/site.js?v=20" defer></script>
+  <link rel="stylesheet" href="../css/site.css?v=22">
+  <script src="../js/site.js?v=22" defer></script>
+  <script src="../js/stepper.js?v=22" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -77,48 +78,77 @@
           <p>I built an HTML tool with AI coding assistants (Codex, then Claude). It takes today&rsquo;s sales export, the monthly targets and the sales history, and generates every page in the same layout as the old PowerPoint deck.</p>
         </div>
         <h3>How it works</h3>
-        <ol class="steps">
-          <li>
-            <p><b>Load three kinds of files:</b> today&rsquo;s sales export, the month&rsquo;s targets, and the sales history used for the quarterly averages.</p>
-          <figure>
-            <picture>
+        <div class="stepper">
+          <div class="stepper-stage">
+            <button type="button" class="stepper-btn stepper-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ol class="stepper-track" tabindex="0" aria-label="Steps">
+            <li class="stepper-item" id="step-load">
+              <div class="stepper-text">
+                <p class="stepper-count">Step 1 of 4</p>
+                <h3>Load three kinds of files</h3>
+                <p>Today&rsquo;s sales export, the month&rsquo;s targets, and the sales history used for the quarterly averages.</p>
+              </div>
+              <figure>
+              <picture>
               <source srcset="../images/pfizer-daily-report/daily-step1-load-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
               <img src="../images/pfizer-daily-report/daily-step1-load.webp?v=2" width="1968" height="830" alt="An animation of loading the files into the dashboard: today&rsquo;s sales export, one target file and three history files are added one after another." loading="lazy">
-            </picture>
-            <figcaption>Loading the files: today&rsquo;s sales export, one target file and three history files.</figcaption>
-          </figure>
-          </li>
-          <li>
-            <p><b>Generate the report.</b> The dashboard builds every page, with filters for the whole franchise, each sales group and each region.</p>
-          <figure>
-            <picture>
+              </picture>
+              <figcaption>Loading the files: today&rsquo;s sales export, one target file and three history files.</figcaption>
+              </figure>
+            </li>
+            <li class="stepper-item" id="step-generate">
+              <div class="stepper-text">
+                <p class="stepper-count">Step 2 of 4</p>
+                <h3>Generate the report</h3>
+                <p>The dashboard builds every page, with filters for the whole franchise, each sales group and each region.</p>
+              </div>
+              <figure>
+              <picture>
               <source srcset="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
               <img src="../images/pfizer-daily-report/daily-step2-generate.webp?v=2" width="1968" height="1230" alt="An animation of generating the report: the report is built, then the panel is collapsed to show the first page." loading="lazy">
-            </picture>
-            <figcaption>Generating the report, then collapsing the panel to see the first page.</figcaption>
-          </figure>
-          </li>
-          <li>
-            <p>Each page keeps the layout of the old PowerPoint deck: attainment against the month&rsquo;s target on the left, units against the quarterly averages on the right.</p>
-          <figure>
-            <picture>
+              </picture>
+              <figcaption>Generating the report, then collapsing the panel to see the first page.</figcaption>
+              </figure>
+            </li>
+            <li class="stepper-item" id="step-pages">
+              <div class="stepper-text">
+                <p class="stepper-count">Step 3 of 4</p>
+                <h3>Each page keeps the layout of the old PowerPoint deck</h3>
+                <p>Attainment against the month&rsquo;s target on the left, units against the quarterly averages on the right.</p>
+              </div>
+              <figure>
+              <picture>
               <source srcset="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
               <img src="../images/pfizer-daily-report/daily-step3-pages.webp?v=2" width="1968" height="1230" alt="An animation of switching views in the report: the sales-group pages, then one sales group&rsquo;s cover and its region pages." loading="lazy">
-            </picture>
-            <figcaption>Switching views: the sales-group pages, then one sales group&rsquo;s cover and its region pages.</figcaption>
-          </figure>
-          </li>
-          <li>
-            <p><b>Check, then export.</b> A check table lists sales, target, attainment and units for every level, so the numbers can be compared with the sales system before the report is sent. The report is exported to PDF, with an Excel file that matches the old manual version.</p>
-          <figure>
-            <picture>
+              </picture>
+              <figcaption>Switching views: the sales-group pages, then one sales group&rsquo;s cover and its region pages.</figcaption>
+              </figure>
+            </li>
+            <li class="stepper-item" id="step-check">
+              <div class="stepper-text">
+                <p class="stepper-count">Step 4 of 4</p>
+                <h3>Check, then export</h3>
+                <p>A check table lists sales, target, attainment and units for every level, so the numbers can be compared with the sales system before the report is sent. The report is exported to PDF, with an Excel file that matches the old manual version.</p>
+              </div>
+              <figure>
+              <picture>
               <source srcset="../images/pfizer-daily-report/daily-step4-check-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
               <img src="../images/pfizer-daily-report/daily-step4-check.webp?v=2" width="1968" height="1230" alt="An animation of the check table, which lists sales, target, attainment and units for every level." loading="lazy">
-            </picture>
-            <figcaption>The check table: sales, target, attainment and units for every level, before the report is sent.</figcaption>
-          </figure>
-          </li>
-        </ol>
+              </picture>
+              <figcaption>The check table: sales, target, attainment and units for every level, before the report is sent.</figcaption>
+              </figure>
+            </li>
+            </ol>
+            <div class="stepper-dots"><button type="button" class="stepper-dot" aria-label="Go to step 1"></button><button type="button" class="stepper-dot" aria-label="Go to step 2"></button><button type="button" class="stepper-dot" aria-label="Go to step 3"></button><button type="button" class="stepper-dot" aria-label="Go to step 4"></button></div>
+            <button type="button" class="stepper-btn stepper-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="stepper-thumbs" style="--n:4">
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step1-load-still.webp?v=2" width="1968" height="830" alt="" loading="lazy" decoding="async"><span>Load files</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=2" width="1968" height="1230" alt="" loading="lazy" decoding="async"><span>Generate</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=2" width="1968" height="1230" alt="" loading="lazy" decoding="async"><span>Page layout</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step4-check-still.webp?v=2" width="1968" height="1230" alt="" loading="lazy" decoding="async"><span>Check and export</span></button>
+          </div>
+        </div>
         <h3>Keeping it reliable</h3>
         <div class="prose">
           <ul class="bullets">

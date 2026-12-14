@@ -575,7 +575,7 @@ Merge `origin/assets-round-27`, which replaces `images/vaccine-market-model/calc
 
 **Asked**
 
-New home card images for the vaccine and Schneider items (from `origin/assets-round-28`); remove the old dark green from the whole site and use the ice-water cyan palette by default and the mint palette on the Schneider page; step rows on the vaccine page; a flatter Schneider page; "BenHealth" in About; `?v=20`.
+New home card images for the vaccine and Schneider items (from `origin/assets-round-28`); remove the old dark green from the whole site and use the ice-water cyan palette by default and the mint palette on the Schneider page; step rows on the vaccine page; a flatter Schneider page; "BenHealth" in About; `?v=22`.
 
 **Agent produced**
 
@@ -583,7 +583,7 @@ New home card images for the vaccine and Schneider items (from `origin/assets-ro
 - `css/site.css`: the default palette in `:root` is cyan and `.pal-schneider` overrides it with mint. Links are `#111` with an accent underline (2 px on hover), the focus outline is 3 px in the darkest color, tags use the lightest color, step numbers follow the page palette, and no white text on dark fills is left. No old green remains in any CSS, HTML or JS file.
 - Vaccine page: the five steps are full-width rows from 48em, with the formula chip in a fixed right-hand column on one line. Phones keep the stacked cards.
 - Schneider page: cards are white with a mint border. Only the Medical lab card, the P4 step, the National tier, the takeaway and the "roughly doubled" line keep a fill. The regional and 1+5+N rows size to their own content.
-- About: "BenHealth". Version query `?v=20` on all pages and in `AGENTS.md`.
+- About: "BenHealth". Version query `?v=22` on all pages and in `AGENTS.md`.
 
 **Checked or changed**
 
@@ -601,7 +601,7 @@ Merge `origin/assets-round-29` (seven animated WebP images with stills) and use 
 - Daily report page: four animations (load, generate, pages, check), each a `<picture>` with its still for reduced motion, width and height set, `loading="lazy"` and your captions. The single step 3 animation replaces both report-page images.
 - DTP page: step 1 and step 2 animations replace the two screenshots, and the export animation sits before the existing report-page image, which keeps its caption.
 - Both notes say "The pointer in the animations was added afterwards."; the daily note says "screenshots and animations".
-- Deleted the six replaced images, which nothing else used. No CSS or JavaScript changed, so the version query stays `?v=20`.
+- Deleted the six replaced images, which nothing else used. No CSS or JavaScript changed, so the version query stays `?v=22`.
 
 **Checked or changed**
 
@@ -622,3 +622,20 @@ Merge `origin/assets-round-30`, which replaces the 11 animated WebP images and t
 **Checked or changed**
 
 - The three pages at 375 and 1280 px, with and without reduced motion: every image loads at its stated size and aspect ratio, no sideways scrolling, no console errors and no 404s. All nine pages passed the standard checks. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 31: step viewer for "How it works"
+
+**Asked**
+
+Replace the vertical list of steps on the two Pfizer pages with a viewer that shows one step at a time: text on the left, animation on the right, previous and next buttons, dots and thumbnails, in the site's own style.
+
+**Agent produced**
+
+- Markup in the HTML (`.stepper`), so it works without JavaScript: without it the steps stack as a plain list and the buttons, dots and thumbnails are hidden. The `<picture>` elements, alt texts and captions are kept.
+- `js/stepper.js` (plain, deferred): buttons, dots and thumbnails scroll the track; an IntersectionObserver keeps the current item, dots, thumbnails and buttons in sync; Left and Right arrow keys work when the track has focus; the current step is kept on resize; no smooth scrolling with reduced motion.
+- Styles for the viewer at the end of `css/site.css`, using the site colors. The old numbered-list styles are removed because nothing else used them. On the DTP page the report-page example is a fourth item, "Example page", and its caption is its text. Version query `?v=22` on all pages.
+- Text edits needed by the new layout: each step's bold lead became a heading without its colon or full stop, so the first word after it is capitalized (daily step 1), and the daily step 3 sentence is split at its colon into heading and text. No words were added or removed.
+
+**Checked or changed**
+
+- Both pages at 375 and 1280 px: next, thumbnails and arrow keys move through all steps with dots, thumbnails and disabled buttons in sync; resizing keeps the current step; no sideways scrolling, no console errors, no 404s. With JavaScript off the steps stack and nothing is hidden. All nine pages passed the standard checks. Test screenshots stayed outside the repository.
