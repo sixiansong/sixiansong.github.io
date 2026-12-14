@@ -5,7 +5,7 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 ## Technology
 - Plain HTML, CSS and JavaScript. No build step and no framework.
 - Shared styles live in `css/site.css`. Use JavaScript only where it is needed, such as the phone menu (`js/site.js`).
-- Every stylesheet and script link carries a version query, for example `css/site.css?v=26`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
+- Every stylesheet and script link carries a version query, for example `css/site.css?v=27`, because browsers and GitHub Pages cache these files for several minutes. Raise the number on every page whenever a CSS or JS file changes.
 - GitHub Pages publishes the repository root from the `main` branch. Use relative paths, and match the exact upper and lower case of file names.
 
 ## Content
@@ -18,7 +18,7 @@ Rules for any agent working in this repository. This is Sixian Song's personal p
 
 ## Design
 - All text is solid black (`#000` or `#111`) on a light background. Never use grey text. Show hierarchy with size and weight instead.
-- Exception: the vaccine model page keeps the dark text color of its cyan palette (#2E4A52) in its charts, diagrams and cards. The Schneider research page has its own stylesheet, `css/schneider.css`, and uses black text with green accents (headings, numbers, chips, chart bars and the globe backgrounds); it must not use grey text.
+- Exception: the vaccine model page has its own stylesheet, `css/vaccine.css`, and uses black text with blue accents (headings, numbers, chips, chart lines and the wave background); it must not use grey text. The Schneider research page has its own stylesheet, `css/schneider.css`, and uses black text with green accents (headings, numbers, chips, chart bars and the globe backgrounds); it must not use grey text.
 - Every page must work at 375 px wide: readable without zooming, nothing cut off, no sideways scrolling, and navigation that works on a phone.
 - Images: compressed (WebP, or JPEG/PNG under about 400 KB each), with alt text and width and height set.
 
