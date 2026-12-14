@@ -128,10 +128,16 @@
   .cover .cap{margin-top:7px;font-size:10.5px;line-height:1.45;color:var(--muted)}
   .cover .cap b{color:var(--ink-2);font-weight:600}
   .project .meta{font-size:13.5px;font-weight:600;color:var(--muted)}
-  .project h4{margin:8px 0 0;font-size:25px;line-height:1.28;font-weight:700;letter-spacing:-.02em}
-  .project .pdesc{margin:12px 0 0;color:var(--ink-2);font-size:16.5px;max-width:30em}
-  .project .tags{margin-top:20px}
-  .project .tag{border:none;background:var(--tag-bg,#eef4fb);color:var(--ink);font-weight:600}
+  .project h4{margin:8px 0 0;font-size:25px;line-height:1.28;font-weight:700;letter-spacing:-.02em;background-image:linear-gradient(100deg,var(--accent-deep,var(--cover-accent)) 0%,var(--accent-2,var(--cover-accent)) 33%,var(--accent-sheen,#bcdcf2) 42%,var(--ink) 55%,var(--ink) 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.2s ease}
+  .project .pdesc{margin:12px 0 0;color:var(--ink-2);font-size:16.5px;max-width:30em;transition:color .35s ease}
+  .project .tags{margin-top:20px;align-items:center}
+  .project .tag{border:none;background:var(--tag-bg,#eef4fb);color:var(--ink);font-weight:600;transition:background .3s ease,color .3s ease}
+  .project-arrow{
+    margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--cover-line,#cde9f6);background:var(--tag-bg,#eef7fc);color:var(--accent-deep,var(--cover-accent));
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:17px;line-height:1;transition:background .3s ease,color .3s ease,border-color .3s ease;
+  }
   /* linked project row: whole card is the link */
   a.project{text-decoration:none}
   a.project .cover{transition:box-shadow .18s ease,border-color .18s ease}
@@ -140,6 +146,19 @@
     box-shadow:0 22px 44px -26px rgba(0,80,140,.3);
   }
   a.project:focus-visible{outline:2px solid var(--pfizer);outline-offset:4px;border-radius:18px}
+  a.project:hover h4,a.project:focus-visible h4{background-position:0% 0}
+  a.project:hover .pdesc,a.project:focus-visible .pdesc{color:var(--ink)}
+  a.project:hover .tag,a.project:focus-visible .tag{background:var(--accent-deep,var(--cover-accent));color:#fff}
+  a.project:hover .tag:nth-child(2),a.project:focus-visible .tag:nth-child(2){transition-delay:.07s}
+  a.project:hover .tag:nth-child(3),a.project:focus-visible .tag:nth-child(3){transition-delay:.14s}
+  a.project:hover .project-arrow,a.project:focus-visible .project-arrow{
+    background:var(--accent-deep,var(--cover-accent));border-color:transparent;color:#fff;
+    animation:arrow-bounce .55s ease;
+  }
+  @keyframes arrow-bounce{
+    0%{transform:translateX(0)}35%{transform:translateX(6px)}
+    55%{transform:translateX(1px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}
+  }
   /* Projects / Personal tools: one-line entries to their own pages */
   .entry-list{margin-top:26px}
   .entry{
@@ -270,7 +289,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .entry,.entry .arrow,a.project .cover{transition:none}
+    .entry,.entry .arrow,a.project .cover,.project h4,.project .pdesc,.project .tag,.project-arrow{transition:none}
+    a.project:hover .project-arrow,a.project:focus-visible .project-arrow{animation:none}
     .entry:hover .arrow{transform:none}
   }
 </style>
@@ -340,7 +360,7 @@
         <p class="desc">Tools and research from my internships. Company data is replaced with simulated numbers or left out.</p>
         <div class="projects">
 
-          <a class="project" href="work/pfizer-daily-sales-report.html" style="--cover-accent:#0000c8;--cover-line:#d9d9f2;--tag-bg:#e9ecfb">
+          <a class="project" href="work/pfizer-daily-sales-report.html" style="--cover-accent:#0000c8;--cover-line:#d9d9f2;--tag-bg:#e9ecfb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
             <div class="cover">
               <div class="pattern">
                 <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -371,11 +391,12 @@
                 <span class="tag">Automation</span>
                 <span class="tag">Reporting</span>
                 <span class="tag">Pharma</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </div>
           </a>
 
-          <a class="project" href="work/schneider-healthcare-research.html" style="--cover-accent:#0b3d2e;--cover-line:#d7e6dd;--tag-bg:#e9f2ec">
+          <a class="project" href="work/schneider-healthcare-research.html" style="--cover-accent:#0b3d2e;--cover-line:#d7e6dd;--tag-bg:#e9f2ec;--accent-deep:#0b3d2e;--accent-2:#1f7a5c;--accent-sheen:#bfe0d2">
             <div class="cover">
               <div class="pattern">
                 <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -407,11 +428,12 @@
                 <span class="tag">Market sizing</span>
                 <span class="tag">Policy tracking</span>
                 <span class="tag">Healthcare</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </div>
           </a>
 
-          <a class="project" href="work/vaccine-market-model.html" style="--cover-accent:#00719f;--cover-line:#dceef7;--tag-bg:#eef7fc">
+          <a class="project" href="work/vaccine-market-model.html" style="--cover-accent:#00719f;--cover-line:#dceef7;--tag-bg:#eef7fc;--accent-deep:#005a80;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
             <div class="cover">
               <div class="pattern">
                 <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -443,11 +465,12 @@
                 <span class="tag">Market sizing</span>
                 <span class="tag">Forecasting</span>
                 <span class="tag">Healthcare</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </div>
           </a>
 
-          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb">
+          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
             <div class="cover">
               <div class="pattern">
                 <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -476,6 +499,7 @@
                 <span class="tag">Automation</span>
                 <span class="tag">Reporting</span>
                 <span class="tag">Pharma</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </div>
           </a>
