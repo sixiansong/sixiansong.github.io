@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=23">
-  <script src="../js/site.js?v=23" defer></script>
+  <link rel="stylesheet" href="../css/site.css?v=24">
+  <script src="../js/site.js?v=24" defer></script>
+  <script src="../js/stepper.js?v=24" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,61 +45,99 @@
 
       <section aria-labelledby="save-title">
         <h2 id="save-title">Save a book from a post</h2>
-        <figure>
-          <picture>
-            <source srcset="../images/novel-library-extension/save-flow-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-            <img src="../images/novel-library-extension/save-flow.webp?v=2" width="1968" height="1230" alt="An animation of saving a book: a title is selected in a forum post, the right-click menu offers Save to Library, the title is checked and saved, and the new book appears on the shelf of the library." loading="lazy">
-          </picture>
-          <figcaption>Saving a book from a forum post, step by step (with made-up books).</figcaption>
-        </figure>
-        <ol class="nl-steps">
-          <li>Select the title in a post</li>
-          <li>Right-click, Save to Library</li>
-          <li>Check the title and Save</li>
-          <li>Open the library</li>
-        </ol>
-        <p>I designed the extension and built it with an AI coding agent (Codex), in plain HTML, CSS and JavaScript.</p>
+        <div class="media-panel">
+          <div class="stepper-text">
+            <p class="stepper-count">4 steps</p>
+            <ol class="media-steps">
+              <li>Select the title in a post</li>
+              <li>Right-click, Save to Library</li>
+              <li>Check the title and Save</li>
+              <li>Open the library</li>
+            </ol>
+          </div>
+          <figure>
+              <picture>
+                <source srcset="../images/novel-library-extension/save-flow-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
+                <img src="../images/novel-library-extension/save-flow.webp?v=2" width="1968" height="1230" alt="An animation of saving a book: a title is selected in a forum post, the right-click menu offers Save to Library, the title is checked and saved, and the new book appears on the shelf of the library." loading="lazy">
+              </picture>
+            <figcaption>Saving a book from a forum post, step by step (with made-up books).</figcaption>
+          </figure>
+        </div>
+        <p class="media-after">I designed the extension and built it with an AI coding agent (Codex), in plain HTML, CSS and JavaScript.</p>
       </section>
 
       <section aria-labelledby="notes-title">
         <h2 id="notes-title">Reading notes</h2>
-        <div class="nl-pair">
-          <figure>
-            <picture>
-              <source srcset="../images/novel-library-extension/notes-write-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/novel-library-extension/notes-write.webp?v=2" width="960" height="800" alt="An animation of a reading-notes timeline: a new note is typed and saved, it appears at the top of the timeline, and then a folded screenshot of a passage is opened." loading="lazy">
-            </picture>
-            <figcaption>Writing a note: it goes to the top of the timeline. Then opening a folded screenshot.</figcaption>
-          </figure>
-          <figure>
-            <picture>
-              <source srcset="../images/novel-library-extension/note-edit-anim-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/novel-library-extension/note-edit-anim.webp?v=2" width="960" height="800" alt="An animation of editing a note in place: the pointer hovers over a note, the pencil is clicked, text is added, and the change is saved." loading="lazy">
-            </picture>
-            <figcaption>Editing a note in place, then saving it.</figcaption>
-          </figure>
+        <div class="stepper">
+          <div class="stepper-stage">
+            <button type="button" class="stepper-btn stepper-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ol class="stepper-track" tabindex="0" aria-label="Steps">
+            <li class="stepper-item">
+              <div class="stepper-text">
+                <p class="stepper-count">1 of 3</p>
+                <h3>Write a note</h3>
+                <p>Quick dated notes, newest first. A quote button saves a note as a text excerpt.</p>
+              </div>
+              <figure>
+                <picture>
+                <source srcset="../images/novel-library-extension/notes-write-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
+                <img class="media-tall" src="../images/novel-library-extension/notes-write.webp?v=2" width="960" height="800" alt="An animation of a reading-notes timeline: a new note is typed and saved, it appears at the top of the timeline, and then a folded screenshot of a passage is opened." loading="lazy">
+              </picture>
+                <figcaption>Writing a note: it goes to the top of the timeline. Then opening a folded screenshot.</figcaption>
+              </figure>
+            </li>
+            <li class="stepper-item">
+              <div class="stepper-text">
+                <p class="stepper-count">2 of 3</p>
+                <h3>Edit in place</h3>
+                <p>Edit or delete any note in place.</p>
+              </div>
+              <figure>
+                <picture>
+                <source srcset="../images/novel-library-extension/note-edit-anim-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
+                <img class="media-tall" src="../images/novel-library-extension/note-edit-anim.webp?v=2" width="960" height="800" alt="An animation of editing a note in place: the pointer hovers over a note, the pencil is clicked, text is added, and the change is saved." loading="lazy">
+              </picture>
+                <figcaption>Editing a note in place, then saving it.</figcaption>
+              </figure>
+            </li>
+            <li class="stepper-item">
+              <div class="stepper-text">
+                <p class="stepper-count">3 of 3</p>
+                <h3>Open a screenshot</h3>
+                <p>Screenshots of a passage, with an optional comment, folded into one line until opened.</p>
+              </div>
+              <figure>
+                <picture>
+                <source srcset="../images/novel-library-extension/image-viewer-anim-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
+                <img src="../images/novel-library-extension/image-viewer-anim.webp?v=2" width="1968" height="1230" alt="An animation of opening a screenshot of a passage from a note, zooming in to read it, and closing it again." loading="lazy">
+              </picture>
+                <figcaption>Opening a screenshot at full size and zooming in.</figcaption>
+              </figure>
+            </li>
+            </ol>
+            <div class="stepper-dots"><button type="button" class="stepper-dot" aria-label="Go to step 1"></button><button type="button" class="stepper-dot" aria-label="Go to step 2"></button><button type="button" class="stepper-dot" aria-label="Go to step 3"></button></div>
+            <button type="button" class="stepper-btn stepper-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="stepper-thumbs" style="--n:3">
+            <button type="button" class="stepper-thumb"><img src="../images/novel-library-extension/notes-write-still.webp?v=2" width="960" height="800" alt="" loading="lazy" decoding="async"><span>Write</span></button>
+            <button type="button" class="stepper-thumb"><img src="../images/novel-library-extension/note-edit-anim-still.webp?v=2" width="960" height="800" alt="" loading="lazy" decoding="async"><span>Edit</span></button>
+            <button type="button" class="stepper-thumb"><img src="../images/novel-library-extension/image-viewer-anim-still.webp?v=2" width="1968" height="1230" alt="" loading="lazy" decoding="async"><span>Screenshot</span></button>
+          </div>
         </div>
-        <ul class="bullets">
-          <li>Quick dated notes, newest first.</li>
-          <li>Screenshots of a passage, with an optional comment, folded into one line until opened.</li>
-          <li>A quote button saves a note as a text excerpt.</li>
-          <li>Edit or delete any note in place.</li>
-        </ul>
-        <figure>
-          <picture>
-            <source srcset="../images/novel-library-extension/image-viewer-anim-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-            <img src="../images/novel-library-extension/image-viewer-anim.webp?v=2" width="1968" height="1230" alt="An animation of opening a screenshot of a passage from a note, zooming in to read it, and closing it again." loading="lazy">
-          </picture>
-          <figcaption>Opening a screenshot at full size and zooming in.</figcaption>
-        </figure>
       </section>
 
       <section aria-labelledby="library-title">
         <h2 id="library-title">The library</h2>
-        <figure>
-          <img src="../images/novel-library-extension/library-notes.webp" width="1600" height="1000" alt="The library with the interface in English: a status list with counts, a shelf of soft-colored book covers grouped by status, and on the right the open book with its status buttons and reading notes." loading="lazy">
-          <figcaption>The status list (Want to read, Reading, Finished, Dropped) with counts, the shelf of covers, and the open book&rsquo;s notes on the right.</figcaption>
-        </figure>
+        <div class="media-panel">
+          <div class="stepper-text">
+            <p class="stepper-count">Library</p>
+            <h3>Status list, shelf and notes</h3>
+            <p>The status list (Want to read, Reading, Finished, Dropped) with counts, the shelf of covers, and the open book&rsquo;s notes on the right.</p>
+          </div>
+          <figure>
+            <img src="../images/novel-library-extension/library-notes.webp" width="1600" height="1000" alt="The library with the interface in English: a status list with counts, a shelf of soft-colored book covers grouped by status, and on the right the open book with its status buttons and reading notes." loading="lazy">
+          </figure>
+        </div>
       </section>
 
       <section aria-labelledby="privacy-title">
