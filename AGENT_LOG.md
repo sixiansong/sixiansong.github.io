@@ -711,3 +711,18 @@ Rebuild `work/vaccine-market-model.html` to match the approved reference (`_desi
 
 - The page matches the reference at 375, 390, 768, 1100 and 1280 px: identical section heights, computed styles and numbers, no sideways scrolling, no console errors. The calculator is sticky from 1100 px and sits above the steps at 768 px and below. The phone menu opens and closes.
 - Defaults: 36,540 and 44,533 RMB million, CAGR 3.35%, Class II share 93.5% in 2030. Five non-default settings (growth, price changes, EUR, exchange rates) matched a Python calculation, and Reset restored the defaults. The Schneider page is unchanged. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 36: new home card images for the two rebuilt pages
+
+**Asked**
+
+Use the new top-of-page images for the Schneider and vaccine cards, with new alt texts, and delete the old card images.
+
+**Agent produced**
+
+- Merged `origin/assets-round-36` (`card-hero.webp` for the Schneider and vaccine items, 1280 × 720, unedited).
+- `index.html`: the two cards use the new images with the new alt texts; width, height and loading are unchanged. Deleted `card-market-policy.webp` and `card-results-charts.webp`, which nothing else used. No CSS or JavaScript changed.
+
+**Checked or changed**
+
+- Home page at 375 and 1280 px: both cards show the new images at 1280 px natural width, no sideways scrolling, no console errors, no 404s. Test screenshots stayed outside the repository.
