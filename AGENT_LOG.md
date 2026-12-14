@@ -606,3 +606,19 @@ Merge `origin/assets-round-29` (seven animated WebP images with stills) and use 
 **Checked or changed**
 
 - Both pages at 375 and 1280 px: no sideways scrolling, no console errors, all animations load at the full content width, and with reduced motion the stills load instead. All nine pages passed the standard checks, and the section gaps are 64 px. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 30: sharper animations
+
+**Asked**
+
+Merge `origin/assets-round-30`, which replaces the 11 animated WebP images and their stills with double-resolution versions, update the width and height attributes, and add `?v=2` so browsers do not keep the old files.
+
+**Agent produced**
+
+- The merged images are unchanged. I checked that each file's real size matches the new attributes (for example 1968 x 1230, 1968 x 830, 960 x 800).
+- New width and height on all 11 `<img>` elements on the daily report, DTP and novel library pages, and `?v=2` on the 11 animation `src` values and the 11 still `srcset` values (22 links in total).
+- No CSS or JavaScript change.
+
+**Checked or changed**
+
+- The three pages at 375 and 1280 px, with and without reduced motion: every image loads at its stated size and aspect ratio, no sideways scrolling, no console errors and no 404s. All nine pages passed the standard checks. Test screenshots stayed outside the repository.
