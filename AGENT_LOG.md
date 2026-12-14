@@ -726,3 +726,18 @@ Use the new top-of-page images for the Schneider and vaccine cards, with new alt
 **Checked or changed**
 
 - Home page at 375 and 1280 px: both cards show the new images at 1280 px natural width, no sideways scrolling, no console errors, no 404s. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 37: new home card images for the two Pfizer tools
+
+**Asked**
+
+Use the new cover images for the daily sales report and DTP weekly report cards, with new alt texts, and delete old card images only if nothing uses them.
+
+**Agent produced**
+
+- Merged `origin/assets-round-37` (`card-hero.webp` for each item, 1280 × 720, unedited).
+- `index.html`: the two cards use the new images with the new alt texts and `width="1280" height="720"`; loading is unchanged. Deleted `report-page-franchise.webp`, which nothing uses any more. `report-page-example.webp` stays because the DTP page uses it. No CSS or JavaScript changed.
+
+**Checked or changed**
+
+- Home page at 375 and 1280 px: all four internship cards show their new images at 1280 px natural width, no sideways scrolling, no console errors, no 404s. Test screenshots stayed outside the repository.
