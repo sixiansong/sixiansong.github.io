@@ -93,9 +93,8 @@
   .projects{margin-top:36px}
   .project{
     display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
-    gap:44px;align-items:center;padding:36px 0;text-decoration:none;
+    gap:44px;align-items:center;padding:36px 0;
   }
-  .project:focus-visible{outline:2px solid var(--pfizer);outline-offset:6px;border-radius:18px}
   .project:first-child{padding-top:4px}
   .project:last-child{padding-bottom:6px}
   .project + .project{border-top:1px solid var(--line-soft)}
@@ -133,6 +132,14 @@
   .project .pdesc{margin:12px 0 0;color:var(--ink-2);font-size:16.5px;max-width:30em}
   .project .tags{margin-top:20px}
   .project .tag{border:none;background:var(--tag-bg,#eef4fb);color:var(--ink);font-weight:600}
+  /* linked project row: whole card is the link */
+  a.project{text-decoration:none}
+  a.project .cover{transition:box-shadow .18s ease,border-color .18s ease}
+  a.project:hover .cover{
+    border-color:#bfe0f2;
+    box-shadow:0 22px 44px -26px rgba(0,80,140,.3);
+  }
+  a.project:focus-visible{outline:2px solid var(--pfizer);outline-offset:4px;border-radius:18px}
   /* Projects / Personal tools: one-line entries to their own pages */
   .entry-list{margin-top:26px}
   .entry{
@@ -263,7 +270,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .entry,.entry .arrow{transition:none}
+    .entry,.entry .arrow,a.project .cover{transition:none}
     .entry:hover .arrow{transform:none}
   }
 </style>
@@ -440,6 +447,39 @@
             </div>
           </a>
 
+          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb">
+            <div class="cover">
+              <div class="pattern">
+                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M248 320 H294 V284 H340 V248 H386 V212 H432 V176 H478 V140 H524 V104" stroke="#e6f3fb" stroke-width="1.4"/>
+                  <path d="M270 320 H316 V284 H362 V248 H408 V212 H454 V176 H500 V140 H546" stroke="#dbeff8" stroke-width="1.4"/>
+                  <path d="M292 320 H338 V284 H384 V248 H430 V212 H476 V176 H522 V140 H560" stroke="#cde7f6" stroke-width="1.6"/>
+                  <path d="M314 320 H360 V284 H406 V248 H452 V212 H498 V176 H544 V140" stroke="#dbeff8" stroke-width="1.4"/>
+                </svg>
+              </div>
+              <div class="inner">
+                <div class="eyebrow">Pfizer (China) · Business Analyst Intern · May to Aug 2026</div>
+                <div class="ctitle">Lorbrena DTP Weekly Report Automation</div>
+                <p class="csub">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with <b>QA checks before export</b>.</p>
+                <div class="stats">
+                  <div class="stat"><div class="num">2<small>workbooks</small></div><div class="cap"><b>Weekly inputs,</b> combined into one report.</div></div>
+                  <div class="stat"><div class="num">1<small>report</small></div><div class="cap"><b>The Lorbrena DTP weekly report,</b> ready to send.</div></div>
+                  <div class="stat"><div class="num">QA</div><div class="cap"><b>Checks before export,</b> so errors surface before the file goes out.</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
+              <h4>Lorbrena DTP Weekly Report Automation</h4>
+              <p class="pdesc">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.</p>
+              <div class="tags">
+                <span class="tag">Automation</span>
+                <span class="tag">Reporting</span>
+                <span class="tag">Pharma</span>
+              </div>
+            </div>
+          </a>
+
         </div>
       </article>
 
@@ -526,7 +566,7 @@
   </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="foot-lines" aria-hidden="true">
     <svg viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M-60 168 C 320 118, 560 150, 840 122 C 1080 98, 1280 128, 1500 104" stroke="#dbeff8" stroke-width="1.4"/>
