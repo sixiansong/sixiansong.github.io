@@ -127,6 +127,44 @@
   .cover .num small{font-size:12px;font-weight:700;letter-spacing:0;margin-left:2px}
   .cover .cap{margin-top:7px;font-size:10.5px;line-height:1.45;color:var(--muted)}
   .cover .cap b{color:var(--ink-2);font-weight:600}
+  .cover .stats.two{grid-template-columns:repeat(2,1fr)}
+  /* Becker cover: deep navy, pale signal line */
+  .cover.dark{background:#0a1f44;border-color:#16305f;color:#fff}
+  .cover.dark .eyebrow{color:#7fb8e8}
+  .cover.dark .csub{color:#c3d4ee}
+  .cover.dark .csub b{color:#fff}
+  .cover.dark .stat{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+  .cover.dark .num{color:#fff}
+  .cover.dark .cap{color:#9db4d6}
+  .cover.dark .cap b{color:#e6eefb}
+  /* Machine-translation cover: the original git homepage cover —
+     deep navy-to-royal-blue gradient, pale-cyan contour lines at right */
+  .cover.mt{
+    min-height:332px;color:#fff;border-color:#0d2c63;
+    background:
+      radial-gradient(560px 300px at 88% -10%,rgba(84,178,226,.38),rgba(84,178,226,0) 62%),
+      linear-gradient(118deg,#051634 0%,#0a2760 46%,#17479f 82%,#1d56b8 100%);
+  }
+  .mt-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px}
+  .mt-school{font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.01em}
+  .mt-school span{display:block;font-weight:500;color:#a9c6e8}
+  .mt-pill{
+    flex:none;border:1px solid rgba(190,224,245,.45);border-radius:999px;
+    background:rgba(255,255,255,.09);padding:5px 12px;
+    font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#e8f3fc;white-space:nowrap;
+  }
+  .mt-eyebrow{
+    margin-top:auto;padding-top:26px;max-width:36em;
+    font-size:9.5px;font-weight:700;line-height:1.65;letter-spacing:.09em;
+    text-transform:uppercase;color:#9fd3e8;
+  }
+  .mt-title{
+    margin-top:10px;max-width:16.5em;
+    font-family:Georgia,"Times New Roman","Songti SC",serif;
+    font-size:25px;line-height:1.22;font-weight:700;letter-spacing:.002em;color:#fff;
+  }
+  .mt-cn{margin-top:14px;font-size:13.5px;font-weight:500;letter-spacing:.16em;color:#cfe3f5}
+  .card + .card{margin-top:28px}
   .project .meta{font-size:13.5px;font-weight:600;color:var(--muted)}
   .project h4{margin:8px 0 0;font-size:25px;line-height:1.28;font-weight:700;letter-spacing:-.02em;background-image:linear-gradient(100deg,var(--accent-deep,var(--cover-accent)) 0%,var(--accent-2,var(--cover-accent)) 33%,var(--accent-sheen,#bcdcf2) 42%,var(--ink) 55%,var(--ink) 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.2s ease}
   .project .pdesc{margin:12px 0 0;color:var(--ink-2);font-size:16.5px;max-width:30em;transition:color .35s ease}
@@ -145,6 +183,7 @@
     border-color:#bfe0f2;
     box-shadow:0 22px 44px -26px rgba(0,80,140,.3);
   }
+  a.project:hover .cover.dark,a.project:hover .cover.mt{border-color:#2a4d8f}
   a.project:focus-visible{outline:2px solid var(--pfizer);outline-offset:4px;border-radius:18px}
   a.project:hover h4,a.project:focus-visible h4{background-position:0% 0}
   a.project:hover .pdesc,a.project:focus-visible .pdesc{color:var(--ink)}
@@ -269,6 +308,8 @@
     .project{grid-template-columns:1fr;gap:24px;padding:30px 0}
     .cover{padding:22px 20px 20px;min-height:0}
     .cover .ctitle{font-size:20px}
+    .mt-title{font-size:22px}
+    .mt-cn{letter-spacing:.1em}
     .cover .num{font-size:22px}
     .project h4{font-size:22px}
     .entry{gap:16px;padding:22px 8px 22px 2px}
@@ -341,7 +382,7 @@
     <div class="hero">
       <span class="pill"><span class="dot"></span>MSBA · Gies College of Business, UIUC · Dec 2027</span>
       <h1>Sixian Song</h1>
-      <p class="conclusion">Analytics, strategy and decision support for <span class="blue">healthcare and pharmaceuticals</span>.</p>
+      <p class="conclusion">Analytics, strategy and decision support for<br /><span class="blue">healthcare and pharmaceuticals.</span></p>
       <p class="lede">Master of Business Analytics student at the University of Illinois Urbana-Champaign, interested in analytics, strategy and business decision-support roles in healthcare and pharmaceuticals.</p>
     </div>
 
@@ -387,6 +428,40 @@
               <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
               <h4>Daily Sales Report Automation at Pfizer China</h4>
               <p class="pdesc">An HTML tool that produces the daily sales tracking report in a few minutes instead of about 2 hours.</p>
+              <div class="tags">
+                <span class="tag">Automation</span>
+                <span class="tag">Reporting</span>
+                <span class="tag">Pharma</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
+            <div class="cover">
+              <div class="pattern">
+                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M248 320 H294 V284 H340 V248 H386 V212 H432 V176 H478 V140 H524 V104" stroke="#e6f3fb" stroke-width="1.4"/>
+                  <path d="M270 320 H316 V284 H362 V248 H408 V212 H454 V176 H500 V140 H546" stroke="#dbeff8" stroke-width="1.4"/>
+                  <path d="M292 320 H338 V284 H384 V248 H430 V212 H476 V176 H522 V140 H560" stroke="#cde7f6" stroke-width="1.6"/>
+                  <path d="M314 320 H360 V284 H406 V248 H452 V212 H498 V176 H544 V140" stroke="#dbeff8" stroke-width="1.4"/>
+                </svg>
+              </div>
+              <div class="inner">
+                <div class="eyebrow">Pfizer (China) · Business Analyst Intern · May to Aug 2026</div>
+                <div class="ctitle">Lorbrena DTP Weekly Report Automation</div>
+                <p class="csub">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with <b>QA checks before export</b>.</p>
+                <div class="stats">
+                  <div class="stat"><div class="num">2<small>workbooks</small></div><div class="cap"><b>Weekly inputs,</b> combined into one report.</div></div>
+                  <div class="stat"><div class="num">1<small>report</small></div><div class="cap"><b>The Lorbrena DTP weekly report,</b> ready to send.</div></div>
+                  <div class="stat"><div class="num">QA</div><div class="cap"><b>Checks before export,</b> so errors surface before the file goes out.</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
+              <h4>Lorbrena DTP Weekly Report Automation</h4>
+              <p class="pdesc">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.</p>
               <div class="tags">
                 <span class="tag">Automation</span>
                 <span class="tag">Reporting</span>
@@ -470,35 +545,124 @@
             </div>
           </a>
 
-          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
-            <div class="cover">
+
+        </div>
+      </article>
+
+      <article class="card" id="projects">
+        <h3>Projects</h3>
+        <p class="desc">Course, team, research and personal projects.</p>
+        <div class="projects">
+
+          <a class="project" href="work/beckers-executive-contacts.html" style="--cover-accent:#123a7d;--cover-line:#16305f;--tag-bg:#e8eef8;--accent-deep:#123a7d;--accent-2:#5ab0e6;--accent-sheen:#bcdcf2">
+            <div class="cover dark" aria-hidden="true">
               <div class="pattern">
                 <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M248 320 H294 V284 H340 V248 H386 V212 H432 V176 H478 V140 H524 V104" stroke="#e6f3fb" stroke-width="1.4"/>
-                  <path d="M270 320 H316 V284 H362 V248 H408 V212 H454 V176 H500 V140 H546" stroke="#dbeff8" stroke-width="1.4"/>
-                  <path d="M292 320 H338 V284 H384 V248 H430 V212 H476 V176 H522 V140 H560" stroke="#cde7f6" stroke-width="1.6"/>
-                  <path d="M314 320 H360 V284 H406 V248 H452 V212 H498 V176 H544 V140" stroke="#dbeff8" stroke-width="1.4"/>
+                  <path d="M300 188 L348 188 L366 154 L384 214 L400 188 L436 188 L452 162 L466 206 L480 188 L530 188" stroke="#5ab0e6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <path d="M300 214 L530 214" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/>
+                  <circle cx="452" cy="162" r="4.5" fill="#0a1f44" stroke="#f2b04a" stroke-width="2.4"/>
+                  <path d="M452 162 L452 128" stroke="rgba(242,176,74,.55)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <circle cx="452" cy="122" r="3" fill="#f2b04a"/>
+                  <g fill="rgba(255,255,255,.35)">
+                    <circle cx="348" cy="188" r="2.4"/><circle cx="400" cy="188" r="2.4"/><circle cx="480" cy="188" r="2.4"/>
+                  </g>
                 </svg>
               </div>
               <div class="inner">
-                <div class="eyebrow">Pfizer (China) · Business Analyst Intern · May to Aug 2026</div>
-                <div class="ctitle">Lorbrena DTP Weekly Report Automation</div>
-                <p class="csub">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with <b>QA checks before export</b>.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">2<small>workbooks</small></div><div class="cap"><b>Weekly inputs,</b> combined into one report.</div></div>
-                  <div class="stat"><div class="num">1<small>report</small></div><div class="cap"><b>The Lorbrena DTP weekly report,</b> ready to send.</div></div>
-                  <div class="stat"><div class="num">QA</div><div class="cap"><b>Checks before export,</b> so errors surface before the file goes out.</div></div>
+                <div class="eyebrow">Becker’s Healthcare · Team project</div>
+                <div class="ctitle">Keeping Executive Healthcare Contacts Current</div>
+                <p class="csub">An agent workflow that flags executive moves <b>for human review</b> — nothing is written back without approval.</p>
+                <div class="stats two">
+                  <div class="stat"><div class="num">60</div><div class="cap"><b>Contacts checked</b> in the test run.</div></div>
+                  <div class="stat"><div class="num">Weekly</div><div class="cap"><b>Review list,</b> ranked for a human reviewer.</div></div>
                 </div>
               </div>
             </div>
             <div>
-              <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
-              <h4>Lorbrena DTP Weekly Report Automation</h4>
-              <p class="pdesc">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.</p>
+              <div class="meta">Team project · Becker’s Healthcare</div>
+              <h4>Keeping Executive Healthcare Contacts Current</h4>
+              <p class="pdesc">An agent workflow that checks executive moves and puts flagged changes in front of a human reviewer, tested on 60 contacts.</p>
               <div class="tags">
-                <span class="tag">Automation</span>
-                <span class="tag">Reporting</span>
-                <span class="tag">Pharma</span>
+                <span class="tag">Agentic workflow</span>
+                <span class="tag">Human review</span>
+                <span class="tag">Healthcare data</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project" href="work/college-town-home-sales.html" style="--cover-accent:#0b7396;--cover-line:#d3e7ee;--tag-bg:#e7f3f7;--accent-deep:#0b7396;--accent-2:#1d97ba;--accent-sheen:#b9dde6">
+            <div class="cover" aria-hidden="true">
+              <div class="pattern">
+                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g transform="translate(0,-30)"><g fill="#a8d2de">
+                    <circle cx="300" cy="238" r="3"/><circle cx="326" cy="222" r="2.4"/><circle cx="348" cy="232" r="3.4"/>
+                    <circle cx="366" cy="206" r="2.4"/><circle cx="388" cy="214" r="3"/><circle cx="402" cy="192" r="2.4"/>
+                    <circle cx="420" cy="200" r="3.4"/><circle cx="438" cy="176" r="2.4"/><circle cx="456" cy="184" r="3"/>
+                    <circle cx="472" cy="158" r="2.4"/><circle cx="488" cy="166" r="3"/><circle cx="500" cy="142" r="2.4"/>
+                    <circle cx="336" cy="252" r="2.2"/><circle cx="382" cy="240" r="2.2"/><circle cx="428" cy="226" r="2.2"/>
+                    <circle cx="466" cy="208" r="2.2"/><circle cx="356" cy="196" r="2"/><circle cx="446" cy="152" r="2"/>
+                  </g>
+                  <path d="M286 262 C360 232 430 186 512 118" stroke="#1d97ba" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M286 282 C368 254 440 212 516 150" stroke="#b9dde6" stroke-width="1.4"/></g>
+                </svg>
+              </div>
+              <div class="inner">
+                <div class="eyebrow">Course project · Data report website</div>
+                <div class="ctitle">College-Town Home Sales</div>
+                <p class="csub">Ten questions on home sales around university campuses, answered <b>with the data</b>.</p>
+                <div class="stats">
+                  <div class="stat"><div class="num">35,442</div><div class="cap"><b>Home sales</b> in the dataset.</div></div>
+                  <div class="stat"><div class="num">18</div><div class="cap"><b>College towns</b> covered.</div></div>
+                  <div class="stat"><div class="num">11</div><div class="cap"><b>Campuses</b> in the comparison.</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="meta">Course project</div>
+              <h4>College-Town Home Sales: A Data Report Website</h4>
+              <p class="pdesc">A data report website built around ten questions on 35,442 home sales across 18 college towns and 11 campuses.</p>
+              <div class="tags">
+                <span class="tag">Data report</span>
+                <span class="tag">Housing</span>
+                <span class="tag">Web</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project" href="work/machine-translation-research.html" style="--cover-accent:#17479f;--cover-line:#0d2c63;--tag-bg:#e8eef8;--accent-deep:#17479f;--accent-2:#4a7fc9;--accent-sheen:#a8dcf2">
+            <div class="cover mt" aria-hidden="true">
+              <div class="pattern">
+                <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="#a8dcf2" stroke-width="1.1">
+                    <path d="M392 -20 C452 60 486 140 478 230 C474 282 486 322 506 360" opacity=".28"/>
+                    <path d="M420 -20 C476 58 506 138 498 228 C494 280 506 322 526 360" opacity=".36"/>
+                    <path d="M448 -20 C500 56 526 136 518 226 C514 278 526 322 546 360" opacity=".45"/>
+                    <path d="M364 -20 C428 62 466 142 458 232 C454 284 466 324 486 360" opacity=".2"/>
+                    <path d="M336 -20 C404 64 446 144 438 234 C434 286 446 326 466 360" opacity=".13"/>
+                    <path d="M476 -20 C524 54 546 134 538 224 C534 276 546 322 566 360" opacity=".55"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="inner">
+                <div class="mt-top">
+                  <div class="mt-school">Shanghai Lixin University of Accounting and Finance<span>School of Foreign Languages</span></div>
+                  <div class="mt-pill">Project No. S202411047023</div>
+                </div>
+                <div class="mt-eyebrow">2024 National-Level Project · College Students’ Innovation and Entrepreneurship Training Program</div>
+                <div class="mt-title">An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts</div>
+                <div class="mt-cn">金融文本中译英机器翻译译后编辑探析</div>
+              </div>
+            </div>
+            <div>
+              <div class="meta">Research project · Team lead</div>
+              <h4>Machine Translation of Financial Texts</h4>
+              <p class="pdesc">A national-level student research project and paper on machine translation for financial texts, which I led.</p>
+              <div class="tags">
+                <span class="tag">Machine translation</span>
+                <span class="tag">Financial texts</span>
+                <span class="tag">Paper</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </div>
@@ -508,13 +672,6 @@
       </article>
 
       <div class="entry-list">
-        <a class="entry" id="projects" href="projects.html">
-          <span class="entry-text">
-            <h3>Projects</h3>
-            <span class="desc">Course, team, research and personal projects.</span>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
         <a class="entry" id="personal-tools" href="tools.html">
           <span class="entry-text">
             <h3>Personal tools</h3>
