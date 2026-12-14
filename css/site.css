@@ -354,12 +354,6 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .rs-badge { display: inline-block; margin: 0 0 0.6rem !important; padding: 0.3rem 0.8rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--accent-soft); font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
 
 /* Novel library page */
-.nl-steps { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; counter-reset: nl; }
-@media (min-width: 40em) { .nl-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.nl-steps li { counter-increment: nl; display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.6rem 0.8rem; background: var(--accent-soft); border-radius: 0.5rem; line-height: 1.4; font-weight: 600; }
-.nl-steps li::before { content: counter(nl); flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--text); font-size: 0.9rem; line-height: 1.6rem; text-align: center; }
-.nl-pair { display: grid; gap: 0; }
-@media (min-width: 40em) { .nl-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
 
 /* Light palettes: the vaccine page uses only the ice-water cyan palette and the Schneider page only the celadon mint palette.
    Only the components change color; page text, headings, header and footer keep the site style. */
@@ -470,3 +464,15 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
   .stepper-thumb { flex: 0 0 8.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .stepper-dot { transition: none; } }
+
+/* Single-picture panel: same frame as the step viewer */
+.media-panel { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: center; margin: 1.5rem 0 0; border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; }
+.media-panel figure { margin: 0; min-width: 0; }
+.media-after { margin-top: 1.25rem; }
+.media-steps { list-style: none; margin: 0; padding: 0; counter-reset: ms2; display: grid; gap: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
+.media-steps li { counter-increment: ms2; display: flex; align-items: flex-start; gap: 0.6rem; }
+.media-steps li::before { content: counter(ms2); flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.stepper-item img.media-tall { width: auto; max-width: 100%; max-height: 34rem; margin: 0 auto; }
+@media (max-width: 40em) {
+  .media-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; align-items: start; align-content: start; }
+}
