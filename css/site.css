@@ -252,18 +252,12 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 @media (max-width: 30em) { .vtable { font-size: 0.85rem; } .vtable th, .vtable td { padding-right: 0.3rem; } }
 
 
-/* Numbered walkthrough and video block */
-.steps { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: step; }
-.steps > li { counter-increment: step; margin: 0 0 3rem; }
-.steps > li > p::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; margin-right: 0.75rem; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: 0.95rem; vertical-align: 0.05rem; }
-.steps > li > figure { margin: 1.25rem 0 0; }
-.steps > li > figure + figure { margin-top: 2rem; }
+/* Video block */
 .video-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 0.5rem; }
 
 /* Even gaps between sections on work pages: the last item of a section adds no extra space */
 .work-page section:not(.more-work) > :last-child,
 .work-page section:not(.more-work) > :last-child > :last-child { margin-bottom: 0; }
-.work-page section:not(.more-work) > .steps > li:last-child > figure:last-child { margin-bottom: 0; }
 .work-page .bullets li:last-child { margin-bottom: 0; }
 .work-page .findings li:last-child { margin-bottom: 0; }
 
@@ -432,3 +426,47 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .pal-schneider .chart .bar { fill: var(--mi-aux); }
 .pal-schneider .chart .bar-forecast { fill: var(--mi-panel); stroke: var(--mi-accent); }
 .pal-schneider .chart .axis { stroke: var(--mi-aux); }
+
+/* Step viewer: one step at a time (without JavaScript the steps stack in a list) */
+.stepper { margin: 1.5rem 0 0; }
+.stepper-track { list-style: none; margin: 0; padding: 0; position: relative; border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; }
+.stepper-item { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: center; min-width: 0; }
+.stepper-item + .stepper-item { border-top: 1px solid var(--line); }
+.stepper-item figure { margin: 0; min-width: 0; }
+.stepper-text { min-width: 0; }
+.stepper-count { margin: 0 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent); display: inline-block; font-size: 0.85rem; font-weight: 700; line-height: 1.3; }
+.stepper-text h3 { margin: 0 0 0.5rem; font-size: 1.1rem; line-height: 1.3; }
+.stepper-text p:last-child { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.stepper-btn, .stepper-dots, .stepper-thumbs { display: none; }
+.js .stepper-stage { position: relative; display: grid; }
+.js .stepper-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.js .stepper-track::-webkit-scrollbar { display: none; }
+.js .stepper-item { flex: 0 0 100%; scroll-snap-align: start; border-top: 0; padding: 1.5rem 4.25rem 3rem; }
+.js .stepper-track:focus-visible { outline: 3px solid var(--darkest); outline-offset: 2px; }
+.js .stepper-btn { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--text); cursor: pointer; z-index: 1; }
+.js .stepper-prev { left: 0.6rem; }
+.js .stepper-next { right: 0.6rem; }
+.js .stepper-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.js .stepper-btn:disabled { opacity: 0.35; cursor: default; }
+.js .stepper-btn:focus-visible, .js .stepper-thumb:focus-visible, .js .stepper-dot:focus-visible { outline: 3px solid var(--darkest); outline-offset: 2px; }
+.js .stepper-dots { display: flex; gap: 0.5rem; position: absolute; left: 0; right: 0; bottom: 1rem; justify-content: center; align-items: center; pointer-events: none; }
+.stepper-dot { pointer-events: auto; width: 0.6rem; height: 0.6rem; padding: 0; border: 1px solid var(--line); border-radius: 0.3rem; background: #fff; cursor: pointer; transition: width 0.2s; }
+.stepper-dot[aria-current="true"] { width: 1.6rem; background: var(--accent); border-color: var(--accent); }
+.js .stepper-thumbs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.stepper-thumb { display: block; min-width: 0; padding: 0.35rem; border: 2px solid transparent; border-radius: 0.5rem; background: #fff; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+.stepper-thumb:hover { border-color: var(--line); }
+.stepper-thumb[aria-current="true"] { border-color: var(--accent); }
+.stepper-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); border-radius: 0.3rem; margin-bottom: 0.35rem; }
+@media (max-width: 40em) {
+  .stepper-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+  .js .stepper-item { padding: 1rem; align-content: start; align-items: start; }
+  .js .stepper-stage { grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-areas: "track track track" "prev dots next"; gap: 0.75rem; align-items: center; }
+  .js .stepper-track { grid-area: track; }
+  .js .stepper-btn { position: static; margin: 0; }
+  .js .stepper-prev { grid-area: prev; }
+  .js .stepper-next { grid-area: next; }
+  .js .stepper-dots { grid-area: dots; position: static; }
+  .js .stepper-thumbs { display: flex; overflow-x: auto; gap: 0.5rem; padding-bottom: 0.25rem; }
+  .stepper-thumb { flex: 0 0 8.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stepper-dot { transition: none; } }
