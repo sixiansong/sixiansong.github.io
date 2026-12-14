@@ -692,3 +692,22 @@ Rebuild `work/schneider-healthcare-research.html` to match the approved referenc
 **Checked or changed**
 
 - The page was measured against the reference at 375, 390, 768, 1100 and 1280 px: the same left edges, and section heights equal within a few pixels (section 02 is about 28 px taller because of the added kicker). No sideways scrolling at any width, no console errors, no 404s. The phone menu opens and closes. The globes fade out with no hard edge, and the closing fade does not cover any text. All nine pages passed the standard checks, and the calculator still matches the Python model. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 35: vaccine model page rebuilt from the approved design
+
+**Asked**
+
+Rebuild `work/vaccine-market-model.html` to match the approved reference (`_design/vaccine-reference.html` from `origin/assets-round-35`), with its own stylesheet, the reference's calculator script, the site header and back link inside the hero, and the same checks as the Schneider rebuild.
+
+**Agent produced**
+
+- New `css/vaccine.css`, loaded after `css/site.css` on this page only. All reference rules are scoped to `body.vac`, and the body has neither `work-body` nor `pal-vaccine`. Text is black with blue accents.
+- The page follows the reference: hero with the wave lines, the headline "Self-paid vaccines carry the market", the simulated-data note, "My part", four big numbers, the five-step flow band, the step blocks beside the sticky "Try the model" calculator, the curve chart with the CAGR box, the class bars, the by-vaccine table, "More work" and the dotted footer. A `<noscript>` note says the calculator needs JavaScript.
+- `js/vaccine-model.js` is replaced by the reference's script (same simulated inputs and formulas, its charts, step highlighting and resize handling), loaded with `defer`.
+- The skip link, the site header with the phone menu, and the "← All work" link sit inside the hero, on the same left edge as the eyebrow and h1.
+- Removed the rules that nothing uses any more from `css/site.css` (the old calculator, step, chart, table and cyan palette rules). `AGENTS.md` has the updated design exception. The `_design` folder is deleted. Version query `?v=27` on all pages and in `AGENTS.md`.
+
+**Checked or changed**
+
+- The page matches the reference at 375, 390, 768, 1100 and 1280 px: identical section heights, computed styles and numbers, no sideways scrolling, no console errors. The calculator is sticky from 1100 px and sits above the steps at 768 px and below. The phone menu opens and closes.
+- Defaults: 36,540 and 44,533 RMB million, CAGR 3.35%, Class II share 93.5% in 2030. Five non-default settings (growth, price changes, EUR, exchange rates) matched a Python calculation, and Reset restored the defaults. The Schneider page is unchanged. Test screenshots stayed outside the repository.
