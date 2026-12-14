@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Powering Medical Labs and Infectious-Disease Hospitals in China — Sixian Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0d1b15;
+    --pine:#0b3d2e;
+    --pine-2:#14755a;
+    --celadon:#2fa37c;
+    --celadon-soft:#b9dccb;
+    --wash:#eef5f1;
+    --bright:#3dcd58;
+    --grey:#000;
+    --faint:#000;
+    --line:#deeae2;
+    --line-strong:#9fc6b1;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#fff;color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:#b9e2ce}
+  .wrap{max-width:1020px;margin:0 auto;padding-inline:clamp(22px,5vw,40px)}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(1560px 1020px at 104% -34%,rgba(20,117,90,.15),rgba(20,117,90,0) 68%),
+      radial-gradient(920px 620px at -6% -20%,rgba(47,163,124,.10),rgba(47,163,124,0) 70%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);
+  }
+  .contours{
+    position:absolute;right:-300px;top:-470px;width:1160px;height:1160px;pointer-events:none;opacity:.72;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.9) 30%,rgba(0,0,0,.5) 50%,transparent 68%);
+    mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.9) 30%,rgba(0,0,0,.5) 50%,transparent 68%);
+  }
+  .hero-inner{position:relative;padding-top:clamp(52px,8vh,84px);padding-bottom:clamp(36px,5vh,52px)}
+  .eyebrow{
+    margin:0 0 20px;
+    font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);
+  }
+  h1{
+    margin:0;max-width:900px;
+    font-size:clamp(34px,4.6vw,50px);line-height:1.16;font-weight:700;letter-spacing:-.02em;
+  }
+  .lede{
+    margin:22px 0 0;max-width:66ch;
+    font-size:clamp(17px,1.8vw,20px);line-height:1.55;font-weight:400;color:var(--grey);
+  }
+  .lede strong{color:var(--pine);font-weight:700}
+  .meta{
+    margin-top:26px;
+    display:flex;flex-wrap:wrap;gap:8px;
+    font-size:13.5px;font-weight:600;color:var(--pine);
+  }
+  .meta span{background:#fff;border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px}
+
+  /* ---------- headline numbers ---------- */
+  .stats{
+    position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    padding-bottom:clamp(20px,4vh,36px);
+  }
+  .stat{border:1px solid var(--line-strong);border-radius:16px;padding:26px 24px;background:#fff}
+  .stat .num{
+    font-size:clamp(44px,5vw,60px);line-height:1;font-weight:700;letter-spacing:-.025em;color:var(--pine);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat .num .unit{font-size:.42em;font-weight:700;letter-spacing:-.02em;margin-left:.08em}
+  .stat .num .times{font-size:.72em;font-weight:700}
+  .stat p{margin:16px 0 0;max-width:27ch;font-size:14.5px;line-height:1.58;color:var(--grey)}
+  .stat p b{color:var(--ink);font-weight:700}
+
+  /* ---------- sections ---------- */
+  section.block{padding-block:clamp(40px,6.5vh,64px)}
+  .sec-head{margin-bottom:clamp(28px,4vh,40px)}
+  .kicker{margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pine-2)}
+  .kicker .idx{color:var(--faint);margin-right:10px}
+  h2{margin:0;font-size:clamp(26px,3.1vw,34px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
+  .sec-intro{margin:14px 0 0;font-size:16.5px;line-height:1.62;color:var(--grey);max-width:74ch}
+  .sec-intro b{color:var(--ink);font-weight:700}
+  .footnote{margin-top:26px;font-size:11.5px;line-height:1.65;color:var(--faint);max-width:78ch}
+
+  /* ---------- market chart ---------- */
+  .market{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+  .chart-title{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .chart-sub{margin:0 0 18px;font-size:13px;color:var(--faint)}
+  .chart{width:100%;height:auto;display:block}
+  .chart .grid{stroke:#d9e6de;stroke-width:1;stroke-dasharray:2 5}
+  .chart .axis{stroke:var(--pine);stroke-width:1.5;opacity:.38}
+  .chart .ylab{font-size:11px;fill:var(--faint);font-weight:500}
+  .chart .xlab{font-size:12.5px;fill:var(--grey);font-weight:600}
+  .chart .xsub{font-size:10.5px;fill:var(--faint);font-weight:500}
+  .chart .val{font-size:17px;fill:#fff;font-weight:700;letter-spacing:-.01em}
+  .chart .val-f{font-size:17px;fill:var(--pine);font-weight:700;letter-spacing:-.01em}
+  .chart .note{font-size:12.5px;fill:var(--pine-2);font-weight:700}
+  .chart .bar{transition:opacity .25s ease}
+  .chart .bar:hover{opacity:.82}
+
+  .rail h3{margin:2px 0 22px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .timeline{margin:0 0 0 5px;padding:0;list-style:none;border-left:2px solid #afd6c2}
+  .timeline li{position:relative;padding:0 0 26px 28px}
+  .timeline li:last-child{padding-bottom:2px}
+  .timeline li::before{
+    content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;
+    background:var(--celadon);
+  }
+  .timeline .when{display:block;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .timeline p{margin:0;font-size:15.5px;line-height:1.58;color:var(--grey)}
+  .timeline p b{color:var(--ink);font-weight:700}
+
+  .takeaways{
+    margin-top:clamp(36px,5vh,52px);background:#fff;border:1px solid var(--line-strong);border-radius:16px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px;padding:26px 28px;
+  }
+  .takeaways div{border-left:3px solid var(--celadon);border-radius:2px;padding-left:16px}
+  .takeaways .t-k{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pine-2)}
+  .takeaways p{margin:0;font-size:16.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em;color:var(--pine)}
+
+  /* ---------- comparison columns ---------- */
+  .plain-head{margin-bottom:32px}
+  .plain-head p{margin:14px 0 0;max-width:74ch;font-size:16.5px;line-height:1.62;color:var(--grey)}
+  .compare{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(5,auto);
+    column-gap:16px;row-gap:20px;
+  }
+  .compare .col{
+    display:grid;grid-template-rows:subgrid;grid-row:span 5;
+    padding:22px;border:1px solid var(--line-strong);border-radius:14px;background:#fff;
+  }
+  .compare .col.focus{background:#fff;border:1.5px solid var(--pine-2);box-shadow:0 10px 30px rgba(11,61,46,.07)}
+  .compare h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+  .compare .row{padding:0;border:0}
+  .row{padding:16px 0 0}
+  .row .r-k{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .row p{margin:0;font-size:15.5px;line-height:1.55;color:var(--grey)}
+  .row p b{color:var(--ink);font-weight:700}
+  .tolbar{height:8px;border-radius:99px;background:#e2ece6;margin:2px 0 10px;position:relative;overflow:hidden}
+  .tolbar i{position:absolute;inset:0 auto 0 0;display:block;border-radius:99px}
+
+  .subhead{margin:clamp(36px,5vh,48px) 0 16px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .priorities{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .priorities div{border:1px solid var(--line-strong);border-radius:14px;padding:22px}
+  .priorities h3{margin:0 0 10px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+  .priorities p{margin:0;font-size:15.5px;line-height:1.6;color:var(--grey)}
+  .priorities p b{color:var(--ink);font-weight:700}
+
+  /* ---------- P1–P4 steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+  .step{
+    display:grid;grid-template-rows:34px 63px;row-gap:12px;
+    align-content:end;padding:24px 22px;border-radius:16px;
+  }
+  .step .p{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:34px}
+  .step p{margin:0;font-size:14px;line-height:21px;font-weight:500}
+  .step.s1{height:146px;background:#c4e6d4;color:var(--pine)}
+  .step.s2{height:182px;background:#54b38c;color:var(--pine)}
+  .step.s3{height:218px;background:#17785a;color:#fff}
+  .step.s3 p{color:#cfebdd}
+  .step.s4{height:254px;background:var(--pine);color:#fff}
+  .step.s4 p{color:#bfe0d0}
+  .steps-note{margin-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .steps-note .arrow{color:var(--pine-2)}
+
+  /* ---------- two buildings ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .two .col{border:1px solid var(--line-strong);border-radius:14px;padding:24px;background:#fff}
+  .two h3{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .two .col > p.sub{margin:0;font-size:15.5px;line-height:1.58;color:var(--grey)}
+  .demand{height:8px;border-radius:99px;background:#e2ece6;position:relative;margin:6px 0 12px;overflow:hidden}
+  .demand i{position:absolute;inset:0 auto 0 0;display:block;border-radius:99px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+  .layout > div:first-child{border:1px solid var(--line-strong);border-radius:14px;padding:24px}
+  .layout h3{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .layout .sub{margin:0 0 24px;font-size:15px;line-height:1.6;color:var(--grey)}
+  .tiers{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .tier{text-align:center;padding:14px 20px 13px;border-radius:12px}
+  .tier .t-name{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .tier .t-desc{font-size:13px;margin-top:3px;font-weight:500}
+  .tier.t1{width:52%;background:var(--pine);color:#fff}
+  .tier.t2{width:74%;background:#17785a;color:#fff}
+  .tier.t3{width:96%;background:#fff;border:1px solid var(--line-strong);color:var(--pine)}
+  .tier .t-desc{opacity:.85}
+  .fact{border:1px solid var(--line-strong);border-radius:14px;padding:22px 24px}
+  .fact + .fact{margin-top:16px}
+  .fact .f-num{
+    display:inline-block;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--pine);line-height:1.2;
+    border:1.5px solid var(--celadon);border-radius:999px;padding:7px 16px;
+  }
+  .fact .f-num .unit{font-size:1em;font-weight:700}
+  .fact p{margin:14px 0 0;font-size:15.5px;line-height:1.6;color:var(--grey)}
+  .fact p b{color:var(--ink);font-weight:700}
+
+  /* ---------- chain & regions ---------- */
+  .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+  .chain .col{border:1px solid var(--line-strong);border-radius:14px;padding:22px;background:#fff}
+  .chain .col.mid{background:#edf5f0}
+  .chain .arr{align-self:center;font-size:17px;color:var(--pine-2);font-weight:600}
+  .chain h3{margin:0 0 18px;font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+  .chain h4{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+  .chain h4:first-of-type{margin-top:0}
+  .chain ul{margin:0;padding:0;list-style:none}
+  .chain li{font-size:15px;line-height:1.5;color:var(--grey);padding:4px 0 4px 18px;position:relative}
+  .chain li::before{content:"";position:absolute;left:1px;top:12px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--celadon);background:#fff}
+  .chain li.se{color:var(--pine);font-weight:700}
+  .chain li.se::before{background:var(--celadon)}
+  .regions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .regions div{border:1px solid var(--line-strong);border-radius:14px;padding:22px}
+  .regions h3{margin:0 0 9px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .regions p{margin:0;font-size:15px;line-height:1.6;color:var(--grey)}
+
+  /* ---------- closing ---------- */
+  .end{
+    position:relative;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 180px);
+    mask-image:linear-gradient(to bottom,transparent,#000 180px);
+  }
+  .end::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:940px;pointer-events:none;
+    background:
+      radial-gradient(1580px 1020px at -4% 126%,rgba(20,117,90,.15),rgba(20,117,90,0) 68%),
+      radial-gradient(980px 640px at 102% 118%,rgba(47,163,124,.10),rgba(47,163,124,0) 70%);
+  }
+  .contours-bottom{position:absolute;left:-340px;bottom:-640px;width:1160px;height:1160px;pointer-events:none;opacity:.72;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.9) 30%,rgba(0,0,0,.5) 50%,transparent 68%);
+    mask-image:radial-gradient(circle at 50% 50%,#000 0%,rgba(0,0,0,.9) 30%,rgba(0,0,0,.5) 50%,transparent 68%)}
+  footer{position:relative}
+  footer .wrap{
+    padding-block:clamp(190px,27vh,270px) 44px;display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-between;align-items:center;
+    font-size:14px;color:var(--grey);
+  }
+  footer a{color:var(--ink);font-weight:500;text-decoration:none;padding:8px 2px;border-bottom:1px solid var(--line-strong)}
+  footer a:hover{border-bottom-color:var(--pine-2)}
+
+  @media (max-width:900px){
+    .market{grid-template-columns:1fr}
+    .layout{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr;grid-template-rows:none;row-gap:14px}
+    .compare .col{display:block;grid-row:auto;padding:22px}
+    .compare h3{margin-bottom:20px}
+    .compare .row + .row{margin-top:20px}
+    .two{grid-template-columns:1fr}
+    .chain{grid-template-columns:1fr;gap:10px}
+    .chain .arr{transform:rotate(90deg);padding-left:22px;width:fit-content}
+    .regions{grid-template-columns:1fr}
+    .takeaways{grid-template-columns:1fr;gap:20px}
+    .priorities{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr;gap:14px}
+    .stat .num{font-size:48px}
+    .steps{grid-template-columns:1fr 1fr;align-items:stretch}
+    .step{height:auto !important;min-height:157px;align-content:start}
+    .tier.t1{width:68%}.tier.t2{width:84%}.tier.t3{width:100%}
+    .contours{right:-330px;top:-330px;width:640px;height:640px}
+    .contours-bottom{left:-260px;bottom:-380px;width:640px;height:640px}
+    .eyebrow{line-height:1.6}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .chart .bar{transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <svg class="contours" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="globe-wash-top" cx="62%" cy="38%" r="74%">
+        <stop offset="0%" stop-color="#8fcdb0" stop-opacity=".34"/>
+        <stop offset="52%" stop-color="#cde9db" stop-opacity=".20"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="globe-clip-top"><circle cx="500" cy="500" r="492"/></clipPath>
+    </defs>
+    <circle cx="500" cy="500" r="492" fill="url(#globe-wash-top)"/>
+    <g clip-path="url(#globe-clip-top)" stroke="#1e8a66" stroke-width="1.3">
+      <g transform="rotate(-14 500 500)">
+        <ellipse cx="500" cy="500" rx="60" ry="492" opacity=".20"/>
+        <ellipse cx="500" cy="500" rx="120" ry="492" opacity=".24"/>
+        <ellipse cx="500" cy="500" rx="180" ry="492" opacity=".28"/>
+        <ellipse cx="500" cy="500" rx="240" ry="492" opacity=".32"/>
+        <ellipse cx="500" cy="500" rx="300" ry="492" opacity=".34"/>
+        <ellipse cx="500" cy="500" rx="360" ry="492" opacity=".34"/>
+        <ellipse cx="500" cy="500" rx="420" ry="492" opacity=".36"/>
+        <ellipse cx="500" cy="140" rx="355" ry="64" opacity=".22"/>
+        <ellipse cx="500" cy="260" rx="452" ry="78" opacity=".26"/>
+        <ellipse cx="500" cy="380" rx="488" ry="88" opacity=".30"/>
+        <ellipse cx="500" cy="500" rx="492" ry="92" opacity=".32"/>
+        <ellipse cx="500" cy="620" rx="488" ry="88" opacity=".30"/>
+        <ellipse cx="500" cy="740" rx="452" ry="78" opacity=".26"/>
+        <ellipse cx="500" cy="860" rx="355" ry="64" opacity=".22"/>
+      </g>
+      <circle cx="500" cy="500" r="492" opacity=".40"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Schneider Electric (China) · Sales Data Analyst Intern · Jan–Apr 2026</p>
+    <h1><span class="line">Powering Medical Labs</span> <span class="line">and Infectious-Disease</span> <span class="line">Hospitals in China</span></h1>
+    <p class="lede">A market and policy read on two building types where a power failure is a clinical event — and where Schneider Electric&rsquo;s healthcare unit sells the <strong>distribution, backup and automation systems</strong> that prevent it.</p>
+    <div class="meta" aria-label="Scope">
+      <span>Healthcare unit</span><span>Market sizing</span><span>Policy tracking</span><span>Power-reliability standards</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <div class="num">2<span class="times">&times;</span></div>
+        <p><b>China&rsquo;s ICL routine market</b> from 2021 to the 2025 forecast — RMB 22.3bn to 44.5bn.</p>
+      </div>
+      <div class="stat">
+        <div class="num">&minus;20<span class="unit">Pa</span></div>
+        <p><b>Negative pressure</b> infectious-disease wards must hold, around the clock.</p>
+      </div>
+      <div class="stat">
+        <div class="num">24<span class="unit">h</span></div>
+        <p><b>To convert</b> a peacetime ward into a fully enclosed emergency unit.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 01 · Market -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><span class="idx">01</span>Market &amp; policy</p>
+          <h2>The market roughly doubled in four years.</h2>
+        </div>
+        <p class="sec-intro">Independent clinical laboratories (ICLs) are licensed companies that run tests for hospitals and others. As testing moves out of hospital walls, <b>policy — not just demand — is deciding where the next labs get built</b>, and how they are powered.</p>
+      </div>
+
+      <div class="market">
+        <figure style="margin:0">
+          <p class="chart-title">China ICL routine market, RMB billion</p>
+          <p class="chart-sub">2025 is a forecast · about +19% a year, 2021&ndash;25F</p>
+          <svg class="chart" id="iclChart" viewBox="0 0 760 470" role="img"
+               aria-label="Bar chart: China ICL routine market grows from 22.3 billion RMB in 2021 to 25.8 in 2022, 35.3 in 2023, 38.8 in 2024, and a forecast 44.5 in 2025.">
+            <!-- dotted gridlines every RMB 10bn; baseline y=400, scale 7px per RMB bn -->
+            <g>
+              <line class="grid" x1="52" y1="330" x2="736" y2="330"/>
+              <line class="grid" x1="52" y1="260" x2="736" y2="260"/>
+              <line class="grid" x1="52" y1="190" x2="736" y2="190"/>
+              <line class="grid" x1="52" y1="120" x2="736" y2="120"/>
+              <text class="ylab" x="40" y="334" text-anchor="end">10</text>
+              <text class="ylab" x="40" y="264" text-anchor="end">20</text>
+              <text class="ylab" x="40" y="194" text-anchor="end">30</text>
+              <text class="ylab" x="40" y="124" text-anchor="end">40</text>
+            </g>
+            <!-- bars: width 68, centres 130 / 262 / 394 / 526 / 658, rounded tops, flat on the baseline -->
+            <g text-anchor="middle">
+              <path class="bar" d="M96 400 L96 250.9 Q96 243.9 103 243.9 L157 243.9 Q164 243.9 164 250.9 L164 400 Z" fill="#54b38c"/>
+              <path class="bar" d="M228 400 L228 226.4 Q228 219.4 235 219.4 L289 219.4 Q296 219.4 296 226.4 L296 400 Z" fill="#2e9773"/>
+              <path class="bar" d="M360 400 L360 159.9 Q360 152.9 367 152.9 L421 152.9 Q428 152.9 428 159.9 L428 400 Z" fill="#14755a"/>
+              <path class="bar" d="M492 400 L492 135.4 Q492 128.4 499 128.4 L553 128.4 Q560 128.4 560 135.4 L560 400 Z" fill="#0b4a38"/>
+              <path d="M624 400 L624 95.5 Q624 88.5 631 88.5 L685 88.5 Q692 88.5 692 95.5 L692 400 Z" fill="#f2f8f5"/>
+              <path class="bar" d="M624 400 L624 95.5 Q624 88.5 631 88.5 L685 88.5 Q692 88.5 692 95.5 L692 400" fill="none" stroke="#0b3d2e" stroke-width="2" stroke-dasharray="6 5"/>
+              <line class="axis" x1="52" y1="400" x2="736" y2="400"/>
+              <text class="val" x="130" y="272">22.3</text>
+              <text class="val" x="262" y="247">25.8</text>
+              <text class="val" x="394" y="181">35.3</text>
+              <text class="val" x="526" y="156">38.8</text>
+              <text class="val-f" x="658" y="116">44.5</text>
+              <text class="xlab" x="130" y="428">2021</text>
+              <text class="xlab" x="262" y="428">2022</text>
+              <text class="xlab" x="394" y="428">2023</text>
+              <text class="xlab" x="526" y="428">2024</text>
+              <text class="xlab" x="658" y="428">2025</text>
+              <text class="xsub" x="658" y="447">(forecast)</text>
+            </g>
+          </svg>
+          <table class="sr-only">
+            <caption>China ICL routine market, RMB billion</caption>
+            <tr><th>Year</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025 forecast</th></tr>
+            <tr><th>RMB billion</th><td>22.3</td><td>25.8</td><td>35.3</td><td>38.8</td><td>44.5</td></tr>
+          </table>
+          <p class="footnote">Sources: KingMed and Dian 2021 annual reports; Frost &amp; Sullivan; Adicon prospectus; Huajing Industry Research Institute (2025 forecast).</p>
+        </figure>
+
+        <aside class="rail">
+          <h3>Policies behind the demand</h3>
+          <ul class="timeline">
+            <li>
+              <span class="when">2023</span>
+              <p><b>&ldquo;Thousand Counties Project&rdquo;</b> — shared testing centers at county hospitals.</p>
+            </li>
+            <li>
+              <span class="when">March 2024</span>
+              <p><b>Equipment Renewal Action Plan</b> — upgrades old, energy-intensive equipment.</p>
+            </li>
+            <li>
+              <span class="when">May 2024</span>
+              <p><b>WS/T 418-2024</b> — for the first time, separates hospital labs from independent labs when hospitals refer tests.</p>
+            </li>
+            <li>
+              <span class="when">January 2026</span>
+              <p><b>National Health Work Conference</b> — more test results recognized across hospitals.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="takeaways">
+        <div><p class="t-k">Takeaway — 01</p><p>Older labs will be renewed.</p></div>
+        <div><p class="t-k">Takeaway — 02</p><p>Labs will become more standardized and digital.</p></div>
+        <div><p class="t-k">Takeaway — 03</p><p>Regional testing centers will matter more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Why power -->
+  <section class="block">
+    <div class="wrap">
+      <div class="plain-head">
+        <h2>2. Why labs need such reliable power</h2>
+        <p>An office can wait minutes for power to return. A data center cannot. A medical lab also has to keep air pressure, samples and test results stable after the switch.</p>
+      </div>
+
+      <div class="compare">
+        <div class="col">
+          <h3>Office or commercial building</h3>
+          <div class="row">
+            <p class="r-k">Interruption tolerance</p>
+            <div class="tolbar"><i style="width:88%;background:var(--celadon)"></i></div>
+            <p>High (minutes)</p>
+          </div>
+          <div class="row"><p class="r-k">Load</p><p>Mostly linear</p></div>
+          <div class="row"><p class="r-k">Standard</p><p>GB 50052</p></div>
+          <div class="row"><p class="r-k">Concern</p><p>Comfort and lighting</p></div>
+        </div>
+
+        <div class="col">
+          <h3>Data center</h3>
+          <div class="row">
+            <p class="r-k">Interruption tolerance</p>
+            <div class="tolbar"><i style="width:12%;background:var(--celadon)"></i></div>
+            <p>Very low (millisecond switchover)</p>
+          </div>
+          <div class="row"><p class="r-k">Load</p><p>Constant IT load</p></div>
+          <div class="row"><p class="r-k">Standard</p><p>GB 50174</p></div>
+          <div class="row"><p class="r-k">Concern</p><p>No data loss</p></div>
+        </div>
+
+        <div class="col focus">
+          <h3>Medical lab</h3>
+          <div class="row">
+            <p class="r-k">Interruption tolerance</p>
+            <div class="tolbar"><i style="width:8%;background:var(--pine-2)"></i></div>
+            <p>Very low: millisecond switchover plus long-term continuity</p>
+          </div>
+          <div class="row"><p class="r-k">Load</p><p>Complex: centrifuge surges and harmonics</p></div>
+          <div class="row"><p class="r-k">Standard</p><p>GB 50346 and GB 50333</p></div>
+          <div class="row"><p class="r-k">Concern</p><p>Air pressure, sample viability, accurate results</p></div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Priorities differ by type of lab</h3>
+      <div class="priorities">
+        <div>
+          <h3>Top-tier (Grade 3A) hospital lab</h3>
+          <p><b>24/7 continuity.</b> One UPS covers the whole automated line, because samples such as blood are time-sensitive.</p>
+        </div>
+        <div>
+          <h3>ICL, such as KingMed and Dian</h3>
+          <p><b>Runs like a factory:</b> cost and availability. Often in converted factory buildings, where harmonics from variable-frequency equipment can disturb precise instruments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Biosafety -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><span class="idx">03</span>Power classes · GB 50346</p>
+          <h2>Biosafety level sets the power class.</h2>
+        </div>
+        <p class="sec-intro">The higher the biosafety level, the less the building may rely on a single supply. At <b>P4, dual supply plus emergency power</b> protects the safety systems themselves.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step s1"><div class="p">P1</div><p>Stable supply; UPS or backup for key equipment.</p></div>
+        <div class="step s2"><div class="p">P2</div><p>Stable supply; UPS or backup for key equipment.</p></div>
+        <div class="step s3"><div class="p">P3</div><p>Reliable backup power for safety systems.</p></div>
+        <div class="step s4"><div class="p">P4</div><p>Dual supply plus emergency power for key safety systems.</p></div>
+      </div>
+      <div class="steps-note">
+        <span>Lower biosafety level</span>
+        <span class="arrow">Higher biosafety level &rarr;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Two buildings -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><span class="idx">04</span>Infectious-disease hospitals</p>
+          <h2>Two buildings, two power logics.</h2>
+        </div>
+        <p class="sec-intro">An infectious-disease hospital treats patients inside pressure-controlled zones. A specialty disease-prevention institute screens and watches. <b>Only one of them can never let the air go still.</b></p>
+      </div>
+
+      <div class="two">
+        <div class="col">
+          <h3>Infectious-disease hospital</h3>
+          <p class="sub">Treatment, severe and complex cases, clinical research.</p>
+          <div class="row"><p class="r-k">Layout</p><p>Green, yellow and red zones, negative-pressure wards, clean labs, separate CT rooms.</p></div>
+          <div class="row"><p class="r-k">Typical equipment</p><p>Ventilators, ECMO, large imaging, central monitoring.</p></div>
+          <div class="row">
+            <p class="r-k">Energy demand</p>
+            <div class="demand"><i style="width:92%;background:var(--pine)"></i></div>
+            <p><b>Very high:</b> 24-hour ventilation, energy-heavy negative-pressure systems, key equipment never loses power.</p>
+          </div>
+        </div>
+        <div class="col alt">
+          <h3>Specialty disease-prevention institute</h3>
+          <p class="sub">Screening, surveillance, chronic infectious-disease management, technical guidance.</p>
+          <div class="row"><p class="r-k">Layout</p><p>Clinics, testing labs, health-education halls, mobile screening vehicles.</p></div>
+          <div class="row"><p class="r-k">Typical equipment</p><p>Digital X-ray, automated biochemistry analyzers, cold storage.</p></div>
+          <div class="row">
+            <p class="r-k">Energy demand</p>
+            <div class="demand"><i style="width:44%;background:var(--celadon)"></i></div>
+            <p><b>Medium:</b> lab monitoring, vaccine and drug cold chains.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div>
+          <h3>The national &ldquo;1+5+N&rdquo; layout</h3>
+          <p class="sub">China&rsquo;s infectious-disease treatment network is built in tiers — one national center, regional centers, and at least one high-level hospital in every province.</p>
+          <div class="tiers" role="img" aria-label="Tier diagram: one national center at the top, regional centers covering seven regions in the middle, and at least one high-level infectious-disease hospital per province at the base.">
+            <div class="tier t1"><div class="t-name">National</div><div class="t-desc">One national center</div></div>
+            <div class="tier t2"><div class="t-name">Regional</div><div class="t-desc">Centers covering seven regions</div></div>
+            <div class="tier t3"><div class="t-name">Provincial (N)</div><div class="t-desc">At least one high-level infectious-disease hospital per province</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="fact">
+            <div class="f-num">&minus;10 to &minus;20<span class="unit"> Pa</span></div>
+            <p><b>Pressure difference</b> negative-pressure wards must keep — the ventilation load behind the energy bill.</p>
+          </div>
+          <div class="fact">
+            <div class="f-num">24<span class="unit"> hours</span></div>
+            <p><b>Peacetime&ndash;emergency dual use</b> since SARS (2003) and COVID-19 (2020): normal wards, convertible into fully enclosed treatment centers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Chain -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><span class="idx">05</span>The industry chain</p>
+          <h2>Where the demand lands.</h2>
+        </div>
+        <p class="sec-intro">Hospital labs — clinical laboratory, pathology, nuclear medicine — and ICLs sit downstream. Schneider&rsquo;s healthcare unit works <b>upstream and midstream</b>: the infrastructure those labs run on.</p>
+      </div>
+
+      <div class="chain">
+        <div class="col">
+          <h3>Upstream</h3>
+          <h4>Infrastructure</h4>
+          <ul>
+            <li class="se">Power distribution, UPS, emergency power — Schneider healthcare unit</li>
+            <li>HVAC and clean rooms</li>
+            <li>Building automation</li>
+          </ul>
+          <h4>Core equipment</h4>
+          <ul>
+            <li>Analyzers, automated lines, IT</li>
+          </ul>
+        </div>
+        <div class="arr" aria-hidden="true">&rarr;</div>
+        <div class="col mid">
+          <h3>Midstream</h3>
+          <h4>Construction and integration</h4>
+          <ul>
+            <li>EPC contractors, design institutes</li>
+          </ul>
+          <h4>Suppliers</h4>
+          <ul>
+            <li class="se">Energy management — Schneider healthcare unit</li>
+            <li>Automation</li>
+            <li>EMS and BMS platforms</li>
+          </ul>
+        </div>
+        <div class="arr" aria-hidden="true">&rarr;</div>
+        <div class="col">
+          <h3>Downstream</h3>
+          <h4>Customers</h4>
+          <ul>
+            <li>Hospitals</li>
+            <li>ICLs</li>
+            <li>Biopharma</li>
+            <li>Research institutes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="regions">
+        <div>
+          <h3>Eastern hubs</h3>
+          <p>Smart, digital operations.</p>
+        </div>
+        <div>
+          <h3>Central, western and border areas</h3>
+          <p>Basic capacity, reliable power.</p>
+        </div>
+        <div>
+          <h3>Smaller cities and counties</h3>
+          <p>Retrofits such as fever clinics and added negative-pressure systems; switching off energy-heavy ventilation in normal times saves costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="end">
+  <svg class="contours-bottom" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="globe-wash-bottom" cx="38%" cy="62%" r="74%">
+        <stop offset="0%" stop-color="#8fcdb0" stop-opacity=".34"/>
+        <stop offset="52%" stop-color="#cde9db" stop-opacity=".20"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="globe-clip-bottom"><circle cx="500" cy="500" r="492"/></clipPath>
+    </defs>
+    <circle cx="500" cy="500" r="492" fill="url(#globe-wash-bottom)"/>
+    <g clip-path="url(#globe-clip-bottom)" stroke="#1e8a66" stroke-width="1.3">
+      <g transform="rotate(16 500 500)">
+        <ellipse cx="500" cy="500" rx="75" ry="492" opacity=".20"/>
+        <ellipse cx="500" cy="500" rx="150" ry="492" opacity=".25"/>
+        <ellipse cx="500" cy="500" rx="225" ry="492" opacity=".29"/>
+        <ellipse cx="500" cy="500" rx="300" ry="492" opacity=".33"/>
+        <ellipse cx="500" cy="500" rx="375" ry="492" opacity=".35"/>
+        <ellipse cx="500" cy="500" rx="440" ry="492" opacity=".36"/>
+        <ellipse cx="500" cy="165" rx="388" ry="68" opacity=".22"/>
+        <ellipse cx="500" cy="285" rx="466" ry="80" opacity=".26"/>
+        <ellipse cx="500" cy="405" rx="491" ry="90" opacity=".30"/>
+        <ellipse cx="500" cy="525" rx="491" ry="90" opacity=".30"/>
+        <ellipse cx="500" cy="645" rx="482" ry="86" opacity=".28"/>
+        <ellipse cx="500" cy="765" rx="438" ry="76" opacity=".24"/>
+        <ellipse cx="500" cy="875" rx="335" ry="60" opacity=".20"/>
+      </g>
+      <circle cx="500" cy="500" r="492" opacity=".40"/>
+    </g>
+  </svg>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Sixian Song</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
