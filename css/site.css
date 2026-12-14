@@ -2,10 +2,13 @@
 :root {
   --text: #111;
   --bg: #fff;
-  --accent: #4FA8BC;
-  --accent-soft: #D9EEF2;
-  --line: #8FC8D4;
-  --darkest: #2E4A52;
+  --accent: #1747c4;
+  --accent-soft: #e6ebfb;
+  --line: #c9d3f5;
+  --darkest: #0a1f6b;
+  --glow1: rgba(23,71,196,.22);
+  --glow2: rgba(0,149,255,.12);
+  --haze: rgba(160,168,240,.30);
   --wide: 64rem;
 }
 
@@ -149,7 +152,7 @@ p { margin: 0 0 1rem; }
 .findings b { font-weight: 700; }
 
 figure { margin: 0 0 2.5rem; }
-figure img { width: 100%; border: 1px solid var(--line); border-radius: 0.5rem; }
+figure img { width: 100%; border: 0; border-radius: 10px; box-shadow: 0 18px 40px -26px rgba(10,31,107,.35); }
 figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-style: italic; line-height: 1.5; color: var(--text); }
 
 .credit { font-weight: 500; }
@@ -253,7 +256,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 
 
 /* Video block */
-.video-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 0.5rem; }
+.video-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 0; border-radius: 10px; box-shadow: 0 18px 40px -26px rgba(10,31,107,.35); }
 
 /* Even gaps between sections on work pages: the last item of a section adds no extra space */
 .work-page section:not(.more-work) > :last-child,
@@ -357,8 +360,8 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 
 /* Light palettes: the vaccine page uses only the ice-water cyan palette and the Schneider page only the celadon mint palette.
    Only the components change color; page text, headings, header and footer keep the site style. */
-.pal-vaccine { --cy-light: #D9EEF2; --cy-aux: #8FC8D4; --cy-accent: #4FA8BC; --cy-text: #2E4A52; --cy-panel: #EEF7F9; }
-.pal-schneider { --accent: #6FBF9A; --accent-soft: #D8EFE2; --line: #A8D8BE; --darkest: #2C4A3E; --mi-light: #D8EFE2; --mi-aux: #A8D8BE; --mi-accent: #6FBF9A; --mi-text: #2C4A3E; --mi-panel: #EEF8F2; }
+.pal-vaccine { --accent: #4FA8BC; --accent-soft: #D9EEF2; --line: #8FC8D4; --darkest: #2E4A52; --glow1: rgba(79,168,188,.24); --glow2: rgba(143,200,212,.16); --haze: rgba(143,200,212,.35); --cy-light: #D9EEF2; --cy-aux: #8FC8D4; --cy-accent: #4FA8BC; --cy-text: #2E4A52; --cy-panel: #EEF7F9; }
+.pal-schneider { --glow1: rgba(111,191,154,.24); --glow2: rgba(168,216,190,.16); --haze: rgba(168,216,190,.35); --accent: #6FBF9A; --accent-soft: #D8EFE2; --line: #A8D8BE; --darkest: #2C4A3E; --mi-light: #D8EFE2; --mi-aux: #A8D8BE; --mi-accent: #6FBF9A; --mi-text: #2C4A3E; --mi-panel: #EEF8F2; }
 
 /* Vaccine page (cyan only) */
 .pal-vaccine .vm-app { color: var(--cy-text); }
@@ -423,7 +426,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 
 /* Step viewer: one step at a time (without JavaScript the steps stack in a list) */
 .stepper { margin: 1.5rem 0 0; }
-.stepper-track { list-style: none; margin: 0; padding: 0; position: relative; border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; }
+.stepper-track { list-style: none; margin: 0; padding: 0; position: relative; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 30px 70px -36px rgba(10,31,107,.30), 0 0 0 1px rgba(10,31,107,.03); }
 .stepper-item { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: center; min-width: 0; }
 .stepper-item + .stepper-item { border-top: 1px solid var(--line); }
 .stepper-item figure { margin: 0; min-width: 0; }
@@ -437,20 +440,19 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 .js .stepper-track::-webkit-scrollbar { display: none; }
 .js .stepper-item { flex: 0 0 100%; scroll-snap-align: start; border-top: 0; padding: 1.5rem 4.25rem 3rem; }
 .js .stepper-track:focus-visible { outline: 3px solid var(--darkest); outline-offset: 2px; }
-.js .stepper-btn { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--text); cursor: pointer; z-index: 1; }
+.js .stepper-btn { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px -8px rgba(10,31,107,.45); color: var(--text); cursor: pointer; z-index: 1; }
 .js .stepper-prev { left: 0.6rem; }
 .js .stepper-next { right: 0.6rem; }
-.js .stepper-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.js .stepper-btn:hover:not(:disabled) { background: var(--accent-soft); }
 .js .stepper-btn:disabled { opacity: 0.35; cursor: default; }
 .js .stepper-btn:focus-visible, .js .stepper-thumb:focus-visible, .js .stepper-dot:focus-visible { outline: 3px solid var(--darkest); outline-offset: 2px; }
 .js .stepper-dots { display: flex; gap: 0.5rem; position: absolute; left: 0; right: 0; bottom: 1rem; justify-content: center; align-items: center; pointer-events: none; }
 .stepper-dot { pointer-events: auto; width: 0.6rem; height: 0.6rem; padding: 0; border: 1px solid var(--line); border-radius: 0.3rem; background: #fff; cursor: pointer; transition: width 0.2s; }
 .stepper-dot[aria-current="true"] { width: 1.6rem; background: var(--accent); border-color: var(--accent); }
 .js .stepper-thumbs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-.stepper-thumb { display: block; min-width: 0; padding: 0.35rem; border: 2px solid transparent; border-radius: 0.5rem; background: #fff; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
-.stepper-thumb:hover { border-color: var(--line); }
+.stepper-thumb { display: block; min-width: 0; padding: 0.35rem; border: 2px solid transparent; border-radius: 0.5rem; background: #fff; box-shadow: 0 10px 24px -16px rgba(10,31,107,.40); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
 .stepper-thumb[aria-current="true"] { border-color: var(--accent); }
-.stepper-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); border-radius: 0.3rem; margin-bottom: 0.35rem; }
+.stepper-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 0; border-radius: 0.3rem; margin-bottom: 0.35rem; }
 @media (max-width: 40em) {
   .stepper-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; }
   .js .stepper-item { padding: 1rem; align-content: start; align-items: start; }
@@ -466,7 +468,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 @media (prefers-reduced-motion: reduce) { .stepper-dot { transition: none; } }
 
 /* Single-picture panel: same frame as the step viewer */
-.media-panel { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: center; margin: 1.5rem 0 0; border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; }
+.media-panel { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: center; margin: 1.5rem 0 0; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 30px 70px -36px rgba(10,31,107,.30), 0 0 0 1px rgba(10,31,107,.03); }
 .media-panel figure { margin: 0; min-width: 0; }
 .media-after { margin-top: 1.25rem; }
 .media-steps { list-style: none; margin: 0; padding: 0; counter-reset: ms2; display: grid; gap: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
@@ -476,3 +478,22 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
 @media (max-width: 40em) {
   .media-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; align-items: start; align-content: start; }
 }
+
+/* Soft, blended look on the work pages: colour seeps in at the edges and fades into white */
+.stepper-item figure img, .media-panel figure img { box-shadow: none; border-radius: 8px; }
+.stepper-item picture img, .media-panel picture img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+}
+.stepper { position: relative; }
+.stepper::before { content: ""; position: absolute; inset: -60px -90px; z-index: -1; pointer-events: none; background: radial-gradient(50% 50% at 55% 45%, var(--glow2), transparent 72%); }
+.work-body { position: relative; isolation: isolate; background: #fff; overflow-x: clip; --lines: url("../images/deco/lines-blue.svg"); --dots: url("../images/deco/dots-blue.svg"); }
+.work-body.pal-vaccine { --lines: url("../images/deco/lines-cyan.svg"); --dots: url("../images/deco/dots-cyan.svg"); }
+.work-body.pal-schneider { --lines: url("../images/deco/lines-mint.svg"); --dots: url("../images/deco/dots-mint.svg"); }
+.work-body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 720px; z-index: -1; pointer-events: none; background: radial-gradient(70% 95% at 100% 0%, var(--glow1), transparent 72%), radial-gradient(55% 80% at 78% 0%, var(--glow2), transparent 75%); -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%); mask-image: linear-gradient(to bottom, #000 20%, transparent 100%); }
+.work-body::after { content: ""; position: absolute; right: 0; top: 0; width: min(48vw, 640px); height: 460px; z-index: -1; pointer-events: none; opacity: .7; background: var(--lines) right top / 100% auto no-repeat; -webkit-mask-image: radial-gradient(90% 100% at 100% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(90% 100% at 100% 0%, #000 20%, transparent 75%); }
+.work-body .site-footer { border-top: 0; position: relative; }
+.work-body .site-footer::before { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); bottom: 0; height: 300px; z-index: -1; pointer-events: none; background: var(--dots) center bottom / 100% auto no-repeat, radial-gradient(60% 100% at 50% 100%, var(--haze), transparent 80%); -webkit-mask-image: radial-gradient(75% 100% at 50% 100%, #000 25%, transparent 80%); mask-image: radial-gradient(75% 100% at 50% 100%, #000 25%, transparent 80%); }
+@media (max-width: 70em) { .stepper::before { inset: -60px 0; } }
