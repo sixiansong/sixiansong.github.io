@@ -741,3 +741,22 @@ Use the new cover images for the daily sales report and DTP weekly report cards,
 **Checked or changed**
 
 - Home page at 375 and 1280 px: all four internship cards show their new images at 1280 px natural width, no sideways scrolling, no console errors, no 404s. Test screenshots stayed outside the repository.
+
+## 2026-12-14 — Round 38: new home page, Projects and Personal tools pages
+
+This round was applied directly by Claude in the chat, at my request, not through the Claude Code session.
+
+**Asked**
+
+Put in my five final single-file pages without changing their structure, colours, fonts or text: the new `index.html`, two new pages `projects.html` and `tools.html`, and new versions of the Schneider and vaccine pages. Keep every other work page as it is, check that all links work, keep the email sixians2@illinois.edu and describe Journalism as a minor.
+
+**Agent produced**
+
+- `index.html` replaced with the new home page. Two link fixes only: the three internship cards became links to their pages (`<div class="project">` to `<a class="project" href="work/…">`, plus `text-decoration:none` and a focus outline), and the footer with the email got `id="contact"` so the Contact links on the older work pages still land on it.
+- `projects.html` and `tools.html` added at the root, unchanged.
+- The Schneider and vaccine files in the package are the same designs that rounds 34 and 35 already put live, without the later changes (site navigation, the smaller and lighter globe, black text, the phone-width fix). The live versions were kept.
+
+**Checked or changed**
+
+- Crawled the site from the home page: all 11 pages are reachable, no broken links or missing anchors, no 404s. The home cards open their pages, Projects and Personal tools open their pages, the cards there open the work pages, and the name in the navigation goes to the home page everywhere.
+- No sideways scrolling at 375 or 1280 px on the three new pages. The DTP weekly report page is not linked from the home, Projects or Personal tools pages, only from the More work lists on the work pages.
