@@ -781,3 +781,23 @@ Redesign only the background pattern behind the home page hero, using two screen
 - 375, 390, 768, 1024, 1280 and 1920 px: no sideways scrolling, no console errors, nodes clear of the text and navigation.
 - Reduced motion: no line changes over 3 seconds. Normal: lines move.
 - Site crawl: 10 pages, no broken links or anchors, no 404s.
+
+## 2026-12-15 — Round 53: footer pattern follows the new hero pattern
+
+Applied directly by Claude in the chat.
+
+**Asked**
+
+The footer still showed the old wave lines after round 52. It is meant to mirror the hero pattern (rotated 180 degrees and flipped, so the lines fall to the lower right), so it should use the new pattern too.
+
+**Agent produced**
+
+- The old static SVG inside `footer .foot-lines` was removed. The pattern script now draws into both the hero and the footer: the same ribbons, colours, line widths, dot grid and data nodes. The footer copy is drawn at the hero's height and shows its middle band, so the scale and line spacing match the hero, and the existing `.foot-lines svg` rule mirrors it.
+- Lines soften behind the email and the line under it, and nodes stay clear of that text. The footer keeps its long fade from white at the top and the email stays centred.
+- The node CSS rules now apply to both copies. Each copy animates only while it is on screen; with reduced motion both are still.
+
+**Checked or changed**
+
+- 375, 768, 1280 and 1920 px: no sideways scrolling, no console errors, element ids unique, hero unchanged.
+- Reduced motion: footer lines do not change. Normal: footer lines move while the hero, off screen, stays paused.
+- Site crawl: no broken links or anchors, no 404s.
