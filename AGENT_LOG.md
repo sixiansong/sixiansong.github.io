@@ -760,3 +760,24 @@ Put in my five final single-file pages without changing their structure, colours
 
 - Crawled the site from the home page: all 11 pages are reachable, no broken links or missing anchors, no 404s. The home cards open their pages, Projects and Personal tools open their pages, the cards there open the work pages, and the name in the navigation goes to the home page everywhere.
 - No sideways scrolling at 375 or 1280 px on the three new pages. The DTP weekly report page is not linked from the home, Projects or Personal tools pages, only from the More work lists on the work pages.
+
+## 2026-12-15 — Round 52: new background pattern in the home page hero
+
+Applied directly by Claude in the chat, like rounds 38 onward.
+
+**Asked**
+
+Redesign only the background pattern behind the home page hero, using two screenshots as a visual reference: white background, fine lines in a blue-to-teal gradient, layered ribbons of smooth Bezier curves that read like a data flow, light on the left and fuller on the right rising to the upper right, a very light dot grid on the right with a few softly glowing data nodes and dashed vertical lines, text kept readable, an optional very slow flowing animation with reduced-motion support, plain SVG, CSS and JavaScript, desktop and mobile. Nothing else on the page changes, and the screenshots are not used as an image.
+
+**Agent produced**
+
+- The old static wave SVG inside `header .waves` was removed. A small script at the end of `index.html` now draws the pattern into that same container: four ribbons of fine lines (Catmull-Rom centre lines turned into cubic Bezier paths) that twist, pinch and open up, each with a blue-to-teal gradient stroke.
+- A mask fades the lines in from the left and softens them behind the pill, name, tagline and intro text, using the real positions of those elements. A very light dot grid fades in on the right. Up to six data nodes (halo, ring, core) sit on the ribbons with dashed lines dropping from them, and are kept out of the navigation bar and the text.
+- Animation: the lines drift very slowly (about 25 updates a second), pausing when the hero is off screen or the tab is hidden. With reduced motion turned on, the pattern is drawn once and does not move, and the halo pulse is off. The pattern redraws when the window is resized.
+- Six small CSS rules were added for the nodes. The navigation, text, fonts, buttons, layout, cards, Work, About and footer are untouched (the footer keeps its own copy of the old waves).
+
+**Checked or changed**
+
+- 375, 390, 768, 1024, 1280 and 1920 px: no sideways scrolling, no console errors, nodes clear of the text and navigation.
+- Reduced motion: no line changes over 3 seconds. Normal: lines move.
+- Site crawl: 10 pages, no broken links or anchors, no 404s.

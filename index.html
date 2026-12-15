@@ -57,6 +57,12 @@
     -webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);
             mask-image:linear-gradient(to bottom,#000 76%,transparent 100%)}
   .waves svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* hero pattern: ribbons of fine Bezier lines drawn by the script at the end of the page */
+  .waves svg.flow{overflow:visible}
+  .waves .flow-node .halo{transform-box:fill-box;transform-origin:center;animation:flow-halo 7s ease-in-out infinite}
+  .waves .flow-node.big .halo{animation-duration:9s}
+  @keyframes flow-halo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+  @media (prefers-reduced-motion:reduce){.waves .flow-node .halo{animation:none}}
   .hero{position:relative;z-index:2;padding:72px 0 0}
   .pill{
     display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
@@ -354,34 +360,7 @@
 </nav>
 
 <header id="top">
-  <div class="waves" aria-hidden="true">
-    <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-80 258 C260 124 520 225 820 58 C1080 -78 1280 -164 1520 -228" stroke="#dbeff8" stroke-width="1.4" fill="none"/>
-      <path d="M-80 286 C260 162 520 240 820 83 C1080 -48 1280 -140 1520 -205" stroke="#d8edf4" stroke-width="1.4" fill="none"/>
-      <path d="M-80 320 C260 193 520 274 820 114 C1080 -20 1280 -112 1520 -177" stroke="#d4ebf1" stroke-width="1.4" fill="none"/>
-      <path d="M-80 362 C260 231 520 315 820 152 C1080 15 1280 -76 1520 -142" stroke="#d0eaee" stroke-width="1.8" fill="none"/>
-      <path d="M-80 371 C260 238 520 325 820 160 C1080 22 1280 -69 1520 -135" stroke="#cce8ea" stroke-width="1.4" fill="none"/>
-      <path d="M-80 408 C260 271 520 362 820 193 C1080 52 1280 -38 1520 -105" stroke="#c8e6e7" stroke-width="1.4" fill="none"/>
-      <path d="M-80 446 C260 306 520 399 820 227 C1080 84 1280 -6 1520 -73" stroke="#c5e5e4" stroke-width="1.8" fill="none"/>
-      <path d="M-80 455 C260 325 520 396 820 236 C1080 98 1280 2 1520 -66" stroke="#c1e3e0" stroke-width="1.4" fill="none"/>
-      <path d="M-80 486 C260 353 520 427 820 263 C1080 124 1280 28 1520 -41" stroke="#bde1dd" stroke-width="1.6" fill="none"/>
-      <path d="M-80 520 C260 384 520 461 820 294 C1080 152 1280 56 1520 -13" stroke="#c1e3e0" stroke-width="1.4" fill="none"/>
-      <path d="M-80 560 C260 420 520 500 820 330 C1080 185 1280 90 1520 20" stroke="#c5e5e4" stroke-width="1.4" fill="none"/>
-      <path d="M-80 571 C260 429 520 512 820 340 C1080 193 1280 99 1520 29" stroke="#c8e6e7" stroke-width="1.8" fill="none"/>
-      <path d="M-80 606 C260 460 520 547 820 371 C1080 222 1280 129 1520 58" stroke="#cce8ea" stroke-width="1.4" fill="none"/>
-      <path d="M-80 644 C260 495 520 584 820 406 C1080 254 1280 161 1520 89" stroke="#d0eaee" stroke-width="1.4" fill="none"/>
-      <path d="M-80 653 C260 514 520 581 820 414 C1080 268 1280 168 1520 96" stroke="#d4ebf1" stroke-width="1.8" fill="none"/>
-      <path d="M-80 688 C260 546 520 616 820 445 C1080 297 1280 198 1520 125" stroke="#d8edf4" stroke-width="1.4" fill="none"/>
-      <path d="M-80 726 C260 580 520 653 820 479 C1080 328 1280 229 1520 156" stroke="#dbeff8" stroke-width="1.4" fill="none"/>
-      <path d="M-80 768 C260 619 520 694 820 517 C1080 363 1280 265 1520 191" stroke="#e0f1fa" stroke-width="1.4" fill="none"/>
-      <path d="M740 575 C1000 480 1180 352 1520 232" stroke="#dbeff8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <path d="M820 610 C1060 520 1220 395 1520 272" stroke="#d4ebf1" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-      <path d="M900 640 C1120 555 1260 440 1520 312" stroke="#cce8ea" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <path d="M980 665 C1180 590 1300 480 1520 352" stroke="#c5e5e4" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M1060 685 C1240 620 1340 520 1520 392" stroke="#c8e6e7" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <path d="M1140 700 C1300 645 1380 555 1520 432" stroke="#d0eaee" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    </svg>
-  </div>
+  <div class="waves" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero">
       <span class="pill"><span class="dot"></span>MSBA · Gies College of Business, UIUC · Dec 2027</span>
@@ -787,5 +766,219 @@
   </div>
 </footer>
 
+<script>
+/* Hero background: layered ribbons of fine Bezier lines, blue to teal.
+   Drawn into <svg class="flow"> inside header .waves; rebuilt on resize.
+   Slow twist drift; static when the visitor prefers reduced motion. */
+(function () {
+  'use strict';
+  var host = document.querySelector('header .waves');
+  if (!host) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'flow');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  host.appendChild(svg);
+
+  /* Ribbons in page-relative units: u across the width, v down the height.
+     c: centre-line points, w: half-width (in units of U), tw: twist angle,
+     n: lines, a: line opacity, g: gradient stops (left -> right). */
+  var RIBBONS = [
+    { c: [[-0.06, 0.97], [0.26, 0.90], [0.48, 0.97], [0.62, 0.80], [0.74, 0.50], [0.84, 0.25], [0.93, 0.13], [1.06, 0.10]],
+      w: [0.03, 0.05, 0.08, 0.15, 0.19, 0.15, 0.11, 0.09], tw: [0.3, 0.9, 1.57, 2.4, 3.14, 4.0, 4.71, 5.3],
+      n: 46, a: 0.50, g: ['#7aa7f2', '#3a6fe8', '#2563eb', '#27b3c2'] },
+    { c: [[-0.06, 0.34], [0.24, 0.42], [0.50, 0.62], [0.66, 0.62], [0.80, 0.52], [0.92, 0.64], [1.06, 0.86]],
+      w: [0.02, 0.04, 0.08, 0.13, 0.15, 0.13, 0.10], tw: [0.2, 0.9, 1.57, 2.3, 3.14, 3.9, 4.6],
+      n: 36, a: 0.42, g: ['#9cc1f3', '#4f86ec', '#2fa9c6', '#22b8a8'] },
+    { c: [[0.46, 0.90], [0.60, 0.52], [0.70, 0.26], [0.79, 0.19], [0.89, 0.30], [0.99, 0.58], [1.08, 0.70]],
+      w: [0.03, 0.08, 0.14, 0.18, 0.16, 0.12, 0.09], tw: [1.0, 1.57, 2.2, 2.9, 3.6, 4.71, 5.3],
+      n: 34, a: 0.36, g: ['#a9cdf4', '#6aa6ef', '#3e8ee8', '#33c1bf'] },
+    { c: [[-0.06, 0.16], [0.34, 0.26], [0.64, 0.40], [0.86, 0.44], [1.06, 0.32]],
+      w: [0.015, 0.03, 0.05, 0.07, 0.06], tw: [0.6, 1.2, 1.9, 2.6, 3.2],
+      n: 20, a: 0.26, g: ['#c3daf7', '#93bbf1', '#5ab7d8', '#6fd0c8'] }
+  ];
+  /* Data nodes: ribbon, position along it (0..1), colour, size. */
+  var NODES = [
+    { r: 0, s: 0.60, col: '#2563eb', big: 1 },
+    { r: 0, s: 0.83, col: '#2563eb', big: 1 },
+    { r: 1, s: 0.47, col: '#22a9a4', big: 0 },
+    { r: 1, s: 0.80, col: '#3a6fe8', big: 0 },
+    { r: 2, s: 0.30, col: '#3a6fe8', big: 0 },
+    { r: 2, s: 0.62, col: '#22a9a4', big: 1 }
+  ];
+
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var W = 0, H = 0, U = 0, Wv = 0, ox = 0, mobile = false;
+  var lines = [];       // {path, ribbon, t, k}
+  var nodeEls = [];
+  var raf = 0, last = 0, start = 0, visible = true;
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  /* Catmull-Rom through points, sampled at parameter s in [0,1] */
+  function cr(pts, s) {
+    var n = pts.length - 1, f = Math.min(Math.max(s, 0), 1) * n, i = Math.min(Math.floor(f), n - 1), t = f - i;
+    var p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, n)];
+    var t2 = t * t, t3 = t2 * t;
+    function c(a, b, c2, d) { return 0.5 * ((2 * b) + (-a + c2) * t + (2 * a - 5 * b + 4 * c2 - d) * t2 + (-a + 3 * b - 3 * c2 + d) * t3); }
+    return [c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])];
+  }
+  function lerpArr(arr, s) {
+    var n = arr.length - 1, f = Math.min(Math.max(s, 0), 1) * n, i = Math.min(Math.floor(f), n - 1), t = f - i;
+    t = t * t * (3 - 2 * t);
+    return arr[i] + (arr[i + 1] - arr[i]) * t;
+  }
+  /* Smooth path through sampled points as cubic Bezier segments */
+  function bezier(p) {
+    var d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[Math.max(i - 1, 0)], b = p[i], c = p[i + 1], e = p[Math.min(i + 2, p.length - 1)];
+      d += 'C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ' ' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' +
+           (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ' ' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' +
+           c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+    }
+    return d;
+  }
+  /* centre, unit normal and spread for ribbon R at s */
+  function frame(R, s) {
+    var pts = R.px, p = cr(pts, s), q = cr(pts, Math.min(s + 0.004, 1)), o = cr(pts, Math.max(s - 0.004, 0));
+    var tx = q[0] - o[0], ty = q[1] - o[1], L = Math.hypot(tx, ty) || 1;
+    return { x: p[0], y: p[1], nx: -ty / L, ny: tx / L, w: lerpArr(R.w, s) * U };
+  }
+
+  function build() {
+    var r = host.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width)); H = Math.max(300, Math.round(r.height));
+    mobile = W < 700;
+    Wv = Math.max(W, H * 2.0); ox = W - Wv;
+    U = Math.min(H * 0.95, Wv * 0.42);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    lines = []; nodeEls = [];
+
+    var defs = el('defs', {}, svg);
+    /* fade: light on the left, full on the right, eased behind the text */
+    var lr = el('linearGradient', { id: 'fl-lr', x1: 0, y1: 0, x2: W, y2: 0, gradientUnits: 'userSpaceOnUse' }, defs);
+    [[0, mobile ? 0.45 : 0.10], [mobile ? 0.5 : 0.34, mobile ? 0.75 : 0.42], [mobile ? 1 : 0.66, 1], [1, 1]].forEach(function (s) {
+      el('stop', { offset: s[0], 'stop-color': '#fff', 'stop-opacity': s[1] }, lr);
+    });
+    var veil = el('radialGradient', { id: 'fl-veil', cx: 0.5, cy: 0.5, r: 0.5 }, defs);
+    el('stop', { offset: 0, 'stop-color': '#000', 'stop-opacity': 0.58 }, veil);
+    el('stop', { offset: 0.62, 'stop-color': '#000', 'stop-opacity': 0.5 }, veil);
+    el('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': 0 }, veil);
+    var mask = el('mask', { id: 'fl-mask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#fl-lr)' }, mask);
+    var hr0 = host.getBoundingClientRect();
+    document.querySelectorAll('header .pill, header h1, header .conclusion, header .lede').forEach(function (e) {
+      var rg = document.createRange(); rg.selectNodeContents(e);
+      var rs = Array.prototype.slice.call(rg.getClientRects()); if (!rs.length) return;
+      var l = Math.min.apply(null, rs.map(function (c) { return c.left; })) - hr0.left, t = Math.min.apply(null, rs.map(function (c) { return c.top; })) - hr0.top;
+      var r2 = Math.max.apply(null, rs.map(function (c) { return c.right; })) - hr0.left, b2 = Math.max.apply(null, rs.map(function (c) { return c.bottom; })) - hr0.top;
+      var px = 70, py = 34;
+      el('ellipse', { cx: (l + r2) / 2, cy: (t + b2) / 2, rx: (r2 - l) / 2 + px, ry: (b2 - t) / 2 + py, fill: 'url(#fl-veil)' }, mask);
+    });
+    /* a faint airy wash behind the right side */
+    var wash = el('radialGradient', { id: 'fl-wash', cx: 0.78, cy: 0.48, r: 0.5 }, defs);
+    el('stop', { offset: 0, 'stop-color': '#e9f2ff', 'stop-opacity': 0.9 }, wash);
+    el('stop', { offset: 0.6, 'stop-color': '#eef8fb', 'stop-opacity': 0.45 }, wash);
+    el('stop', { offset: 1, 'stop-color': '#ffffff', 'stop-opacity': 0 }, wash);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#fl-wash)' }, svg);
+    /* dot grid on the right, very light */
+    var pat = el('pattern', { id: 'fl-dots', width: 24, height: 24, patternUnits: 'userSpaceOnUse' }, defs);
+    el('circle', { cx: 2, cy: 2, r: 1.1, fill: '#6f93da' }, pat);
+    var dm = el('radialGradient', { id: 'fl-dotfade', cx: mobile ? 0.8 : 0.76, cy: 0.5, r: mobile ? 0.55 : 0.42 }, defs);
+    el('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': 1 }, dm);
+    el('stop', { offset: 1, 'stop-color': '#fff', 'stop-opacity': 0 }, dm);
+    var dmask = el('mask', { id: 'fl-dotmask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#fl-dotfade)' }, dmask);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#fl-dots)', mask: 'url(#fl-dotmask)', opacity: mobile ? 0.34 : 0.5 }, svg);
+
+    var g = el('g', { mask: 'url(#fl-mask)', fill: 'none', 'stroke-linecap': 'round' }, svg);
+    RIBBONS.forEach(function (R, ri) {
+      R.px = R.c.map(function (p) { return [ox + p[0] * Wv, p[1] * H]; });
+      var grad = el('linearGradient', { id: 'fl-g' + ri, x1: ox, y1: 0, x2: ox + Wv, y2: 0, gradientUnits: 'userSpaceOnUse' }, defs);
+      R.g.forEach(function (c, i) { el('stop', { offset: i / (R.g.length - 1), 'stop-color': c }, grad); });
+      var n = mobile ? Math.round(R.n * 0.6) : R.n;
+      var rg = el('g', { stroke: 'url(#fl-g' + ri + ')' }, g);
+      for (var i = 0; i < n; i++) {
+        var t = i / (n - 1) * 2 - 1;
+        t = (t < 0 ? -1 : 1) * Math.pow(Math.abs(t), 0.85);
+        var edge = Math.abs(t);
+        var path = el('path', {
+          'stroke-width': (i % 7 === 0 ? 0.95 : 0.6),
+          'stroke-opacity': (R.a * (0.55 + 0.45 * edge) * (mobile ? 0.8 : 1)).toFixed(3)
+        }, rg);
+        lines.push({ el: path, R: R, t: t, k: i / (n - 1) });
+      }
+    });
+
+    /* nodes: halo, ring, dashed drop line */
+    var ng = el('g', { class: 'flow-nodes' }, svg);
+    var hr = host.getBoundingClientRect(), keepOut = [];
+    var navEl = document.querySelector('nav');
+    if (navEl) { var nr = navEl.getBoundingClientRect(); keepOut.push([0, 0, W, nr.bottom - hr.top + 8]); }
+    document.querySelectorAll('header .pill, header h1, header .conclusion, header .lede').forEach(function (e) {
+      var rg = document.createRange(); rg.selectNodeContents(e);
+      Array.prototype.forEach.call(rg.getClientRects(), function (c) {
+        keepOut.push([c.left - hr.left - 28, c.top - hr.top - 22, c.right - hr.left + 28, c.bottom - hr.top + 22]);
+      });
+    });
+    function clear(x, y) { return keepOut.every(function (k) { return x < k[0] || x > k[2] || y < k[1] || y > k[3]; }); }
+    NODES.forEach(function (N) {
+      var R = RIBBONS[N.r]; if (!R.px) return;
+      var f = frame(R, N.s);
+      if (!clear(f.x, f.y) || f.x < 18 || f.x > W - 18 || f.y > H - 24) return;
+      var drop = Math.min(H - f.y - 10, H * 0.22);
+      var gN = el('g', { class: 'flow-node' + (N.big ? ' big' : '') }, ng);
+      if (drop > 12) el('line', { x1: f.x, y1: f.y + 9, x2: f.x, y2: f.y + drop, stroke: N.col, 'stroke-opacity': 0.35, 'stroke-width': 1, 'stroke-dasharray': '2 4' }, gN);
+      el('circle', { class: 'halo', cx: f.x, cy: f.y, r: N.big ? 15 : 11, fill: N.col, 'fill-opacity': 0.13 }, gN);
+      el('circle', { cx: f.x, cy: f.y, r: N.big ? 6.5 : 5, fill: '#fff', stroke: N.col, 'stroke-opacity': 0.55, 'stroke-width': 1.4 }, gN);
+      el('circle', { cx: f.x, cy: f.y, r: N.big ? 3.6 : 2.8, fill: N.col }, gN);
+    });
+    draw(0);
+  }
+
+  function draw(time) {
+    var steps = mobile ? 30 : 44;
+    var cache = {};
+    lines.forEach(function (L) {
+      var R = L.R, pts = [];
+      for (var j = 0; j <= steps; j++) {
+        var s = j / steps;
+        var key = RIBBONS.indexOf(R) + ':' + j;
+        var f = cache[key] || (cache[key] = frame(R, s));
+        var phi = lerpArr(R.tw, s) + L.k * 0.35 + 0.42 * Math.sin(time * 0.00028 - s * 2.4);
+        var off = f.w * L.t * Math.cos(phi) + f.w * 0.18 * Math.sin(phi * 0.5 + L.k * 3);
+        pts.push([f.x, f.y + off]);
+      }
+      L.el.setAttribute('d', bezier(pts));
+    });
+  }
+
+  function loop(now) {
+    raf = 0;
+    if (reduce.matches || !visible || document.hidden) return;
+    if (!start) start = now;
+    if (now - last > 40) { last = now; draw(now - start); }
+    raf = requestAnimationFrame(loop);
+  }
+  function play() { if (!raf && !reduce.matches) raf = requestAnimationFrame(loop); }
+
+  build();
+  play();
+
+  var rt = 0;
+  function onResize() { clearTimeout(rt); rt = setTimeout(function () { var w = host.getBoundingClientRect().width; if (Math.round(w) !== W || Math.round(host.getBoundingClientRect().height) !== H) { build(); play(); } }, 120); }
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(host); else window.addEventListener('resize', onResize);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; play(); }).observe(host);
+  document.addEventListener('visibilitychange', play);
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) draw(0); else play(); });
+})();
+</script>
 </body>
 </html>
