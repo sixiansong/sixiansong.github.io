@@ -1,0 +1,48 @@
+/* Figures that grow into a full-screen view with one click (js/zoom.js) */
+.zoom-link{display:block;position:relative;cursor:zoom-in;color:inherit;text-decoration:none}
+.zoom-link:focus-visible{outline:3px solid #1b4fa8;outline-offset:4px}
+[data-zoomable]{position:relative;cursor:zoom-in}
+.zoom-host{position:relative}
+.zoom-badge{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 11px 6px 9px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#000;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 2px 10px -2px rgba(17,34,68,.35),0 0 0 1px #d5deec;cursor:zoom-in;transition:transform .2s ease,background .2s ease}
+.zoom-badge svg{flex:none}
+.zoom-badge.is-small{padding:6px;gap:0}
+.zoom-badge.is-small .zoom-badge-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:is(.zoom-link,.zoom-host):hover .zoom-badge,.zoom-badge:is(:hover,:focus-visible){background:#fff;transform:translateY(-1px)}
+.zoom-badge:focus-visible{outline:3px solid #1b4fa8;outline-offset:2px}
+@media (max-width:840px){.zoom-badge{right:8px;bottom:8px;padding:5px 9px 5px 8px;font-size:12px}.zoom-badge.is-small{padding:5px}}
+@media print{.zoom-badge{display:none}}
+
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(9,16,30,.92);color:#fff;overflow:hidden}
+.lightbox::backdrop{background:transparent}
+html:has(.lightbox[open]){overflow:hidden}
+.lightbox-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:60px 20px 44px;overflow:auto;overscroll-behavior:contain;cursor:zoom-out}
+.lightbox-img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;background:#fff;cursor:zoom-out;box-shadow:0 24px 70px -24px rgba(0,0,0,.7)}
+/* Tall pictures such as posters: as wide as the screen allows, scroll to read the rest */
+.lightbox.is-tall .lightbox-stage{display:block}
+.lightbox.is-tall .lightbox-img{max-height:none;width:min(100%,1100px);margin:0 auto}
+.lightbox.is-zoomed .lightbox-stage{display:block}
+.lightbox.is-zoomed .lightbox-img{max-width:none;max-height:none;width:max(1920px,100%);margin:0 auto}
+.lightbox.is-tall.is-zoomed .lightbox-img{width:max(1100px,100%)}
+/* Charts and diagrams: a copy of the figure on a white sheet, scaled up */
+.lightbox-sheet{position:relative;flex:none;background:#fff;border-radius:14px;box-shadow:0 24px 70px -24px rgba(0,0,0,.7);cursor:zoom-out;color:#000}
+.lightbox-sheet > .lightbox-copy{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0;pointer-events:none}
+.lightbox.is-zoomed .lightbox-sheet{margin:0 auto}
+.lightbox-close{position:fixed;top:10px;right:12px;z-index:3;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.lightbox-close:is(:hover,:focus-visible){background:rgba(255,255,255,.28)}
+.lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lightbox-hint{position:fixed;left:0;right:0;bottom:12px;margin:0;text-align:center;font:500 13px/1.4 Inter,system-ui,sans-serif;color:#fff;pointer-events:none}
+@media (max-width:767px){.lightbox-stage{padding:60px 10px 48px}.lightbox-img,.lightbox-sheet{cursor:zoom-in}.lightbox.is-zoomed :is(.lightbox-img,.lightbox-sheet){cursor:zoom-out}}
+
+/* On screens with a mouse, the button stays out of the way until the figure is pointed at or focused,
+   so it never covers part of a screenshot or chart. On touch screens it shows as a small icon. */
+@media (hover:hover){
+  .zoom-host > .zoom-badge{opacity:0;transform:translateY(3px);transition:opacity .18s ease,transform .18s ease,background .2s ease}
+  .zoom-host:hover > .zoom-badge,.zoom-host > .zoom-badge:focus-visible{opacity:1;transform:none}
+}
+@media (hover:none){
+  .zoom-host > .zoom-badge{padding:6px;gap:0}
+  .zoom-host > .zoom-badge .zoom-badge-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Small charts: the button sits on the corner, clear of the numbers */
+.zoom-host > .zoom-badge.is-corner{top:-12px!important;right:-12px;bottom:auto}
+@media (prefers-reduced-motion:reduce){.zoom-host > .zoom-badge{transition:none}}
