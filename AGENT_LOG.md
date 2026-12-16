@@ -907,3 +907,21 @@ Start from the owner's `sixian-illustrated.zip`. Let the Work and Projects rails
 - Rails (both): mouse drag left and right, short drags snapping back, no leftover inline transform, no page change after a drag, a plain click still opening a project, sideways wheel forward and back, vertical wheel still scrolling the page, the button, and the one-column layout ignoring drags.
 - Full-size view: opens with the 3840 px image, zooms to 1920 px, closes with Esc, the button and the dark area, and returns focus.
 - New images compared with the old ones at the old size: the same pictures (mean difference 0.4 to 2.6 of 255).
+
+## 2026-12-16 — Round 59: the DTP deck page becomes large in one click
+
+Applied directly by Claude in the chat, at the owner's request ("我要直接一点就能变成大图").
+
+**Asked**
+
+One click on the deck page at the top of the DTP page should turn it straight into the large picture.
+
+**Agent produced**
+
+- `js/zoom.js`: one click grows the deck page from its place on the page into the largest size that fits the screen (1472 px wide on a 1512 px laptop screen), already at full resolution: the 3840 px file now loads in the background after the page has loaded, and the picture on screen is used until it is ready. The extra "click to zoom in" step is gone on laptops and desktops; a click on the large picture, on the dark area, on × or Esc shrinks it back. On phones, where the fitted picture is small, a tap on it still zooms to 1920 px. With reduced motion, it opens and closes without the movement.
+- `css/reading.css`: the large view's styles for this, and the hint now reads "Click anywhere or press Esc to close." (phones: "Tap the image to zoom in.").
+- Version queries `reading.css?v=59` and `zoom.js?v=59`.
+
+**Checked or changed**
+
+- 1512 × 982 (a 14-inch MacBook), 390 px phone with touch, reduced motion: 13 checks — one click opens the 3840 px file at 1472 px wide, the "Full size" badge opens it too, each way of closing works, focus returns to the picture, phone tap zoom, no page errors. All 11 pages at 320 to 1440 px: no sideways scrolling.
