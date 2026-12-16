@@ -17,16 +17,18 @@
   <style>
     /* Step viewer: wider than the text column, arrows under the card, so the animations get the room */
     @media (min-width:40.01em){
-      html[data-layout=daily] .stepper{width:min(1200px,calc(100vw - 48px));margin-left:calc((100% - min(1200px,calc(100vw - 48px))) / 2)}
+      html[data-layout=daily] .stepper{width:min(1440px,calc(100vw - 40px));margin-left:calc((100% - min(1440px,calc(100vw - 40px))) / 2)}
       html.js[data-layout=daily] .stepper-stage{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"track track track" "prev dots next";gap:16px 12px;align-items:center}
       html.js[data-layout=daily] .stepper-track{grid-area:track}
       html.js[data-layout=daily] .stepper-btn{position:static;margin:0}
       html.js[data-layout=daily] .stepper-prev{grid-area:prev}
       html.js[data-layout=daily] .stepper-next{grid-area:next}
       html.js[data-layout=daily] .stepper-dots{grid-area:dots;position:static}
-      html.js[data-layout=daily] .stepper-item{grid-template-columns:12.5rem minmax(0,1fr);gap:28px;padding:24px 28px}
+      html.js[data-layout=daily] .stepper-item{grid-template-columns:11rem minmax(0,1fr);gap:22px;padding:20px 22px}
       html[data-layout=daily] .stepper-text h3{font-size:1.2rem}
       html[data-layout=daily] .stepper::before{inset:-60px 0}
+      /* Clean edges on the step animations: no fade mask (it read as a blurry halo) */
+      html[data-layout=daily] .stepper-item picture img{-webkit-mask-image:none;mask-image:none}
       /* Step 1's picture is wider and flatter than the others: text above it, picture across the card */
       html[data-layout=daily] #step-load{grid-template-columns:minmax(0,1fr);gap:20px;align-content:center}
       html[data-layout=daily] #step-load .stepper-text{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:48px;align-items:end}
@@ -113,8 +115,8 @@
               </div>
               <figure>
               <picture>
-              <source srcset="../images/pfizer-daily-report/daily-step1-load-still.webp?v=3" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/pfizer-daily-report/daily-step1-load.webp?v=3" style="background:#fff url(../images/pfizer-daily-report/daily-step1-load-still.webp?v=3) center/100% 100% no-repeat" width="2560" height="1080" alt="An animation of loading the files into the dashboard: today&rsquo;s sales export, one target file and three history files are added one after another." loading="lazy">
+              <source srcset="../images/pfizer-daily-report/daily-step1-load-still.webp?v=4" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/pfizer-daily-report/daily-step1-load.webp?v=4" style="background:#fff url(../images/pfizer-daily-report/daily-step1-load-still.webp?v=4) center/100% 100% no-repeat" width="2480" height="992" alt="An animation of loading the files into the dashboard: today&rsquo;s sales export, one target file and three history files are added one after another." loading="lazy">
               </picture>
               <figcaption>Loading the files: today&rsquo;s sales export, one target file and three history files.</figcaption>
               </figure>
@@ -127,8 +129,8 @@
               </div>
               <figure>
               <picture>
-              <source srcset="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=3" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/pfizer-daily-report/daily-step2-generate.webp?v=3" style="background:#fff url(../images/pfizer-daily-report/daily-step2-generate-still.webp?v=3) center/100% 100% no-repeat" width="2560" height="1600" alt="An animation of generating the report: the report is built, then the panel is collapsed to show the first page." loading="lazy">
+              <source srcset="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=4" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/pfizer-daily-report/daily-step2-generate.webp?v=4" style="background:#fff url(../images/pfizer-daily-report/daily-step2-generate-still.webp?v=4) center/100% 100% no-repeat" width="2480" height="1600" alt="An animation of generating the report: the report is built, then the panel is collapsed to show the first page." loading="lazy">
               </picture>
               <figcaption>Generating the report, then collapsing the panel to see the first page.</figcaption>
               </figure>
@@ -141,8 +143,8 @@
               </div>
               <figure>
               <picture>
-              <source srcset="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=3" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/pfizer-daily-report/daily-step3-pages.webp?v=3" style="background:#fff url(../images/pfizer-daily-report/daily-step3-pages-still.webp?v=3) center/100% 100% no-repeat" width="2560" height="1600" alt="An animation of switching views in the report: the sales-group pages, then one sales group&rsquo;s cover and its region pages." loading="lazy">
+              <source srcset="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=4" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/pfizer-daily-report/daily-step3-pages.webp?v=4" style="background:#fff url(../images/pfizer-daily-report/daily-step3-pages-still.webp?v=4) center/100% 100% no-repeat" width="2480" height="1600" alt="An animation of switching views in the report: the sales-group pages, then one sales group&rsquo;s cover and its region pages." loading="lazy">
               </picture>
               <figcaption>Switching views: the sales-group pages, then one sales group&rsquo;s cover and its region pages.</figcaption>
               </figure>
@@ -155,8 +157,8 @@
               </div>
               <figure>
               <picture>
-              <source srcset="../images/pfizer-daily-report/daily-step4-check-still.webp?v=3" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/pfizer-daily-report/daily-step4-check.webp?v=3" style="background:#fff url(../images/pfizer-daily-report/daily-step4-check-still.webp?v=3) center/100% 100% no-repeat" width="2560" height="1600" alt="An animation of the check table, which lists sales, target, attainment and units for every level." loading="lazy">
+              <source srcset="../images/pfizer-daily-report/daily-step4-check-still.webp?v=4" media="(prefers-reduced-motion: reduce)">
+              <img src="../images/pfizer-daily-report/daily-step4-check.webp?v=4" style="background:#fff url(../images/pfizer-daily-report/daily-step4-check-still.webp?v=4) center/100% 100% no-repeat" width="2480" height="1600" alt="An animation of the check table, which lists sales, target, attainment and units for every level." loading="lazy">
               </picture>
               <figcaption>The check table: sales, target, attainment and units for every level, before the report is sent.</figcaption>
               </figure>
@@ -166,10 +168,10 @@
             <button type="button" class="stepper-btn stepper-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
           <div class="stepper-thumbs" style="--n:4">
-          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step1-load-still.webp?v=3" width="2560" height="1080" alt="" loading="lazy" decoding="async"><span>Load files</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=3" width="2560" height="1600" alt="" loading="lazy" decoding="async"><span>Generate</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=3" width="2560" height="1600" alt="" loading="lazy" decoding="async"><span>Page layout</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step4-check-still.webp?v=3" width="2560" height="1600" alt="" loading="lazy" decoding="async"><span>Check and export</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step1-load-still.webp?v=4" width="2480" height="992" alt="" loading="lazy" decoding="async"><span>Load files</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step2-generate-still.webp?v=4" width="2480" height="1600" alt="" loading="lazy" decoding="async"><span>Generate</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step3-pages-still.webp?v=4" width="2480" height="1600" alt="" loading="lazy" decoding="async"><span>Page layout</span></button>
+          <button type="button" class="stepper-thumb"><img src="../images/pfizer-daily-report/daily-step4-check-still.webp?v=4" width="2480" height="1600" alt="" loading="lazy" decoding="async"><span>Check and export</span></button>
           </div>
         </div>
         <h3>Keeping it reliable</h3>
