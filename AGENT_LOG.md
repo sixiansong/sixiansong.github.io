@@ -987,3 +987,23 @@ Remove the project number (its middle digits are the university's code). Move th
 
 - The project number appears nowhere on the site or the poster.
 - 320 to 1440 px on all 11 pages: no sideways scrolling. The poster opens in the large view at 1512 px and on a 390 px phone. Site crawl: no broken links or 404s.
+
+## 2026-12-16 — Round 63: daily report page, wider step viewer with larger, sharper animations
+
+Applied directly by Claude in the chat, at the owner's request ("两边留白可以少一些，也要让动图更大更清晰，也要可以点开成大图模式，成大图模式后也要可以动").
+
+**Asked**
+
+On the daily report page, the "How it works" step viewer should leave less white space at the sides, show the animations larger and sharper, open them in the large view, and keep them moving there.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html` (page styles only): from 641 px up, the step viewer is up to 1200 px wide instead of the 984 px text column, centred, and the arrows sit under the card beside the dots instead of in the card's side margins. At 1440 px the animations are 916 px wide (were 632 px). The thumbnails follow the same width. Phones are unchanged. The glow behind the viewer stays inside the screen.
+- The four step animations encoded again from the original 2560 px recordings at full size (2560 × 1080 for loading the files, 2560 × 1600 for the others), quality 90, same frames and timing; their stills too. Linked with `?v=3`.
+- The large view already opens these animations (round 60); it shows the animated file, so it keeps playing there.
+
+**Checked or changed**
+
+- 820, 1260 and 1512 px: viewer width, no sideways scrolling (the glow first pushed the page 60 px wider at 1260 px; fixed).
+- The step 2 animation in the large view: 2560 px file shown 1405 px wide, and the picture changes between screenshots taken 1.2 s apart, so it is playing.
+- All figures on the page open and close at 1512 px and on a 390 px phone; no layout change elsewhere; all 11 pages without sideways scrolling.
