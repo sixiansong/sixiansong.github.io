@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <title>Sixian Song — Portfolio</title>
 <meta name="description" content="Sixian Song — Master of Business Analytics student at UIUC, interested in analytics, strategy and business decision-support roles in healthcare and pharmaceuticals." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -706,7 +706,6 @@
     footer{margin-top:44px}
     .foot{padding:68px 0 52px}
     .nav-links a{padding:10px 10px}
-    .nav-links a.mail{display:none}
     .pill{font-size:12.5px;padding:6px 13px;white-space:nowrap}
   }
   @media (prefers-reduced-motion:reduce){
@@ -715,17 +714,97 @@
     a.project:hover .project-arrow,a.project:focus-visible .project-arrow{animation:none}
     .entry:hover .arrow{transform:none}
   }
+  /* Contact links, scoped to the home navigation. */
+  nav .brand, nav .nav-links a { white-space:nowrap }
+  nav .nav-links a { min-height:44px; gap:6px; justify-content:center }
+  nav .nav-links svg { flex:none; display:block }
+  nav .nav-links .li-mark { display:none }
+  nav .nav-links .out { margin-top:-1px }
+  nav .nav-links .mail { padding:9px 17px; gap:8px; background:rgba(255,255,255,.9) }
+  nav .nav-links a:focus-visible, nav .brand:focus-visible { outline:2px solid #096baa; outline-offset:3px }
+  nav .nav-links .linkedin:is(:hover,:focus-visible) {color:#155daf}
+  @media(prefers-reduced-motion:no-preference) {
+    nav .nav-links .out { transition:transform .2s ease }
+    nav .nav-links .linkedin:is(:hover,:focus-visible) .out {transform:translate(1.5px,-1.5px)}
+  }
+  @media (min-width:520px) and (max-width:620px) {
+    nav .nav-links {gap:3px}
+    nav .nav-links a {padding-inline:8px}
+    nav .nav-links a.mail {padding-inline:12px}
+  }
+  @media (max-width:519px) {
+    nav .wrap {gap:4px;padding-block:18px}
+    nav .nav-links {gap:clamp(2px,1vw,5px)}
+    nav .nav-links a {padding:0 7px; min-width:44px; font-size:14px}
+    nav .nav-links a.mail,nav .nav-links a.linkedin {width:44px;height:44px;padding:0}
+    nav .nav-links .li-mark {display:block}
+    nav .nav-links .out, nav .nav-links .nav-word {display:none}
+    nav .nav-links .mail svg {width:19px;height:19px}
+  }
+  @media (max-width:354px) {
+    nav .wrap {padding-inline:14px}
+    nav .brand {font-size:15px}
+    nav .nav-links,nav .wrap {gap:0}
+    nav .nav-links a {padding-inline:4px}
+  }
+
+  /* Keep the full education label when it fits. */
+  .pill {white-space:normal;max-width:100%;line-height:1.45}
+  .pill .dot {flex:none}
+  .pill .short-school {display:none}
+  @media (max-width:389px) {
+    .hero h1 {font-size:clamp(42px,14.5vw,52px)}
+    .pill .long-school {display:none}
+    .pill .short-school {display:inline}
+  }
+
+  /* Preserve the individual covers. Only the two outer frames go away. */
+  #work .card {border:0;padding:0;border-radius:0}
+  #work .card > .desc {max-width:none;margin:6px 0 0;font-size:15px}
+  #work .card + .card {margin-top:clamp(34px,4vw,52px)}
+  #work .sec-head {margin-bottom:clamp(22px,2.3vw,30px)}
+  #work #song-internship, #work .ss-project-row {margin-inline:-6px;margin-top:14px}
+  #work .entry-list {margin-top:24px}
+  @media(max-width:820px) {
+    #work .card > .desc {font-size:14px}
+    #work .card h3 {font-size:23px}
+    #work .entry-list {margin-top:18px}
+  }
+  @container pcTile (min-width:300px) and (max-width:343px) {
+    #projects .ss-pc-contact .tags {gap:4px}
+    #projects .ss-pc-contact .tag {font-size:11px;padding-inline:4px}
+  }
+  @container tile (min-width:300px) and (max-width:343px) {
+    #song-internship .folio-set .tags {gap:4px}
+    #song-internship .folio-set .tag {font-size:11px;padding-inline:4px}
+  }
+  #projects .author-label {
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap
+  }
+  @container pcTile (max-width:305px) {
+    #projects .ss-pc-contact .tags {gap:4px}
+    #projects .ss-pc-contact .tag {padding-inline:4px}
+  }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="#top">Sixian Song</a>
     <div class="nav-links">
       <a href="#work">Work</a>
       <a href="#about">About</a>
-      <a class="mail" href="mailto:sixians2@illinois.edu">sixians2@illinois.edu</a>
+      <a class="linkedin" href="https://www.linkedin.com/in/sixian-song" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+        <span class="nav-word">LinkedIn</span>
+        <svg class="out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5l9-9M4.5 3.5h8v8"/></svg>
+        <svg class="li-mark" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.8 2h16.4Q22 2 22 3.8v16.4Q22 22 20.2 22H3.8Q2 22 2 20.2V3.8Q2 2 3.8 2M5 9.4h3.1V19H5zM6.55 4.7a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 1 0 0-3.56M10.1 9.4H13v1.3h.04q.84-1.58 2.92-1.58 3.6 0 3.6 4.32V19h-3.1v-5.1q0-2.1-1.55-2.1-1.75 0-1.75 2.2v5H10.1Z"/></svg>
+      </a>
+      <a class="mail" href="mailto:sixians2@illinois.edu" aria-label="Email Sixian Song">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="3"/><path d="m3.2 6.3 7.5 5.7q1.3 1 2.6 0l7.5-5.7"/></svg>
+        <span class="nav-word">Email</span>
+      </a>
     </div>
   </div>
 </nav>
@@ -734,10 +813,10 @@
   <div class="waves" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero">
-      <span class="pill"><span class="dot"></span>MSBA · Gies College of Business, UIUC · Dec 2027</span>
+      <span class="pill"><span class="dot"></span><span class="long-school">MSBA · Gies College of Business, UIUC · Dec 2027</span><span class="short-school">MSBA · Gies, UIUC · Dec 2027</span></span>
       <h1>Sixian Song</h1>
       <p class="conclusion">Analytics, strategy and decision support for<br /><span class="blue">healthcare and pharmaceuticals.</span></p>
-      <p class="lede">Master of Business Analytics student at the University of Illinois Urbana-Champaign, interested in analytics, strategy and business decision-support roles in healthcare and pharmaceuticals.</p>
+      <p class="lede">I automated daily sales reporting at Pfizer, helped model China’s vaccine market at BenHealth, and researched healthcare infrastructure at Schneider&nbsp;Electric.</p>
     </div>
 
   </div>
@@ -752,7 +831,7 @@
 
       <article class="card" id="internship-work">
         <h3>Internship work</h3>
-        <p class="desc">Tools and research from my internships. Company data is replaced with simulated numbers or left out.</p>
+        <p class="desc">Company data is simulated or omitted.</p>
         <div id="song-internship">
           <div class="ss-window">
             <div class="folio-set" id="ss-internship-track">
@@ -769,7 +848,7 @@
                   </div>
                 </div>
                 <div class="copy">
-                  <h4 id="ss-work-daily-title">Daily Sales Report Automation at Pfizer China</h4>
+                  <h4 id="ss-work-daily-title">Automating daily sales reports</h4>
                   <p id="ss-work-daily-note">I built a browser tool that combines sales data from 12 regions and three sales groups.</p>
                 </div>
                 <div class="tag-line">
@@ -796,7 +875,7 @@
                 </div>
                 <div class="copy">
                   <h4 id="ss-work-vaccine-title">Sizing China’s vaccine market</h4>
-                  <p id="ss-work-vaccine-note">My calculator uses simulated data to show how prices and demand affect market value.</p>
+                  <p id="ss-work-vaccine-note">I helped collect vaccine dose data and used it to estimate market size.</p>
                 </div>
                 <div class="tag-line">
                   <div class="tags">
@@ -817,7 +896,7 @@
                   </div>
                   <div class="story">
                     <div class="takeaway">How quickly can a<br>ward be converted?</div>
-                    <div class="facts"><div class="fact"><span class="figure">24<small>h</small></span><span class="caption">to prepare an<br>isolation unit</span></div></div>
+                    <div class="facts"><div class="fact"><span class="figure">24<small>h</small></span><span class="caption">target for ward<br>conversion</span></div></div>
                   </div>
                 </div>
                 <div class="copy">
@@ -874,7 +953,6 @@
 
       <article class="card" id="projects">
         <h3>Projects</h3>
-        <p class="desc">Course, team, research and personal projects.</p>
         <div class="ss-project-row ssp-numbers ss-review ss-sales">
           <div class="pc-grid">
             <a class="folio-project ss-pc-contact" href="work/beckers-executive-contacts.html" style="--cover-accent:#123a7d;--cover-line:#16305f;--tag-bg:#e8eef8;--accent-deep:#123a7d;--accent-2:#5ab0e6;--accent-sheen:#bcdcf2" aria-labelledby="projects-contact-title" aria-describedby="projects-contact-kind projects-contact-fact projects-contact-summary">
@@ -889,7 +967,7 @@
               </div>
               <div class="copy">
                 <h4 id="projects-contact-title">Tracking healthcare executive moves</h4>
-                <p id="projects-contact-summary">Our team tested an AI agent that flags possible job changes for Becker’s Healthcare.</p>
+                <p id="projects-contact-summary">I co-wrote Snowflake SQL queries and tested evidence rules for an AI-assisted review workflow.</p>
               </div>
               <div class="tags">
                 <span class="tag">Agentic workflow</span>
@@ -901,9 +979,9 @@
             <a class="folio-project ss-pc-paper" href="work/machine-translation-research.html" style="--cover-accent:#17479f;--cover-line:#0d2c63;--tag-bg:#e8eef8;--accent-deep:#17479f;--accent-2:#4a7fc9;--accent-sheen:#a8dcf2" aria-labelledby="projects-paper-title" aria-describedby="projects-paper-kind projects-paper-fact projects-paper-summary">
               <div class="sheet">
                 <div class="pc-top"><span id="projects-paper-kind">Research project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
-        <div class="pc-block" id="projects-paper-fact">
-          <div class="pc-figure">1st</div>
-          <div class="pc-topic">Author of the<br>research paper</div>
+        <div class="pc-block" id="projects-paper-fact"><span class="author-label">First author of a published paper</span>
+          <div class="pc-figure" aria-hidden="true">1st</div>
+          <div class="pc-topic" aria-hidden="true">author of a<br>published paper</div>
         </div>
         <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 128 146" fill="none"><g transform="translate(0,17)"><path fill="#78a3fc" d="M0 0H58V57H0Z"/><path fill="#9de2ff" d="M0 0H58L0 57Z"/><path fill="#dcefff" d="M0 111V86C19 83 29 75 30 57H58C58 89 38 108 0 111Z"/><path d="M0 111V86L30 57H58Z" fill="#b2d6ff"/></g><g transform="translate(68,17)"><path fill="#78a3fc" d="M0 0H58V57H0Z"/><path fill="#9de2ff" d="M0 0H58L0 57Z"/><path fill="#dcefff" d="M0 111V86C19 83 29 75 30 57H58C58 89 38 108 0 111Z"/><path d="M0 111V86L30 57H58Z" fill="#b2d6ff"/></g></svg></div>
 
@@ -961,9 +1039,9 @@
       <div class="about-grid">
         <div class="about-copy">
           <h2>About</h2>
-          <p>I am a <strong>Master of Business Analytics (MSBA)</strong> student at the Gies College of Business, University of Illinois Urbana-Champaign, with an expected graduation in <strong>December 2027</strong>.</p>
-          <p>I studied English and Journalism as an undergraduate: I earned a <strong>B.A. in English</strong> from Shanghai Lixin University of Accounting and Finance (2022 to 2026), alongside a <strong>minor in Journalism</strong> from Shanghai International Studies University.</p>
-          <p>My interests are analytics, strategy and business decision-support roles, especially in healthcare and pharmaceuticals. My experience includes analyst, research, marketing and editorial internships and assistant roles.</p>
+          <p>My background is in <strong>English and journalism</strong>, where I learned to ask questions, evaluate sources, and communicate complex ideas clearly. I bring those same habits to business analytics.</p>
+          <p>Through internships at Pfizer, Schneider Electric, and BenHealth, I developed an interest in how data informs commercial and strategic decisions in <strong>healthcare</strong>.</p>
+          <p>I’m currently pursuing an <strong>MSBA</strong> at Gies College of Business, UIUC, and exploring opportunities in healthcare and pharmaceutical analytics.</p>
         </div>
 
         <div>

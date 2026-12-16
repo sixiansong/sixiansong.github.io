@@ -826,3 +826,24 @@ Applied directly by Claude in the chat, from three design packages the owner sup
 - Projects and hero: 123 checks at 390, 959, 960 and 1280 px and more — original vs expanded waves, motion, pulse, pause off screen, resize across 960 px, three equal covers, alignment with Internship, hover, keyboard, reduced motion.
 - Projects interaction: 181 checks — every part of each card is inside its link, hover and focus feedback, leaving restores, click, Enter and touch tap open the right page, reduced motion keeps colours and the focus ring.
 - Site crawl: 10 pages, no broken links or anchors, no 404s.
+
+## 2026-12-15 — Round 55: navigation with LinkedIn, new intro and About, lighter Work layout
+
+Applied directly by Claude in the chat, from a design package the owner supplied (prompt, navigation sketch, preview and a patch based on PR #54), after a local preview the owner approved.
+
+**Asked**
+
+Navigation: Work, About, LinkedIn ↗ and an Email button, shrinking to an in icon and an envelope below 520 px. A wave favicon. A short education label below 390 px. One new intro sentence under the headline. Remove the outer frames of Internship work and Projects, shorten the Internship note, drop the Projects note, and change a few card lines. Replace the three About paragraphs word for word. Point the detail pages' back links to the right home sections. Keep the hero waves, cover drawings, title and tag gradients, More work, and leave both Pfizer detail pages untouched.
+
+**Agent produced**
+
+- The package patch applied cleanly to 1155294 (`git apply --check` passed) and was applied once.
+- One change from the patch: it gave the Work section its own side padding, which put Work 7–9 px to the right of the hero and About between 768 and 820 px. That line was removed, so all sections share the same left edge. The 820–828 px single-column jump is fixed by removing the frames' padding.
+- Files: `index.html`, new `favicon.svg`, and the back links only in `work/machine-translation-research.html` (Work and All work to `../index.html#work`, About to `#about`), `work/beckers-executive-contacts.html` and `work/college-town-home-sales.html` (Projects crumb and Back to all projects to `../index.html#projects`).
+- `work/pfizer-daily-sales-report.html` and `work/dtp-weekly-report.html` are unchanged.
+
+**Checked or changed**
+
+- 320, 360, 375, 390, 520, 768, 820, 821, 827, 828, 1024 and 1280 px: 187 checks — nav on one line with 44 px targets, the right labels and icons, education label never cut, "Schneider Electric" on one line, the same column count for both groups, no clipped text, tags clear of the round arrow, aligned left edges, no frames, no sideways scrolling.
+- Content: intro and About word for word, the listed card text, LinkedIn opens in a new tab with `noopener noreferrer`, Email and footer address, favicon, all seven project links, back links land on Work, About or Projects, keyboard order with focus rings.
+- Regression: Internship slider (125 checks), Projects interaction (181), hero and Projects layout (122; only the redraw-rate check is below target, as in round 54, because the test machine has no GPU). Site crawl: no broken links or 404s.
