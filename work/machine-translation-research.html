@@ -144,28 +144,44 @@
   <link rel="stylesheet" href="../css/zoom.css?v=60">
   <script src="../js/zoom.js?v=60" defer></script>
   <style>
-    /* A larger poster beside a narrower, smaller text column */
-    html[data-reading=paper] header .spread.research{align-items:start}
-    html[data-reading=paper] header .spread.research .lede{color:#111}
+    /* All of the text in one column beside the poster, so nothing waits below a tall empty gap */
+    html[data-reading=paper] .band{padding-bottom:0;background:linear-gradient(#f0f5fd -45%,#fff 76%) top/100% 640px no-repeat,#fff}
+    html[data-reading=paper] .band svg.lines{height:520px;bottom:auto}
+    html[data-reading=paper] main.spread.research{align-items:start;border-bottom:0;padding:0 0 36px;margin:0}
+    html[data-reading=paper] .research .lede{color:#111}
+    html[data-reading=paper] :is(.paper-body,.paper-more) section{margin:0}
+    html[data-reading=paper] .paper-body .paper-role{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
+    html[data-reading=paper] :is(.paper-body,.paper-more) h2{margin:26px 0 10px;font-size:21px;line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#000}
+    html[data-reading=paper] .paper-body .paper-role h2{margin-top:0}
+    html[data-reading=paper] :is(.paper-body,.paper-more) p{color:#111;font-size:16px;line-height:1.62;margin:0 0 12px;text-wrap:pretty}
+    html[data-reading=paper] :is(.paper-body,.paper-more) ul.papers{margin:0;padding-left:20px}
+    html[data-reading=paper] :is(.paper-body,.paper-more) ul.papers li{color:#111;font-size:16px;line-height:1.58;margin:0 0 10px;max-width:none}
+    html[data-reading=paper] :is(.paper-body,.paper-more) .papers strong{font-weight:650}
+    html[data-reading=paper] :is(.paper-body,.paper-more) span[lang]{white-space:nowrap}
+    html[data-reading=paper] :is(.paper-body,.paper-more) .project-credit{font-size:14.5px;line-height:1.55;margin:20px 0 0}
+    html[data-reading=paper] .paper-more{border-top:1px solid var(--rule);margin-top:44px;padding-top:6px}
+    html[data-reading=paper] .paper-more h2{margin-top:24px}
     @media (min-width:841px){
-      html[data-reading=paper] header .spread.research{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:56px}
-      html[data-reading=paper] header .research .poster{max-width:none;width:100%;margin:6px 0 0}
-      html[data-reading=paper] header .spread.research h1{font-size:44px;line-height:1.08;letter-spacing:-.035em;margin:12px 0 18px}
-      html[data-reading=paper] header .spread.research .lede{font-size:17px;line-height:1.6;max-width:none}
+      html[data-reading=paper] main.spread.research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"copy poster" "more more";column-gap:56px;row-gap:0}
+      html[data-reading=paper] main.spread.research > .copy-column{grid-area:copy}
+      html[data-reading=paper] main.spread.research > .poster{grid-area:poster;max-width:none;width:100%;margin:6px 0 0;position:sticky;top:24px}
+      html[data-reading=paper] main.spread.research > .paper-more{grid-area:more}
+      html[data-reading=paper] .paper-more ul.papers{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;padding-left:20px}
+      html[data-reading=paper] main.spread.research h1{font-size:44px;line-height:1.08;letter-spacing:-.035em;margin:12px 0 18px}
+      html[data-reading=paper] main.spread.research .lede{font-size:17px;line-height:1.6;max-width:none}
     }
-    .paper-role{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
-    .paper-role h2{margin:0 0 10px;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#000}
-    .paper-role p{color:#111;font-size:16px;line-height:1.62;margin:0 0 12px;text-wrap:pretty}
-    [data-reading=paper] main .wrap>p{text-wrap:pretty}
-    [data-reading=paper] main .wrap .project-credit{color:#111;font-size:14.5px;margin:26px 0 0;line-height:1.55}
-    [data-reading=paper] main .papers strong{font-weight:650}
-    [data-reading=paper] main .wrap span[lang]{white-space:nowrap}
-    @media (max-width:840px){.paper-role{order:1;margin:24px 0 0}.paper-role p{font-size:16px}}
+    @media (max-width:840px){
+      html[data-reading=paper] main.spread.research{display:flex;flex-direction:column;gap:0;padding-bottom:40px}
+      html[data-reading=paper] .research .copy-column{display:contents}
+      html[data-reading=paper] .paper-body{order:1}
+      html[data-reading=paper] .paper-more{order:2;margin-top:32px}
+      html[data-reading=paper] .research .poster{margin-top:20px}
+    }
   </style>
 </head>
 <body>
 
-<header class="band">
+<div class="band">
   <svg class="lines" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" stroke="#9db9e8" stroke-width="1" opacity="0.45">
       <path d="M820,-40 C1080,90 1260,210 1500,300"/>
@@ -177,6 +193,7 @@
     </g>
   </svg>
   <div class="wrap">
+    <header class="page-top">
     <nav class="top" aria-label="Site">
       <a class="name" href="../index.html">Sixian Song</a>
       <div class="links">
@@ -185,45 +202,54 @@
       </div>
     </nav>
     <a class="back" href="../index.html#projects">← Projects</a>
-    <div class="spread research"><div class="copy-column">
+    </header>
+    <main id="main" class="spread research">
+      <div class="copy-column">
       <p class="eyebrow">Undergraduate research project · 2024</p>
       <h1>Machine translation of financial texts</h1>
       <p class="lede">I led a five-person team studying how editors revise machine translations of Chinese financial documents for English-speaking readers. Our team published two papers and won a national first prize in the National College Students’ Innovation and Entrepreneurship Competition.</p>
-      <section class="paper-role">
+      <div class="paper-body">
+        <section class="paper-role">
         <h2>My contribution</h2>
         <p>I was the first author of one of the two papers. My co-author Yuan Yuan and I traced the shift from rule-based translation to neural models and compared translations by DeepL, Google Translate, SYSTRAN and ModernMT.</p>
         <p>We examined translations in both directions between Chinese and English. Alongside specialist terms, we looked at how sentence structure and verb tense affected the reader’s understanding of who took an action and when.</p>
       </section>
-    </div><figure class="poster">
-      <div class="poster-frame">
-        <a class="zoom-link" id="poster-zoom" href="../images/machine-translation-research/poster-full.webp?v=2" target="_blank" rel="noopener" data-zoom data-zoom-width="3200" data-zoom-height="5176" aria-label="Open the project poster at full size">
-          <img src="../images/machine-translation-research/figure-1.jpg?v=2" width="1600" height="863" loading="eager" fetchpriority="high"
-               alt="English version of the project poster, top part: the project title, the team, and the first points on what was new about the project." />
-          <img src="../images/machine-translation-research/figure-2.jpg?v=2" width="1600" height="863" loading="eager" alt="" />
-          <img src="../images/machine-translation-research/figure-3.jpg?v=2" width="1600" height="862" loading="eager"
-               alt="Bottom part of the poster: the two published papers and what the team gained." />
-        </a>
-      </div>
-      <figcaption><strong>Project poster.</strong> English version of the original Chinese poster. <a href="../images/machine-translation-research/poster-full.webp?v=2" target="_blank" rel="noopener" data-zoom data-zoom-from="#poster-zoom" data-zoom-width="3200" data-zoom-height="5176">Full size ↗</a></figcaption>
-    </figure></div>
-  </div>
-</header>
-
-<main>
-  <div class="wrap">
-    <h2>Findings</h2>
+        <section>
+          <h2>Findings</h2>
     <p>In our 2024 comparison, DeepL generally used more formal wording than Google Translate in the English-to-Chinese passages. SYSTRAN tended to be more concise than ModernMT.</p>
     <p>For “banking trojan,” DeepL used the standard Chinese term <span lang="zh-Hans">银行木马</span>. Google Translate’s version, <span lang="zh-Hans">银行特洛伊木马</span>, preserved the reference to Troy. Both conveyed the meaning, but the shorter version was closer to established usage in financial writing.</p>
     <p>In one Chinese-to-English passage, Google Translate captured the tense more accurately than DeepL. Across the passages, we also found instances where the translation left the subject of a sentence unclear.</p>
     <p>An unusual term can stand out on a first reading. A shift in tense is easier to miss. The sentence may sound perfectly natural until an editor compares it with the original.</p>
-    <h2>Publications</h2>
+        </section>
+
+      </div>
+      </div>
+      <figure class="poster">
+      <div class="poster-frame">
+        <a class="zoom-link" id="poster-zoom" href="../images/machine-translation-research/poster-full.webp?v=3" target="_blank" rel="noopener" data-zoom data-zoom-width="3200" data-zoom-height="4808" aria-label="Open the project poster at full size">
+          <img src="../images/machine-translation-research/figure-1.jpg?v=3" width="1600" height="801" loading="eager" fetchpriority="high"
+               alt="English version of the project poster, top part: the project title, the team, and the first points on what was new about the project." />
+          <img src="../images/machine-translation-research/figure-2.jpg?v=3" width="1600" height="801" loading="eager" alt="" />
+          <img src="../images/machine-translation-research/figure-3.jpg?v=3" width="1600" height="802" loading="eager"
+               alt="Bottom part of the poster: the two published papers and what the team gained." />
+        </a>
+      </div>
+      <figcaption><strong>Project poster.</strong> English version of the original Chinese poster. <a href="../images/machine-translation-research/poster-full.webp?v=3" target="_blank" rel="noopener" data-zoom data-zoom-from="#poster-zoom" data-zoom-width="3200" data-zoom-height="4808">Full size ↗</a></figcaption>
+    </figure>
+      <div class="paper-more">
+        <section class="pubs">
+          <h2>Publications</h2>
     <ul class="papers">
       <li><strong>Sixian Song</strong> and Yuan Yuan. “The Iterative Innovation of Machine Translation Technology: A Case Study of Chinese–English Translation of Financial Texts.” <em>Education Examination and Evaluation</em>, no. 28, November 2024.</li>
       <li>Yijing Gu, Jinxiu Che and Peini Wu. “An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts.” <em>Overseas English</em>, March 2024.</li>
     </ul>
-    <p class="project-credit">Mei Han advised the team at the School of Foreign Languages. The project was part of the national College Students’ Innovation and Entrepreneurship Training Program (S202411047023).</p>
+        </section>
+        <p class="project-credit">Mei Han advised the team at the School of Foreign Languages. The project was part of the national College Students’ Innovation and Entrepreneurship Training Program.</p>
+      </div>
+
+    </main>
   </div>
-</main>
+</div>
 
 <footer>
   <div class="wrap">© 2026 Sixian Song</div>

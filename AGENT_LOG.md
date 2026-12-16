@@ -968,3 +968,22 @@ Rewrite the machine-translation page from the owner's reference (`financial-tran
 
 - The university's name no longer appears in any page, script or stylesheet, or on the poster.
 - 320 to 1440 px on all 11 pages: no sideways scrolling. The poster opens in the large view from the picture and from the caption link, at 1512 px and on a 390 px phone. Site crawl: no broken links or 404s.
+
+## 2026-12-16 — Round 62: machine-translation page, text moved up beside the poster, project number removed
+
+Applied directly by Claude in the chat, at the owner's request ("去掉，然后整体字往上移，不要留太多空着").
+
+**Asked**
+
+Remove the project number (its middle digits are the university's code). Move the text up so the page does not leave large empty areas.
+
+**Agent produced**
+
+- Poster rendered again without the "Project No." pill; the line above the title moves up into its place. New `figure-1.jpg` to `figure-3.jpg` (1600 × 801/801/802) and `poster-full.webp` (3200 × 4808), linked with `?v=3`. The closing credit line no longer ends with the number.
+- Layout: the intro, "My contribution" and "Findings" now run in one column beside the poster, instead of stopping halfway down the poster and starting again below it. "Publications" and the credit line follow in a full-width row, the two papers side by side. On wide screens the poster stays in view (sticky) while the text beside it scrolls. On phones: title, intro, poster, then the text.
+- Markup: the page now has a `<header>` for the navigation and a `<main>` for the content, inside one `.band` wrapper that keeps the blue wash and lines at the top. Text styles in the new column are set on the page (16 px body, 21 px headings, black).
+
+**Checked or changed**
+
+- The project number appears nowhere on the site or the poster.
+- 320 to 1440 px on all 11 pages: no sideways scrolling. The poster opens in the large view at 1512 px and on a 390 px phone. Site crawl: no broken links or 404s.
