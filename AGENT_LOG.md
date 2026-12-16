@@ -1035,3 +1035,21 @@ Step 1's animation is wider and flatter than the other three, so the card (as ta
 **Checked or changed**
 
 - Content heights of the four steps at 900, 1260 and 1512 px; no sideways scrolling on any page; all figures on the page still open in the large view.
+
+## 2026-12-16 — Round 66: daily report step animations, no halo, larger
+
+Applied directly by Claude in the chat, at the owner's request ("去掉虚影…外框可以继续扩大一些，总之现在动图还是太小了").
+
+**Asked**
+
+Remove the white, blurred halo around the step animations, cut the empty space between the step text and the animation, widen the viewer further, and make the animations larger.
+
+**Agent produced**
+
+- The halo was a fade mask from `css/site.css` (left, right and bottom edges faded to white), together with the light grey page margin recorded around the dashboard. On this page the mask is switched off (page styles only; the novel-library page keeps its fade, which hides a cut-off line at the bottom of its crops), and the four animations were encoded again from the 2560 px recordings with the grey margin cropped off: 2480 × 1600, and 2480 × 992 for loading the files. Same frames and timing; stills too; `?v=4`.
+- Step viewer: up to 1440 px wide (was 1200), 20 px from the screen edges below that; text column 11 rem (was 12.5 rem), gap 22 px, card padding 20 × 22 px. At 1512 px the step 2 to 4 animations are 1198 px wide (were 916 px) and step 1 is 1396 px; at 1260 px, 978 and 1176 px.
+
+**Checked or changed**
+
+- 1024, 1260 and 1512 px: viewer and animation sizes, clean edges in screenshots, no sideways scrolling on any of the 11 pages.
+- The step 2 animation keeps playing in the large view; all 26 enlargeable figures open and close at 1512 px and on a 390 px phone; no picture moved on the other pages.
