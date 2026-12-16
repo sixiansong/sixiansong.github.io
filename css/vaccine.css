@@ -180,7 +180,7 @@
 .vac .split {display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:start}
 .vac .split .vcard {margin-top:36px}
 @media (max-width:900px) {
-.vac .split {grid-template-columns:1fr}
+.vac .split {grid-template-columns:minmax(0,1fr)}
 }
 .vac table {width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;font-variant-numeric:tabular-nums}
 .vac th, .vac td {padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -196,6 +196,13 @@
 .vac table {font-size:13.5px}
 .vac th, .vac td {padding:9px 4px}
 .vac .cls-tag {margin-left:5px;padding:1px 7px}
+}
+/* very narrow phones: let the cards shrink to the screen and keep the table inside them */
+@media (max-width:360px) {
+.vac .vcard {padding:22px 14px 18px}
+.vac table {font-size:12.5px}
+.vac thead th {font-size:12px}
+.vac th, .vac td {padding:8px 3px}
 }
 .vac .more {margin-top:84px;padding-top:36px;border-top:1px solid var(--line)}
 .vac .more h2 {margin:0;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.015em}
