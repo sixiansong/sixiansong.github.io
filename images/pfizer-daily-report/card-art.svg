@@ -1,0 +1,25 @@
+<svg viewBox="0 0 520 340" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none">
+ <defs>
+   <linearGradient id="work-daily-tint" gradientUnits="userSpaceOnUse" x1="200" x2="520">
+      <stop stop-color="#377de8" stop-opacity=".015"/><stop offset=".34" stop-color="#377de8" stop-opacity=".25"/>
+      <stop offset=".72" stop-color="#377de8" stop-opacity=".83"/><stop offset="1" stop-color="#377de8" stop-opacity=".94"/>
+   </linearGradient>
+   <radialGradient id="work-daily-light"><stop stop-color="#377de8" stop-opacity=".12"/><stop offset="1" stop-color="#377de8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="515" cy="214" rx="191" ry="200" fill="url(#work-daily-light)"/>
+ <g stroke="url(#work-daily-tint)" stroke-linecap="round" stroke-linejoin="round"><path d="M184 368 C320 300 396 104 554 29" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M202 368 C332 302 402 112 554 40" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M220 368 C344 304 408 120 554 51" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M238 368 C356 306 414 128 554 62" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M256 368 C368 308 420 136 554 73" stroke-width="1.65" opacity="0.75" vector-effect="non-scaling-stroke"/>
+<path d="M274 368 C380 310 426 144 554 84" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M292 368 C392 312 432 152 554 95" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M310 368 C404 314 438 160 554 106" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M328 368 C416 316 444 168 554 117" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M346 368 C428 318 450 176 554 128" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M364 368 C440 320 456 184 554 139" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M382 368 C452 322 462 192 554 150" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M400 368 C464 324 468 200 554 161" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/></g>
+ <g transform="translate(449.08 156.1)" fill="#377de8" class="pin"><g class="round"><circle r="11.25" opacity=".13"/><circle r="5" stroke="#fff" stroke-width="1.8"/></g></g>
+<g transform="translate(429.11 268.39)" fill="#377de8" class="pin"><g class="round"><circle r="8.1" opacity=".13"/><circle r="3.6" stroke="#fff" stroke-width="1.8"/></g></g>
+<style>@media(max-width:355px){.round{transform:scaleY(.96)}}</style></svg>

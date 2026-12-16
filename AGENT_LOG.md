@@ -801,3 +801,28 @@ The footer still showed the old wave lines after round 52. It is meant to mirror
 - 375, 768, 1280 and 1920 px: no sideways scrolling, no console errors, element ids unique, hero unchanged.
 - Reduced motion: footer lines do not change. Normal: footer lines move while the hero, off screen, stays paused.
 - Site crawl: no broken links or anchors, no 404s.
+
+## 2026-12-15 — Round 54: Internship slider, number covers in Projects, wider hero waves
+
+Applied directly by Claude in the chat, from three design packages the owner supplied, after local previews the owner approved.
+
+**Asked**
+
+1. Internship work: use the equal-size slider from the package (three cards in view, a fourth under More work), keeping the original hover and keyboard interaction. Change nothing else.
+2. Projects: use the package's three equal number covers (74%, 1st, 35K+) with the existing links, title gradient, staggered tag colours and arrow. Home page wave background: the package's "Expanded" version at 960 px and wider only, with the same animation speed and pulsing dots.
+3. Projects fix: the whole card is one link; on hover or keyboard focus the cover lifts 3px with a thin border and light shadow and the corner arrow moves up-right 3px, on top of the existing feedback. Remove any preview-only code that blocks link clicks.
+
+**Agent produced**
+
+- Internship work keeps its heading and simulated-data note. Inside it, the package's slider markup, CSS (scoped to `#song-internship`) and script: Pfizer daily report, BenHealth and Schneider in view, the DTP report after More work (a single column on narrow screens, where More work opens the DTP card below). The daily report keeps its repository name. The four cover drawings were added as `images/<project>/card-art.svg`. On narrow screens the cover height limit is 344px so all four stay the same size.
+- Projects keeps its heading and note. Inside it, the package's three cards and CSS (scoped to `.ss-project-row`), lined up with the Internship columns. Card titles are `h4` under the section's `h3`. The claims were checked against the detail pages: 76 to 20 rows sent to review, first author, 35,442 sales. The package's interaction rules were added after the Projects styles.
+- Hero: the package patch applied cleanly. At 960 px and wider the header draws the expanded ribbons with a soft top and bottom fade. Narrower layouts and the footer keep the original waves.
+- Fonts: the Google Fonts link now loads Inter's weight range (300..800), because the new covers use in-between weights.
+- No click-blocking code is in the site. It existed only in the standalone preview files, which are not part of the repository.
+
+**Checked or changed**
+
+- Internship: 125 checks — equal card sizes from 320 to 1460 px, More work / Previous work, Tab order with the hidden card skipped, Enter, hover from every part, reduced motion, no JavaScript, touch swipe and tap.
+- Projects and hero: 123 checks at 390, 959, 960 and 1280 px and more — original vs expanded waves, motion, pulse, pause off screen, resize across 960 px, three equal covers, alignment with Internship, hover, keyboard, reduced motion.
+- Projects interaction: 181 checks — every part of each card is inside its link, hover and focus feedback, leaving restores, click, Enter and touch tap open the right page, reduced motion keeps colours and the focus ring.
+- Site crawl: 10 pages, no broken links or anchors, no 404s.

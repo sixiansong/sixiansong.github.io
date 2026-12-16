@@ -9,7 +9,7 @@
 <meta name="description" content="Sixian Song — Master of Business Analytics student at UIUC, interested in analytics, strategy and business decision-support roles in healthcare and pharmaceuticals." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --ink:#101828;
@@ -63,6 +63,13 @@
   .flow-node.big .halo{animation-duration:9s}
   @keyframes flow-halo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
   @media (prefers-reduced-motion:reduce){.flow-node .halo{animation:none}}
+  /* Only the wide header changes. Preserve the measured box and the footer. */
+  @media (min-width:960px) {
+    header .waves {
+      -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.21),#000 16%,#000 81%,rgba(0,0,0,.7) 91%,transparent 100%);
+              mask-image:linear-gradient(to bottom,rgba(0,0,0,.21),#000 16%,#000 81%,rgba(0,0,0,.7) 91%,transparent 100%);
+    }
+  }
   .hero{position:relative;z-index:2;padding:72px 0 0}
   .pill{
     display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
@@ -310,6 +317,370 @@
   .foot .email:hover{color:var(--pfizer-mid)}
   .foot .small{margin:0;color:var(--faint);font-size:13.5px}
 
+  /* ---------- Internship work: four equal cards, three in view ---------- */
+  #song-internship{
+    color-scheme:light;--ink:#101828;--copy:#42536b;--sheet-gap:5.4cqw;--sheet-radius:18px;--sheet-tint:1;
+    container:folioLayout / inline-size;
+    isolation:isolate;background:#fff;color:var(--ink);text-align:left;
+    font:400 16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;padding:3px 5px 10px;
+  }
+  #song-internship *{box-sizing:border-box}
+  #song-internship :is(h4,p,span,button,a,div,b,small){font-family:inherit}
+  #song-internship .folio-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.8cqw,32px) clamp(14px,2.2cqw,26px);align-items:start}
+  #song-internship a.folio-project{
+    display:block;min-width:0;container:tile / inline-size;text-decoration:none;color:var(--ink);
+    border-radius:var(--sheet-radius);position:relative;
+  }
+  #song-internship .sheet{
+    position:relative;overflow:hidden;isolation:isolate;
+    min-height:clamp(265px,66cqw,380px);
+    padding:clamp(21px,5.65cqw,35px) clamp(18px,6cqw,37px);
+    border-radius:var(--sheet-radius);border:1px solid var(--edge);
+    display:flex;flex-direction:column;
+    background:linear-gradient(110deg,#fff 22%,#fff 42%,var(--wash) 120%);
+  
+  }
+  #song-internship .drawing{position:absolute;inset:0;opacity:var(--sheet-tint);z-index:-1;pointer-events:none;transform-origin:100% 55%;transition:transform .55s ease}
+  #song-internship .drawing :is(svg,img){display:block;width:100%;height:100%}
+  #song-internship .story{flex:1;display:flex;justify-content:center;flex-direction:column;gap:var(--sheet-gap);padding-top:clamp(16px,4.6cqw,27px)}
+  #song-internship .takeaway{font-size:clamp(26px,7.9cqw,46px);font-weight:748;letter-spacing:-.047em;line-height:1.085;color:var(--ink);text-wrap:initial}
+  #song-internship .item-power .takeaway{font-size:clamp(24px,7.18cqw,42px)}
+  #song-internship .item-power .drawing{transform-origin:80% 90%}
+  #song-internship .mastline{display:flex;align-items:center;justify-content:space-between;gap:5px}
+  #song-internship .rubric{display:flex;gap:.66em;align-items:center;color:var(--folio-ink);font-size:clamp(11px,2.53cqw,14px);line-height:1.4;letter-spacing:.005em;font-weight:520}
+  #song-internship .rubric b{font-size:.95em;letter-spacing:.061em;font-weight:750;text-transform:uppercase}
+  #song-internship .rubric i{width:3px;height:3px;flex:none;border-radius:50%;background:currentColor;opacity:.66}
+  #song-internship .goto{flex:none;width:clamp(17px,4.55cqw,24px);height:auto;color:var(--folio-ink);transition:transform .25s}
+  #song-internship .facts{display:flex;align-items:center;min-height:clamp(42px,13.5cqw,80px)}
+  #song-internship .fact{display:flex;align-items:center;gap:clamp(12px,3.3cqw,20px)}
+  #song-internship .figure{color:var(--folio-ink);letter-spacing:-.062em;line-height:1;font-weight:735;white-space:nowrap;font-variant-numeric:lining-nums;font-size:clamp(42px,13.5cqw,80px)}
+  #song-internship .figure small{font-size:.58em;letter-spacing:-.04em;font-weight:635;margin-left:.08em}
+  #song-internship .caption{color:#2e415c;font-size:clamp(13px,3.48cqw,19px);letter-spacing:-.017em;line-height:1.25;font-weight:520}
+  #song-internship .item-dtp .fact{gap:1.45cqw;align-items:baseline}
+  #song-internship .item-dtp .caption{font-size:clamp(18px,5.25cqw,29px);letter-spacing:-.04em;font-weight:600}
+  #song-internship .item-dtp .figure{font-size:clamp(38px,11.9cqw,68px)}
+  #song-internship .flow-arrow{width:7.5cqw;color:var(--folio-ink);height:auto;align-self:center;margin:0 1cqw}
+  #song-internship .item-dtp .drawing{mask-image:linear-gradient(115deg,transparent 53%,#000 86%)}
+  #song-internship .item-power .drawing{mask-image:linear-gradient(90deg,transparent 35%,#0005 67%,#000 84%)}
+  #song-internship .item-daily .drawing{mask-image:linear-gradient(120deg,transparent 46%,#000 77%)}
+  #song-internship .item-vaccine .drawing{mask-image:linear-gradient(90deg,transparent 26%,#000 81%)}
+  #song-internship .copy{padding:clamp(11px,2.95cqw,17px) 2px 0}
+  #song-internship .copy h4{margin:0;font-size:clamp(18px,4.78cqw,26px);letter-spacing:-.035em;line-height:1.2;font-weight:712;color:var(--ink);text-wrap:balance;}
+  #song-internship .copy p{margin:clamp(5px,1.32cqw,8px) 0 0;font-size:clamp(14px,3.27cqw,17px);line-height:1.46;letter-spacing:-.012em;font-weight:406;color:var(--copy);text-wrap:pretty}
+  @container folioLayout (max-width:669px){#song-internship .folio-set{grid-template-columns:minmax(0,1fr)}}
+  @container tile (max-width:398px){
+    #song-internship .takeaway{font-size:clamp(28px,8.65cqw,32px)}
+    #song-internship .item-power .takeaway{font-size:clamp(25px,7.85cqw,30px)}
+    #song-internship .figure{font-size:clamp(48px,14.5cqw,54px)}
+    #song-internship .facts{min-height:clamp(48px,14.5cqw,54px)}
+    #song-internship .item-dtp .figure{font-size:clamp(43px,13.4cqw,50px)}
+    #song-internship .caption{font-size:clamp(13px,3.88cqw,14px)}
+    #song-internship .story{gap:calc(var(--sheet-gap) + 2px)}
+  }
+  @container tile (max-width:355px){
+    #song-internship .rubric{font-size:10.4px;gap:.46em}
+    #song-internship .rubric b{letter-spacing:.025em}
+    #song-internship .sheet{padding-inline:17px}
+    #song-internship .story{padding-top:18px}
+    #song-internship .drawing .round{transform:scaleY(.84)}
+  }
+  @media(prefers-reduced-motion:reduce){#song-internship *{transition:none!important}}
+  /* Original project colors and interaction rules, scoped to this section. */
+  #song-internship{--pfizer:#0093d0;--ink-2:#344054;--line:#e6eaf0}
+  #song-internship .folio-set{align-items:stretch}
+  #song-internship a.folio-project{display:flex;flex-direction:column}
+  #song-internship .copy{flex:1;display:flex;flex-direction:column}
+  #song-internship .copy h4{background-image:linear-gradient(100deg,var(--accent-deep,var(--cover-accent)) 0%,var(--accent-2,var(--cover-accent)) 33%,var(--accent-sheen,#bcdcf2) 42%,var(--ink) 55%,var(--ink) 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.2s ease}
+  #song-internship .copy p{color:var(--ink-2);transition:color .35s ease}
+  #song-internship .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  #song-internship .tag{border:1px solid var(--line);border-radius:999px;padding:7px 15px;
+      font-size:14px;font-weight:500;color:var(--ink-2);background:#fff;line-height:1.65}
+  #song-internship .folio-project .tags{margin-top:20px;align-items:center}
+  #song-internship .folio-project .tag{border:none;background:var(--tag-bg,#eef4fb);color:var(--ink);font-weight:600;transition:background .3s ease,color .3s ease}
+  #song-internship .project-arrow{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;
+      border:1px solid var(--cover-line,#cde9f6);background:var(--tag-bg,#eef7fc);color:var(--accent-deep,var(--cover-accent));
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:17px;line-height:1;transition:background .3s ease,color .3s ease,border-color .3s ease;}
+  #song-internship .tag-line{margin-top:auto;padding-inline:2px}
+  #song-internship a.folio-project .sheet{transition:box-shadow .18s ease,border-color .18s ease}
+  #song-internship a.folio-project:hover .sheet{border-color:#bfe0f2;
+      box-shadow:0 22px 44px -26px rgba(0,80,140,.3);}
+  #song-internship a.folio-project:hover .sheet.is-dark,
+  #song-internship a.folio-project:hover .sheet.is-paper{border-color:#2a4d8f}
+  #song-internship a.folio-project:focus-visible{outline:2px solid var(--pfizer);outline-offset:4px;border-radius:18px}
+  #song-internship a.folio-project:hover .copy h4,
+  #song-internship a.folio-project:focus-visible .copy h4{background-position:0% 0}
+  #song-internship a.folio-project:hover .copy p,
+  #song-internship a.folio-project:focus-visible .copy p{color:var(--ink)}
+  #song-internship a.folio-project:hover .tag,
+  #song-internship a.folio-project:focus-visible .tag{background:var(--accent-deep,var(--cover-accent));color:#fff}
+  #song-internship a.folio-project:hover .tag:nth-child(2),
+  #song-internship a.folio-project:focus-visible .tag:nth-child(2){transition-delay:.07s}
+  #song-internship a.folio-project:hover .tag:nth-child(3),
+  #song-internship a.folio-project:focus-visible .tag:nth-child(3){transition-delay:.14s}
+  #song-internship a.folio-project:hover .project-arrow,
+  #song-internship a.folio-project:focus-visible .project-arrow{background:var(--accent-deep,var(--cover-accent));border-color:transparent;color:#fff;
+      animation:sixian-arrow-bounce .55s ease;}
+  @keyframes sixian-arrow-bounce{
+    0%{transform:translateX(0)}35%{transform:translateX(6px)}
+    55%{transform:translateX(1px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}
+  }
+
+  /* Only the tag wrapping changes at smaller widths. The original timing stays intact. */
+  @container tile (max-width:485px){
+    #song-internship .folio-project .tags{gap:7px;margin-top:16px}
+    #song-internship .folio-project .tag{font-size:13px;padding:6px 10px}
+    #song-internship .project-arrow{width:35px;height:35px}
+  }
+  @container tile (max-width:424px){
+    #song-internship .folio-project .tags{gap:6px;position:relative;padding-right:42px;min-height:34px}
+    #song-internship .folio-project .tag{font-size:12px;padding:6px 9px}
+    #song-internship .project-arrow{width:33px;height:33px;position:absolute;inset-block:0;right:0;margin-block:auto}
+  }
+  @container tile (max-width:325px){
+    #song-internship .folio-project .tag{font-size:11.5px;padding:6px 7px}
+    #song-internship .folio-project .tags{gap:5px;padding-right:37px}
+    #song-internship .project-arrow{height:30px;width:30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #song-internship a.folio-project .project-arrow{animation:none!important}
+  }
+  @media (forced-colors:active){
+    #song-internship .copy h4{background:none;color:LinkText}
+    #song-internship .tag,#song-internship .project-arrow{border:1px solid ButtonText}
+  }
+
+  /* Compact sizes for the four internship covers. */
+  #song-internship .folio-set .sheet{min-height:clamp(185px,69cqw,362px);border-radius:clamp(13px,5cqw,18px);padding:clamp(16px,5.8cqw,29px) clamp(15px,5.9cqw,32px)}
+  #song-internship .folio-set .story{gap:var(--sheet-gap);padding-top:4.8cqw}
+  #song-internship .folio-set .takeaway{font-size:clamp(19px,8.35cqw,40px)}
+  #song-internship .folio-set .item-power .takeaway{font-size:clamp(17px,7.7cqw,38px)}
+  #song-internship .folio-set .figure{font-size:clamp(33px,14.15cqw,72px)}
+  #song-internship .folio-set .facts{min-height:14.15cqw}
+  #song-internship .folio-set .caption{font-size:clamp(11px,3.88cqw,18px)}
+  #song-internship .folio-set .fact{gap:3.4cqw}
+  #song-internship .folio-set .copy h4{font-size:clamp(16px,5.4cqw,24px);letter-spacing:-.039em}
+  #song-internship .folio-set .copy p{font-size:clamp(13px,4.23cqw,16px);line-height:1.46}
+  #song-internship .folio-set .tag-line{padding-inline:1px}
+  #song-internship .folio-set .tags{margin-top:14px}
+  #song-internship .folio-set .rubric{font-size:clamp(10.3px,3.24cqw,13px)}
+  #song-internship .folio-set .drawing .round{transform:scaleY(.96)}
+  @container tile (min-width:275px) and (max-width:355px){
+    #song-internship .folio-set .tags{gap:5px;padding-right:35px}
+    #song-internship .folio-set .tag{padding:5px 6px;font-size:clamp(11px,3.43cqw,12px)}
+    #song-internship .folio-set .project-arrow{width:29px;height:29px}
+  }
+  @container tile (max-width:320px){
+    #song-internship .folio-set .mastline{align-items:flex-start}
+    #song-internship .folio-set .rubric{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.3;font-size:11px}
+    #song-internship .folio-set .rubric i{display:none}
+    #song-internship .folio-set .story{padding-top:10px}
+    #song-internship .folio-set .caption{font-size:11.2px}
+    #song-internship .folio-set .tags{gap:5px;padding-right:33px}
+    #song-internship .folio-set .tag{font-size:11px;padding:5px 6px;line-height:1.43}
+    #song-internship .folio-set .project-arrow{width:27px;height:27px}
+    #song-internship .folio-set .copy p{font-size:13px}
+  }
+
+  /* Three visible cards share one track. For narrow containers, More work expands the fourth one. */
+  #song-internship{--ss-gap:min(2.25cqw,20px);padding:6px;margin-top:26px}
+  #song-internship .folio-set{gap:var(--ss-gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+  #song-internship .folio-set .item-dtp .fact{gap:1.65cqw}
+  #song-internship .folio-set .item-dtp .figure{font-size:clamp(31px,13.2cqw,66px)}
+  #song-internship .folio-set .item-dtp .caption{font-size:clamp(13px,5.2cqw,26px)}
+  #song-internship .folio-set .item-dtp .flow-arrow{width:8cqw}
+  #song-internship .rail-bar[hidden]{display:none}
+  #song-internship .ss-window{--ss-narrow:0}
+  #song-internship[data-slider] .ss-window{
+    overflow:hidden;overflow:clip;
+    padding:7px;margin:-7px;touch-action:pan-y pinch-zoom
+  }
+  #song-internship[data-slider] .folio-set{
+    grid-template-columns:repeat(4,calc((100% - 2 * var(--ss-gap)) / 3));
+    transition:transform .46s cubic-bezier(.2,.65,.3,1)
+  }
+  #song-internship.on-last .folio-set{transform:translateX(calc((-100% - var(--ss-gap)) / 3))}
+  #song-internship [inert]{pointer-events:none}
+  #song-internship .rail-bar{
+    display:flex;align-items:center;gap:22px;color:#52647b;padding:6px 2px 0;
+    margin-top:clamp(16px,2.2cqw,26px)
+  }
+  #song-internship .rail-line{position:relative;height:2px;flex:1;border-radius:2px;background:#e2ebf2}
+  #song-internship .rail-line::after{
+    content:"";position:absolute;background:#6a98ca;width:75%;inset:0 auto 0 0;
+    transition:transform .46s cubic-bezier(.2,.65,.3,1);border-radius:2px
+  }
+  #song-internship.on-last .rail-line::after{transform:translateX(33.333333%)}
+  #song-internship .rail-count{font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums;font-weight:500}
+  #song-internship .rail-next{
+    display:inline-flex;justify-content:center;align-items:center;min-height:44px;gap:11px;
+    font-size:14px;line-height:1.3;font-weight:610;color:#143457;cursor:pointer;
+    border:1px solid #cee0f1;border-radius:40px;background:#fff;padding:9px 19px;
+    letter-spacing:-.014em;transition:background .25s,color .25s
+  }
+  #song-internship .rail-next:is(:focus-visible,:hover){background:#eff8ff;color:#006699}
+  #song-internship .rail-next:focus-visible{outline:2px solid #096baa;outline-offset:3px}
+  #song-internship .rail-next svg{flex:none;color:#1171ab}
+  #song-internship.on-last .rail-next{flex-direction:row-reverse}
+  #song-internship.on-last .rail-next svg{transform:rotate(180deg)}
+  @container folioLayout (width < 680px){
+    #song-internship .ss-window{--ss-narrow:1}
+    #song-internship[data-slider] .ss-window{touch-action:auto}
+    #song-internship .folio-set,#song-internship[data-slider] .folio-set{
+      grid-template-columns:minmax(0,1fr);gap:26px;transform:none;transition:none
+    }
+    #song-internship .folio-set .sheet{min-height:clamp(213px,66cqw,344px)}
+    #song-internship .folio-set .tags{margin-top:10px}
+    #song-internship[data-slider]:not(.on-last) .item-dtp{display:none}
+    #song-internship .rail-bar{gap:14px;margin-top:20px}
+    #song-internship.on-last .rail-line::after{transform:none;width:100%}
+    #song-internship .rail-next svg{transform:rotate(90deg)}
+    #song-internship.on-last .rail-next svg{transform:rotate(-90deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #song-internship .rail-line::after{transition:none}
+  }
+  @media print{
+    #song-internship .rail-bar{display:none}
+    #song-internship[data-slider] .ss-window{overflow:visible}
+    #song-internship[data-slider] .folio-set{transform:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+    #song-internship .folio-project{break-inside:avoid}
+    #song-internship[data-slider]:not(.on-last) .item-dtp{display:flex}
+    #song-internship .copy h4{background:none;color:var(--ink)}
+  }
+
+  /* ---------- Projects: three equal number covers ---------- */
+  /* Shared spacing with Internship work. Every project is visible in a fixed grid. */
+  .ss-project-row{
+    --ink:#101828;--ink-2:#344054;--pfizer:#0093d0;
+    color-scheme:light;background:#fff;color:var(--ink);
+    font:400 16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-align:left;-webkit-font-smoothing:antialiased;
+    isolation:isolate;padding:6px;margin-top:26px;container:projectSpace / inline-size;
+  }
+  .ss-project-row *{box-sizing:border-box}
+  .ss-project-row :is(h4,p,span,a,div){font-family:inherit}
+  .ss-project-row .pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:min(2.25cqw,var(--pc-gutter,20px))}
+  .ss-project-row a.folio-project{container:pcTile / inline-size;display:flex;flex-direction:column;position:relative;margin:0;min-width:0;text-decoration:none;color:var(--ink);border-radius:18px}
+  .ss-project-row .sheet{height:clamp(185px,69cqw,362px);position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--pc-edge);border-radius:var(--pc-corner,clamp(13px,5cqw,18px));background:var(--pc-bg)}
+  .ss-project-row .pc-top{display:flex;padding:clamp(13px,5.55cqw,23px) clamp(14px,5.9cqw,24px) 0;align-items:center;justify-content:space-between;gap:6px;color:var(--pc-ink);font-size:clamp(11px,3.39cqw,14px);font-weight:740;line-height:1.35;letter-spacing:.067em;text-transform:uppercase}
+  .ss-project-row .pc-top svg{display:block;flex:none;width:clamp(17px,5.3cqw,23px);height:auto}
+  .ss-project-row .copy{flex:1;padding:clamp(11px,2.95cqw,17px) 2px 0}
+  .ss-project-row .copy h4{padding:0;margin:0;font-size:clamp(16px,5.4cqw,24px);font-weight:712;letter-spacing:-.039em;line-height:1.2;color:var(--ink);text-wrap:balance}
+  .ss-project-row .copy p{padding:0;margin:clamp(5px,1.32cqw,8px) 0 0;font-size:clamp(13px,4.23cqw,16px);font-weight:406;line-height:1.46;letter-spacing:-.012em;text-wrap:pretty}
+  .ss-project-row .tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:14px 1px 0;position:relative;min-height:32px;padding-right:calc(var(--pc-arrow) + 6px);--pc-arrow:clamp(27px,8.9cqw,37px)}
+  .ss-project-row .tag{border:0;font-size:clamp(11px,3.37cqw,14px);font-weight:600;line-height:1.6;letter-spacing:-.019em;border-radius:999px;padding:5px clamp(5px,1.65cqw,11px);background:var(--tag-bg);white-space:nowrap;color:var(--ink);transition:background .3s ease,color .3s ease}
+  .ss-project-row .project-arrow{position:absolute;right:0;inset-block:0;margin-block:auto;border:1px solid var(--cover-line);border-radius:50%;color:var(--accent-deep);background:var(--tag-bg);display:inline-flex;align-items:center;justify-content:center;width:var(--pc-arrow);height:var(--pc-arrow);font-size:17px;line-height:1;transition:background .3s ease,color .3s ease,border-color .3s ease}
+  @container pcTile (min-width:300px) and (max-width:320px){
+    .ss-project-row .ss-pc-contact .tag{padding-inline:3.7px;letter-spacing:-.031em}
+    .ss-project-row .ss-pc-contact .tags{gap:4px}
+  }
+  @container pcTile (max-width:299px){
+    .ss-project-row .tags{margin-top:12px}
+    .ss-project-row .tag{padding:5px 6px;line-height:1.43}
+  }
+  @container projectSpace (width < 680px){
+    .ss-project-row .pc-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+    .ss-project-row .sheet{height:clamp(213px,66cqw,344px)}
+    .ss-project-row .tags{margin-top:10px}
+  }
+  /* Keep the portfolio's title gradient, staggered label colors and arrow animation. */
+  .ss-project-row .copy h4{background-image:linear-gradient(100deg,var(--accent-deep,var(--cover-accent)) 0%,var(--accent-2,var(--cover-accent)) 33%,var(--accent-sheen,#bcdcf2) 42%,var(--ink) 55%,var(--ink) 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.2s ease}
+  .ss-project-row .copy p{color:var(--ink-2);transition:color .35s ease}
+  .ss-project-row a.folio-project .sheet{transition:box-shadow .18s ease,border-color .18s ease}
+  .ss-project-row a.folio-project:hover .sheet{border-color:#bfe0f2;
+      box-shadow:0 22px 44px -26px rgba(0,80,140,.3);}
+  .ss-project-row a.folio-project:focus-visible{outline:2px solid var(--pfizer);outline-offset:4px;border-radius:18px}
+  .ss-project-row a.folio-project:hover .copy h4,
+  .ss-project-row a.folio-project:focus-visible .copy h4{background-position:0% 0}
+  .ss-project-row a.folio-project:hover .copy p,
+  .ss-project-row a.folio-project:focus-visible .copy p{color:var(--ink)}
+  .ss-project-row a.folio-project:hover .tag,
+  .ss-project-row a.folio-project:focus-visible .tag{background:var(--accent-deep,var(--cover-accent));color:#fff}
+  .ss-project-row a.folio-project:hover .tag:nth-child(2),
+  .ss-project-row a.folio-project:focus-visible .tag:nth-child(2){transition-delay:.07s}
+  .ss-project-row a.folio-project:hover .tag:nth-child(3),
+  .ss-project-row a.folio-project:focus-visible .tag:nth-child(3){transition-delay:.14s}
+  .ss-project-row a.folio-project:hover .project-arrow,
+  .ss-project-row a.folio-project:focus-visible .project-arrow{background:var(--accent-deep,var(--cover-accent));border-color:transparent;color:#fff;
+      animation:ss-project-arrow-bounce .55s ease;}
+  @keyframes ss-project-arrow-bounce{
+    0%{transform:translateX(0)}35%{transform:translateX(6px)}
+    55%{transform:translateX(1px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}
+  }
+
+
+  @media (prefers-reduced-motion:reduce){
+    .ss-project-row *{animation:none!important;transition:none!important}
+  }
+  @media (forced-colors:active){
+    .ss-project-row .copy h4{background:none;color:LinkText}
+    .ss-project-row .tag,.ss-project-row .project-arrow{border:1px solid ButtonText}
+  }
+  @media print{.ss-project-row .copy h4{background:none;color:var(--ink)}}
+
+  .ss-project-row svg{display:block;flex:none}
+  .ss-project-row[hidden]{display:none!important}
+  .ss-project-row.ssp-numbers .ss-pc-contact{--pc-ink:#082b6d;--pc-bg:#dfebff;--pc-edge:#cfdef6}
+  .ss-project-row.ssp-numbers .ss-pc-paper{--pc-ink:#fff;--pc-bg:#1643a3;--pc-edge:#1a41a4}
+  .ss-project-row.ssp-numbers .ss-pc-town{--pc-ink:#083f47;--pc-bg:#c9f2ed;--pc-edge:#bdeae3}
+  .ss-project-row.ssp-numbers .sheet{position:relative;color:var(--pc-ink)}
+  .ss-project-row.ssp-numbers .pc-top{position:relative;z-index:1;line-height:1.2;font-size:clamp(12px,4cqw,17px);text-transform:none;letter-spacing:-.015em;font-weight:635}
+  .ss-project-row.ssp-numbers .pc-block{position:absolute;left:5.8%;top:31%;bottom:11%;z-index:1;display:flex;flex-direction:column;justify-content:space-between}
+  .ss-project-row.ssp-numbers .pc-figure{font-weight:745;letter-spacing:-.073em;margin-left:-.038em;line-height:.98;font-size:clamp(54px,23cqw,109px);font-variant-numeric:lining-nums}
+  .ss-project-row.ssp-numbers .pc-topic{font-size:clamp(14px,5.5cqw,26px);letter-spacing:-.033em;font-weight:570;line-height:1.11}
+  .ss-project-row.ssp-numbers .pc-graphic{position:absolute;left:52.2%;width:42%;top:25%;height:69%;display:flex;align-items:center;justify-content:center}
+  .ss-project-row.ssp-numbers .pc-graphic svg{width:100%;height:100%;overflow:visible}
+  .ss-project-row.ssp-numbers .ss-pc-paper .pc-graphic{left:55%;width:41%;top:24%}
+  .ss-project-row.ssp-numbers .ss-pc-town .pc-graphic{width:44%;left:50%}
+  .ss-project-row.ssp-numbers a.folio-project:hover .sheet{border-color:var(--pc-edge)}
+  @container pcTile (min-width:490px){
+   .ss-project-row.ssp-numbers .pc-figure{font-size:98px}
+   .ss-project-row.ssp-numbers .pc-topic{font-size:23px}
+  }
+  /* Review volume */
+  .ss-project-row.ss-review .ss-pc-contact .pc-figure{letter-spacing:-.083em}
+  .ss-project-row.ss-review .ss-percent{font-size:.658em;letter-spacing:-.055em;margin-left:.045em;font-weight:725}
+  .ss-project-row.ss-review .ss-pc-contact .pc-graphic{left:55.2%;width:41.2%;height:68%;top:24.5%}
+  .ss-project-row.ss-review .ss-pc-contact .pc-topic{font-size:clamp(13px,5.5cqw,26px)}
+  @container pcTile (min-width:490px){.ss-project-row.ss-review .ss-pc-contact .pc-topic{font-size:23px}}
+  /* Housing volume */
+  .ss-project-row.ssp-numbers .ss-pc-town .pc-graphic{left:61.3%;width:33.5%;top:24.7%;height:68.8%}
+  .ss-project-row.ssp-numbers .ss-pc-town .pc-figure{white-space:nowrap;font-size:min(20.2cqw,98px);line-height:1.09;letter-spacing:-.077em;margin-left:-.048em}
+  .ss-project-row.ssp-numbers .ss-pc-town .pc-topic{font-size:clamp(13px,5.5cqw,24px)}
+  .ss-project-row.ssp-numbers .ss-pc-town .ss-sign{font-size:.72em;display:inline-block;vertical-align:.106em;margin-right:.044em;font-weight:690;letter-spacing:-.07em}
+  .ss-project-row.ss-sales .ss-pc-town .pc-figure{font-size:min(20.6cqw,98px)}
+  .ss-project-row.ss-sales .ss-pc-town .pc-graphic{width:35%;left:60%}
+  .ss-project-row.ss-sales .ss-pc-town .ss-sign{vertical-align:.31em;letter-spacing:-.045em;margin-left:.045em;font-size:.64em}
+  @container pcTile (max-width:268px){
+    .ss-project-row.ssp-numbers .ss-pc-town .pc-figure{font-size:20.7cqw;line-height:1.17}
+    .ss-project-row.ssp-numbers .ss-pc-town .pc-topic{font-size:clamp(12px,5.53cqw,14px)}
+  }
+  @container pcTile (min-width:490px){.ss-project-row.ssp-numbers .ss-pc-town .pc-topic{font-size:23px}}
+  /* Projects: whole-card hover and focus feedback (cover lifts 3px, corner arrow moves up-right) */
+  #projects .pc-grid > a.folio-project {
+    cursor: pointer;
+  }
+  #projects .pc-grid > a.folio-project:is(:hover, :focus-visible) .sheet {
+    border-color: var(--accent-2, #5ab0e6);
+    box-shadow: 0 12px 26px -13px rgb(20 62 105 / 36%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #projects .pc-grid > a.folio-project .sheet {
+      transition: transform .22s ease-out, border-color .18s ease, box-shadow .2s ease;
+    }
+    #projects .pc-grid > a.folio-project .pc-top > svg {
+      transition: transform .22s ease-out;
+    }
+    #projects .pc-grid > a.folio-project:is(:hover, :focus-visible) .sheet {
+      transform: translateY(-3px);
+    }
+    #projects .pc-grid > a.folio-project:is(:hover, :focus-visible) .pc-top > svg {
+      transform: translate(3px, -3px);
+    }
+  }
+
   @media (max-width:820px){
     .wrap{padding:0 20px}
     .hero{padding:44px 0 0}
@@ -382,274 +753,194 @@
       <article class="card" id="internship-work">
         <h3>Internship work</h3>
         <p class="desc">Tools and research from my internships. Company data is replaced with simulated numbers or left out.</p>
-        <div class="projects">
-
-          <a class="project" href="work/pfizer-daily-sales-report.html" style="--cover-accent:#0000c8;--cover-line:#d9d9f2;--tag-bg:#e9ecfb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
-            <div class="cover">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M300 320 C380 210 440 120 540 40" stroke="#dbeff8" stroke-width="1.4"/>
-                  <path d="M330 320 C405 215 465 128 545 55" stroke="#cde7f6" stroke-width="1.4"/>
-                  <path d="M360 320 C430 220 490 138 550 72" stroke="#bfe0f2" stroke-width="1.6"/>
-                  <path d="M390 320 C455 228 510 150 555 90" stroke="#cde7f6" stroke-width="1.4"/>
-                  <path d="M420 320 C480 236 528 164 560 110" stroke="#dbeff8" stroke-width="1.4"/>
-                  <path d="M270 320 C355 200 420 105 535 22" stroke="#e6f3fb" stroke-width="1.4"/>
-                </svg>
-              </div>
-              <div class="inner">
-                <div class="eyebrow">Pfizer (China) · Business Analyst Intern · May to Aug 2026</div>
-                <div class="ctitle">Daily Sales Report Automation at Pfizer China</div>
-                <p class="csub">An HTML tool that produces the daily sales tracking report for sales leadership <b>in a few minutes, instead of about 2 hours</b> by hand.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">2<small>h</small></div><div class="cap"><b>By hand, every working day.</b> The tool now takes a few minutes.</div></div>
-                  <div class="stat"><div class="num">50<small>h</small></div><div class="cap"><b>Given back each month,</b> by my estimate.</div></div>
-                  <div class="stat"><div class="num">12<small>regions</small></div><div class="cap"><b>In every report,</b> plus 3 sales groups and the whole franchise.</div></div>
+        <div id="song-internship">
+          <div class="ss-window">
+            <div class="folio-set" id="ss-internship-track">
+              <a class="folio-project item-daily" href="work/pfizer-daily-sales-report.html" aria-labelledby="ss-work-daily-title" aria-describedby="ss-work-daily-data ss-work-daily-note" style="--folio-ink:#164bc3;--art:#377de8;--edge:#d4e1f6;--wash:#edf5ff;--cover-accent:#0000c8;--cover-line:#d9d9f2;--tag-bg:#e9ecfb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
+                <div class="sheet" id="ss-work-daily-data">
+                  <div class="drawing" aria-hidden="true"><img alt="" src="images/pfizer-daily-report/card-art.svg"></div>
+                  <div class="mastline">
+                    <div class="rubric"><b>Pfizer China</b><i></i><span>Business Analyst Intern</span></div>
+                    <svg class="goto" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>
+                  </div>
+                  <div class="story">
+                    <div class="takeaway">From two hours<br>to a few minutes</div>
+                    <div class="facts"><div class="fact"><span class="figure">50<small>h</small></span><span class="caption">estimated time saved<br>per month</span></div></div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div>
-              <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
-              <h4>Daily Sales Report Automation at Pfizer China</h4>
-              <p class="pdesc">An HTML tool that produces the daily sales tracking report in a few minutes instead of about 2 hours.</p>
-              <div class="tags">
-                <span class="tag">Automation</span>
-                <span class="tag">Reporting</span>
-                <span class="tag">Pharma</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="project" href="work/dtp-weekly-report.html" style="--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
-            <div class="cover">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M248 320 H294 V284 H340 V248 H386 V212 H432 V176 H478 V140 H524 V104" stroke="#e6f3fb" stroke-width="1.4"/>
-                  <path d="M270 320 H316 V284 H362 V248 H408 V212 H454 V176 H500 V140 H546" stroke="#dbeff8" stroke-width="1.4"/>
-                  <path d="M292 320 H338 V284 H384 V248 H430 V212 H476 V176 H522 V140 H560" stroke="#cde7f6" stroke-width="1.6"/>
-                  <path d="M314 320 H360 V284 H406 V248 H452 V212 H498 V176 H544 V140" stroke="#dbeff8" stroke-width="1.4"/>
-                </svg>
-              </div>
-              <div class="inner">
-                <div class="eyebrow">Pfizer (China) · Business Analyst Intern · May to Aug 2026</div>
-                <div class="ctitle">Lorbrena DTP Weekly Report Automation</div>
-                <p class="csub">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with <b>QA checks before export</b>.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">2<small>workbooks</small></div><div class="cap"><b>Weekly inputs,</b> combined into one report.</div></div>
-                  <div class="stat"><div class="num">1<small>report</small></div><div class="cap"><b>The Lorbrena DTP weekly report,</b> ready to send.</div></div>
-                  <div class="stat"><div class="num">QA</div><div class="cap"><b>Checks before export,</b> so errors surface before the file goes out.</div></div>
+                <div class="copy">
+                  <h4 id="ss-work-daily-title">Daily Sales Report Automation at Pfizer China</h4>
+                  <p id="ss-work-daily-note">I built a browser tool that combines sales data from 12 regions and three sales groups.</p>
                 </div>
-              </div>
-            </div>
-            <div>
-              <div class="meta">Pfizer (China) · Lung Cancer &amp; Rare Disease Business Unit</div>
-              <h4>Lorbrena DTP Weekly Report Automation</h4>
-              <p class="pdesc">A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.</p>
-              <div class="tags">
-                <span class="tag">Automation</span>
-                <span class="tag">Reporting</span>
-                <span class="tag">Pharma</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="project" href="work/schneider-healthcare-research.html" style="--cover-accent:#0b3d2e;--cover-line:#d7e6dd;--tag-bg:#e9f2ec;--accent-deep:#0b3d2e;--accent-2:#1f7a5c;--accent-sheen:#bfe0d2">
-            <div class="cover">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <ellipse cx="560" cy="-60" rx="300" ry="300" stroke="#dcebe2" stroke-width="1.4"/>
-                  <ellipse cx="560" cy="-60" rx="255" ry="300" stroke="#cfe3d8" stroke-width="1.4"/>
-                  <ellipse cx="560" cy="-60" rx="205" ry="300" stroke="#c2dbcd" stroke-width="1.6"/>
-                  <ellipse cx="560" cy="-60" rx="150" ry="300" stroke="#cfe3d8" stroke-width="1.4"/>
-                  <ellipse cx="560" cy="-60" rx="90" ry="300" stroke="#dcebe2" stroke-width="1.4"/>
-                  <path d="M260 40 C360 10 470 10 560 40" stroke="#e4f0e9" stroke-width="1.4"/>
-                  <path d="M250 110 C360 78 475 78 565 110" stroke="#dcebe2" stroke-width="1.4"/>
-                </svg>
-              </div>
-              <div class="inner">
-                <div class="eyebrow">Schneider Electric (China) · Sales Data Analyst Intern · Jan–Apr 2026</div>
-                <div class="ctitle">Powering Medical Labs and Infectious-Disease Hospitals in China</div>
-                <p class="csub">A market and policy read on two building types where <b>a power failure is a clinical event</b>.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">2<small>×</small></div><div class="cap"><b>China’s ICL routine market</b> from 2021 to the 2025 forecast — RMB 22.3bn to 44.5bn.</div></div>
-                  <div class="stat"><div class="num">−20<small>Pa</small></div><div class="cap"><b>Negative pressure</b> infectious-disease wards must hold, around the clock.</div></div>
-                  <div class="stat"><div class="num">24<small>h</small></div><div class="cap"><b>To convert</b> a peacetime ward into a fully enclosed emergency unit.</div></div>
+                <div class="tag-line">
+                  <div class="tags">
+                    <span class="tag">Automation</span>
+                    <span class="tag">Reporting</span>
+                    <span class="tag">Pharma</span>
+                    <span class="project-arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div>
-              <div class="meta">Schneider Electric (China) · Healthcare Business Unit</div>
-              <h4>Powering Medical Labs and Infectious-Disease Hospitals in China</h4>
-              <p class="pdesc">A market and policy read on two building types where a power failure is a clinical event — and where Schneider Electric’s healthcare unit sells the systems that prevent it.</p>
-              <div class="tags">
-                <span class="tag">Market sizing</span>
-                <span class="tag">Policy tracking</span>
-                <span class="tag">Healthcare</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
+              </a>
 
-          <a class="project" href="work/vaccine-market-model.html" style="--cover-accent:#00719f;--cover-line:#dceef7;--tag-bg:#eef7fc;--accent-deep:#005a80;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
-            <div class="cover">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M-20 90 C140 40 300 70 540 -30" stroke="#dbeff8" stroke-width="1.4"/>
-                  <path d="M-20 120 C140 72 300 100 540 4" stroke="#cde7f6" stroke-width="1.4"/>
-                  <path d="M-20 152 C140 106 300 132 540 40" stroke="#bfe0f2" stroke-width="1.6"/>
-                  <path d="M-20 186 C140 142 300 166 540 78" stroke="#cde7f6" stroke-width="1.4"/>
-                  <g fill="#cde7f6">
-                    <circle cx="40" cy="292" r="2.4"/><circle cx="90" cy="292" r="2.4"/><circle cx="140" cy="292" r="2.4"/><circle cx="190" cy="292" r="2.4"/><circle cx="240" cy="292" r="2.4"/><circle cx="290" cy="292" r="2.4"/><circle cx="340" cy="292" r="2.4"/><circle cx="390" cy="292" r="2.4"/><circle cx="440" cy="292" r="2.4"/><circle cx="490" cy="292" r="2.4"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="inner">
-                <div class="eyebrow">BenHealth (Shanghai) · Industry Research Intern · Jun to Aug 2025</div>
-                <div class="ctitle">Self-paid vaccines carry the market</div>
-                <p class="csub">Sizing China’s Vaccine Market: a market-sizing method rebuilt with simulated numbers, as <b>an interactive calculator</b> based on my Excel model.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">14<small>vaccines</small></div><div class="cap"><b>Total doses in 2024</b> counted across the model.</div></div>
-                  <div class="stat"><div class="num">5<small>steps</small></div><div class="cap"><b>From doses to value,</b> each with its own control.</div></div>
-                  <div class="stat"><div class="num">2030</div><div class="cap"><b>Forecast horizon,</b> from a 2024 base year.</div></div>
+              <a class="folio-project item-vaccine" href="work/vaccine-market-model.html" aria-labelledby="ss-work-vaccine-title" aria-describedby="ss-work-vaccine-data ss-work-vaccine-note" style="--folio-ink:#016d91;--art:#0aa4ad;--edge:#cce6eb;--wash:#e6f8fa;--cover-accent:#00719f;--cover-line:#dceef7;--tag-bg:#eef7fc;--accent-deep:#005a80;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
+                <div class="sheet" id="ss-work-vaccine-data">
+                  <div class="drawing" aria-hidden="true"><img alt="" src="images/vaccine-market-model/card-art.svg"></div>
+                  <div class="mastline">
+                    <div class="rubric"><b>BenHealth</b><i></i><span>Industry Research Intern</span></div>
+                    <svg class="goto" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>
+                  </div>
+                  <div class="story">
+                    <div class="takeaway">What drives the<br>2030 forecast?</div>
+                    <div class="facts"><div class="fact"><span class="figure">14</span><span class="caption">vaccines<br>in the model</span></div></div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div>
-              <div class="meta">BenHealth (Shanghai) · Medical Consulting</div>
-              <h4>Sizing China’s Vaccine Market: A Model with Simulated Data</h4>
-              <p class="pdesc">A market-sizing method rebuilt with simulated numbers, as an interactive calculator based on my Excel model.</p>
-              <div class="tags">
-                <span class="tag">Market sizing</span>
-                <span class="tag">Forecasting</span>
-                <span class="tag">Healthcare</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
+                <div class="copy">
+                  <h4 id="ss-work-vaccine-title">Sizing China’s vaccine market</h4>
+                  <p id="ss-work-vaccine-note">My calculator uses simulated data to show how prices and demand affect market value.</p>
+                </div>
+                <div class="tag-line">
+                  <div class="tags">
+                    <span class="tag">Market sizing</span>
+                    <span class="tag">Forecasting</span>
+                    <span class="tag">Healthcare</span>
+                    <span class="project-arrow" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </a>
 
+              <a class="folio-project item-power" href="work/schneider-healthcare-research.html" aria-labelledby="ss-work-power-title" aria-describedby="ss-work-power-data ss-work-power-note" style="--folio-ink:#106047;--art:#2c9671;--edge:#d2e6dc;--wash:#edf8f1;--cover-accent:#0b3d2e;--cover-line:#d7e6dd;--tag-bg:#e9f2ec;--accent-deep:#0b3d2e;--accent-2:#1f7a5c;--accent-sheen:#bfe0d2">
+                <div class="sheet" id="ss-work-power-data">
+                  <div class="drawing" aria-hidden="true"><img alt="" src="images/schneider-healthcare-research/card-art.svg"></div>
+                  <div class="mastline">
+                    <div class="rubric"><b>Schneider Electric</b><i></i><span>Sales Data Analyst Intern</span></div>
+                    <svg class="goto" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>
+                  </div>
+                  <div class="story">
+                    <div class="takeaway">How quickly can a<br>ward be converted?</div>
+                    <div class="facts"><div class="fact"><span class="figure">24<small>h</small></span><span class="caption">to prepare an<br>isolation unit</span></div></div>
+                  </div>
+                </div>
+                <div class="copy">
+                  <h4 id="ss-work-power-title">Power reliability in labs and hospitals</h4>
+                  <p id="ss-work-power-note">I studied how China’s healthcare policies shape demand for backup power.</p>
+                </div>
+                <div class="tag-line">
+                  <div class="tags">
+                    <span class="tag">Market sizing</span>
+                    <span class="tag">Policy tracking</span>
+                    <span class="tag">Healthcare</span>
+                    <span class="project-arrow" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </a>
+
+              <a class="folio-project item-dtp" href="work/dtp-weekly-report.html" aria-labelledby="ss-work-dtp-title" aria-describedby="ss-work-dtp-data ss-work-dtp-note" style="--folio-ink:#0079a9;--art:#129bc8;--edge:#cce5f0;--wash:#eaf8fe;--cover-accent:#0093d0;--cover-line:#cde9f6;--tag-bg:#e6f3fb;--accent-deep:#0000c8;--accent-2:#0093d0;--accent-sheen:#bcdcf2">
+                <div class="sheet" id="ss-work-dtp-data">
+                  <div class="drawing" aria-hidden="true"><img alt="" src="images/dtp-weekly-report/card-art.svg"></div>
+                  <div class="mastline">
+                    <div class="rubric"><b>Pfizer China</b><i></i><span>Business Analyst Intern</span></div>
+                    <svg class="goto" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>
+                  </div>
+                  <div class="story">
+                    <div class="takeaway">Catching errors<br>before export</div>
+                    <div class="facts"><div class="fact"><span class="figure">2</span><span class="caption">files</span><svg class="flow-arrow" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" role="img" aria-label="to"><path d="M2 12h37m-10-10 10 10-10 10"/></svg><span class="figure">1</span><span class="caption">report</span></div></div>
+                  </div>
+                </div>
+                <div class="copy">
+                  <h4 id="ss-work-dtp-title">Lorbrena’s weekly DTP report</h4>
+                  <p id="ss-work-dtp-note">My Windows app generates an Excel workbook and a slide deck with editable charts.</p>
+                </div>
+                <div class="tag-line">
+                  <div class="tags">
+                    <span class="tag">Automation</span>
+                    <span class="tag">Reporting</span>
+                    <span class="tag">Pharma</span>
+                    <span class="project-arrow" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="rail-bar" hidden>
+            <span class="rail-count" aria-live="polite" aria-atomic="true">1–3 of 4</span>
+            <div class="rail-line" aria-hidden="true"></div>
+            <button class="rail-next" type="button" aria-controls="ss-internship-track">
+              <span class="rail-label">More work</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12H21m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
       </article>
 
       <article class="card" id="projects">
         <h3>Projects</h3>
         <p class="desc">Course, team, research and personal projects.</p>
-        <div class="projects">
+        <div class="ss-project-row ssp-numbers ss-review ss-sales">
+          <div class="pc-grid">
+            <a class="folio-project ss-pc-contact" href="work/beckers-executive-contacts.html" style="--cover-accent:#123a7d;--cover-line:#16305f;--tag-bg:#e8eef8;--accent-deep:#123a7d;--accent-2:#5ab0e6;--accent-sheen:#bcdcf2" aria-labelledby="projects-contact-title" aria-describedby="projects-contact-kind projects-contact-fact projects-contact-summary">
+              <div class="sheet">
+                <div class="pc-top"><span id="projects-contact-kind">Team project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
+        <div class="pc-block" id="projects-contact-fact">
+          <div class="pc-figure">74<span class="ss-percent">%</span></div>
+          <div class="pc-topic">Fewer rows for<br>human review</div>
+        </div>
+        <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 136 164" fill="none"><circle cx="28" cy="10" r="5.85" fill="#86b5ff"/><circle cx="44" cy="10" r="5.85" fill="#93bcfb"/><circle cx="60" cy="10" r="5.85" fill="#9bc1fa"/><circle cx="76" cy="10" r="5.85" fill="#a6c6f9"/><circle cx="92" cy="10" r="5.85" fill="#aecdfb"/><circle cx="108" cy="10" r="5.85" fill="#b8d2fb"/><circle cx="12" cy="26" r="5.85" fill="#79a9f9"/><circle cx="28" cy="26" r="5.85" fill="#81adf0"/><circle cx="44" cy="26" r="5.85" fill="#86b5ff"/><circle cx="60" cy="26" r="5.85" fill="#93bcfb"/><circle cx="76" cy="26" r="5.85" fill="#9bc1fa"/><circle cx="92" cy="26" r="5.85" fill="#a6c6f9"/><circle cx="108" cy="26" r="5.85" fill="#aecdfb"/><circle cx="124" cy="26" r="5.85" fill="#b8d2fb"/><circle cx="12" cy="42" r="5.85" fill="#75a6f5"/><circle cx="28" cy="42" r="5.85" fill="#79a9f9"/><circle cx="44" cy="42" r="5.85" fill="#81adf0"/><circle cx="60" cy="42" r="5.85" fill="#86b5ff"/><circle cx="76" cy="42" r="5.85" fill="#93bcfb"/><circle cx="92" cy="42" r="5.85" fill="#9bc1fa"/><circle cx="108" cy="42" r="5.85" fill="#a6c6f9"/><circle cx="124" cy="42" r="5.85" fill="#aecdfb"/><circle cx="12" cy="58" r="5.85" fill="#73a3ee"/><circle cx="28" cy="58" r="5.85" fill="#75a6f5"/><circle cx="44" cy="58" r="5.85" fill="#79a9f9"/><circle cx="60" cy="58" r="5.85" fill="#81adf0"/><circle cx="76" cy="58" r="5.85" fill="#86b5ff"/><circle cx="92" cy="58" r="5.85" fill="#93bcfb"/><circle cx="108" cy="58" r="5.85" fill="#9bc1fa"/><circle cx="124" cy="58" r="5.85" fill="#a6c6f9"/><circle cx="12" cy="74" r="6.95" fill="#2469d9"/><circle cx="28" cy="74" r="5.85" fill="#73a3ee"/><circle cx="44" cy="74" r="5.85" fill="#75a6f5"/><circle cx="60" cy="74" r="5.85" fill="#79a9f9"/><circle cx="76" cy="74" r="5.85" fill="#81adf0"/><circle cx="92" cy="74" r="5.85" fill="#86b5ff"/><circle cx="108" cy="74" r="5.85" fill="#93bcfb"/><circle cx="124" cy="74" r="5.85" fill="#9bc1fa"/><circle cx="12" cy="90" r="6.95" fill="#195ccd"/><circle cx="28" cy="90" r="6.95" fill="#2469d9"/><circle cx="44" cy="90" r="5.85" fill="#73a3ee"/><circle cx="60" cy="90" r="5.85" fill="#75a6f5"/><circle cx="76" cy="90" r="5.85" fill="#79a9f9"/><circle cx="92" cy="90" r="5.85" fill="#81adf0"/><circle cx="108" cy="90" r="5.85" fill="#86b5ff"/><circle cx="124" cy="90" r="5.85" fill="#93bcfb"/><circle cx="12" cy="106" r="6.95" fill="#1352c1"/><circle cx="28" cy="106" r="6.95" fill="#195ccd"/><circle cx="44" cy="106" r="6.95" fill="#2469d9"/><circle cx="60" cy="106" r="5.85" fill="#73a3ee"/><circle cx="76" cy="106" r="5.85" fill="#75a6f5"/><circle cx="92" cy="106" r="5.85" fill="#79a9f9"/><circle cx="108" cy="106" r="5.85" fill="#81adf0"/><circle cx="124" cy="106" r="5.85" fill="#86b5ff"/><circle cx="12" cy="122" r="6.95" fill="#1046ae"/><circle cx="28" cy="122" r="6.95" fill="#1352c1"/><circle cx="44" cy="122" r="6.95" fill="#195ccd"/><circle cx="60" cy="122" r="6.95" fill="#2469d9"/><circle cx="76" cy="122" r="5.85" fill="#73a3ee"/><circle cx="92" cy="122" r="5.85" fill="#75a6f5"/><circle cx="108" cy="122" r="5.85" fill="#79a9f9"/><circle cx="124" cy="122" r="5.85" fill="#81adf0"/><circle cx="12" cy="138" r="6.95" fill="#0e3e9d"/><circle cx="28" cy="138" r="6.95" fill="#1046ae"/><circle cx="44" cy="138" r="6.95" fill="#1352c1"/><circle cx="60" cy="138" r="6.95" fill="#195ccd"/><circle cx="76" cy="138" r="6.95" fill="#2469d9"/><circle cx="92" cy="138" r="5.85" fill="#73a3ee"/><circle cx="108" cy="138" r="5.85" fill="#75a6f5"/><circle cx="124" cy="138" r="5.85" fill="#79a9f9"/><circle cx="28" cy="154" r="6.95" fill="#0e3e9d"/><circle cx="44" cy="154" r="6.95" fill="#1046ae"/><circle cx="60" cy="154" r="6.95" fill="#1352c1"/><circle cx="76" cy="154" r="6.95" fill="#195ccd"/><circle cx="92" cy="154" r="6.95" fill="#2469d9"/><circle cx="108" cy="154" r="5.85" fill="#73a3ee"/></svg></div>
 
-          <a class="project" href="work/beckers-executive-contacts.html" style="--cover-accent:#123a7d;--cover-line:#16305f;--tag-bg:#e8eef8;--accent-deep:#123a7d;--accent-2:#5ab0e6;--accent-sheen:#bcdcf2">
-            <div class="cover dark" aria-hidden="true">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M300 188 L348 188 L366 154 L384 214 L400 188 L436 188 L452 162 L466 206 L480 188 L530 188" stroke="#5ab0e6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-                  <path d="M300 214 L530 214" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/>
-                  <circle cx="452" cy="162" r="4.5" fill="#0a1f44" stroke="#f2b04a" stroke-width="2.4"/>
-                  <path d="M452 162 L452 128" stroke="rgba(242,176,74,.55)" stroke-width="1.2" stroke-dasharray="3 4"/>
-                  <circle cx="452" cy="122" r="3" fill="#f2b04a"/>
-                  <g fill="rgba(255,255,255,.35)">
-                    <circle cx="348" cy="188" r="2.4"/><circle cx="400" cy="188" r="2.4"/><circle cx="480" cy="188" r="2.4"/>
-                  </g>
-                </svg>
               </div>
-              <div class="inner">
-                <div class="eyebrow">Becker’s Healthcare · Team project</div>
-                <div class="ctitle">Keeping Executive Healthcare Contacts Current</div>
-                <p class="csub">An agent workflow that flags executive moves <b>for human review</b> — nothing is written back without approval.</p>
-                <div class="stats two">
-                  <div class="stat"><div class="num">60</div><div class="cap"><b>Contacts checked</b> in the test run.</div></div>
-                  <div class="stat"><div class="num">Weekly</div><div class="cap"><b>Review list,</b> ranked for a human reviewer.</div></div>
-                </div>
+              <div class="copy">
+                <h4 id="projects-contact-title">Tracking healthcare executive moves</h4>
+                <p id="projects-contact-summary">Our team tested an AI agent that flags possible job changes for Becker’s Healthcare.</p>
               </div>
-            </div>
-            <div>
-              <div class="meta">Team project · Becker’s Healthcare</div>
-              <h4>Keeping Executive Healthcare Contacts Current</h4>
-              <p class="pdesc">An agent workflow that checks executive moves and puts flagged changes in front of a human reviewer, tested on 60 contacts.</p>
               <div class="tags">
                 <span class="tag">Agentic workflow</span>
                 <span class="tag">Human review</span>
                 <span class="tag">Healthcare data</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
-            </div>
-          </a>
+            </a>
+            <a class="folio-project ss-pc-paper" href="work/machine-translation-research.html" style="--cover-accent:#17479f;--cover-line:#0d2c63;--tag-bg:#e8eef8;--accent-deep:#17479f;--accent-2:#4a7fc9;--accent-sheen:#a8dcf2" aria-labelledby="projects-paper-title" aria-describedby="projects-paper-kind projects-paper-fact projects-paper-summary">
+              <div class="sheet">
+                <div class="pc-top"><span id="projects-paper-kind">Research project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
+        <div class="pc-block" id="projects-paper-fact">
+          <div class="pc-figure">1st</div>
+          <div class="pc-topic">Author of the<br>research paper</div>
+        </div>
+        <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 128 146" fill="none"><g transform="translate(0,17)"><path fill="#78a3fc" d="M0 0H58V57H0Z"/><path fill="#9de2ff" d="M0 0H58L0 57Z"/><path fill="#dcefff" d="M0 111V86C19 83 29 75 30 57H58C58 89 38 108 0 111Z"/><path d="M0 111V86L30 57H58Z" fill="#b2d6ff"/></g><g transform="translate(68,17)"><path fill="#78a3fc" d="M0 0H58V57H0Z"/><path fill="#9de2ff" d="M0 0H58L0 57Z"/><path fill="#dcefff" d="M0 111V86C19 83 29 75 30 57H58C58 89 38 108 0 111Z"/><path d="M0 111V86L30 57H58Z" fill="#b2d6ff"/></g></svg></div>
 
-          <a class="project" href="work/machine-translation-research.html" style="--cover-accent:#17479f;--cover-line:#0d2c63;--tag-bg:#e8eef8;--accent-deep:#17479f;--accent-2:#4a7fc9;--accent-sheen:#a8dcf2">
-            <div class="cover mt" aria-hidden="true">
-              <div class="pattern">
-                <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <g stroke="#a8dcf2" stroke-width="1.1">
-                    <path d="M392 -20 C452 60 486 140 478 230 C474 282 486 322 506 360" opacity=".28"/>
-                    <path d="M420 -20 C476 58 506 138 498 228 C494 280 506 322 526 360" opacity=".36"/>
-                    <path d="M448 -20 C500 56 526 136 518 226 C514 278 526 322 546 360" opacity=".45"/>
-                    <path d="M364 -20 C428 62 466 142 458 232 C454 284 466 324 486 360" opacity=".2"/>
-                    <path d="M336 -20 C404 64 446 144 438 234 C434 286 446 326 466 360" opacity=".13"/>
-                    <path d="M476 -20 C524 54 546 134 538 224 C534 276 546 322 566 360" opacity=".55"/>
-                  </g>
-                </svg>
               </div>
-              <div class="inner">
-                <div class="mt-top">
-                  <div class="mt-school">Shanghai Lixin University of Accounting and Finance<span>School of Foreign Languages</span></div>
-                  <div class="mt-pill">Project No. S202411047023</div>
-                </div>
-                <div class="mt-eyebrow">2024 National-Level Project · College Students’ Innovation and Entrepreneurship Training Program</div>
-                <div class="mt-title">An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts</div>
-                <div class="mt-cn">金融文本中译英机器翻译译后编辑探析</div>
+              <div class="copy">
+                <h4 id="projects-paper-title">Machine translation of financial texts</h4>
+                <p id="projects-paper-summary">I led a study of how editors revise machine-generated English translations.</p>
               </div>
-            </div>
-            <div>
-              <div class="meta">Research project · Team lead</div>
-              <h4>Machine Translation of Financial Texts</h4>
-              <p class="pdesc">A national-level student research project and paper on machine translation for financial texts, which I led.</p>
               <div class="tags">
                 <span class="tag">Machine translation</span>
                 <span class="tag">Financial texts</span>
                 <span class="tag">Paper</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
-            </div>
-          </a>
+            </a>
+            <a class="folio-project ss-pc-town" href="work/college-town-home-sales.html" style="--cover-accent:#0b7396;--cover-line:#d3e7ee;--tag-bg:#e7f3f7;--accent-deep:#0b7396;--accent-2:#1d97ba;--accent-sheen:#b9dde6" aria-labelledby="projects-town-title" aria-describedby="projects-town-kind projects-town-fact projects-town-summary">
+              <div class="sheet">
+                <div class="pc-top"><span id="projects-town-kind">Course project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
+        <div class="pc-block" id="projects-town-fact">
+          <div class="pc-figure">35K<span class="ss-sign">+</span></div>
+          <div class="pc-topic">Home sales<br>analyzed</div>
+        </div>
+        <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 128 132" fill="none" aria-hidden="true"><g transform="translate(3 2)"><path d="M0 16L18 0L36 16V37H0Z" fill="#70d3c7"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(46 2)"><path d="M0 16L18 0L36 16V37H0Z" fill="#44c4b6"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(89 2)"><path d="M0 16L18 0L36 16V37H0Z" fill="#33af9e"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(3 47)"><path d="M0 16L18 0L36 16V37H0Z" fill="#198e87"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(46 47)"><path d="M0 16L18 0L36 16V37H0Z" fill="#14ab9e"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(89 47)"><path d="M0 16L18 0L36 16V37H0Z" fill="#15988d"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(3 92)"><path d="M0 16L18 0L36 16V37H0Z" fill="#0e6966"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(46 92)"><path d="M0 16L18 0L36 16V37H0Z" fill="#067a72"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g><g transform="translate(89 92)"><path d="M0 16L18 0L36 16V37H0Z" fill="#108a82"/><path d="M18 0L36 16V37H18Z" fill="#033e47" opacity=".28"/></g></svg></div>
 
-          <a class="project" href="work/college-town-home-sales.html" style="--cover-accent:#0b7396;--cover-line:#d3e7ee;--tag-bg:#e7f3f7;--accent-deep:#0b7396;--accent-2:#1d97ba;--accent-sheen:#b9dde6">
-            <div class="cover" aria-hidden="true">
-              <div class="pattern">
-                <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <g transform="translate(0,-30)"><g fill="#a8d2de">
-                    <circle cx="300" cy="238" r="3"/><circle cx="326" cy="222" r="2.4"/><circle cx="348" cy="232" r="3.4"/>
-                    <circle cx="366" cy="206" r="2.4"/><circle cx="388" cy="214" r="3"/><circle cx="402" cy="192" r="2.4"/>
-                    <circle cx="420" cy="200" r="3.4"/><circle cx="438" cy="176" r="2.4"/><circle cx="456" cy="184" r="3"/>
-                    <circle cx="472" cy="158" r="2.4"/><circle cx="488" cy="166" r="3"/><circle cx="500" cy="142" r="2.4"/>
-                    <circle cx="336" cy="252" r="2.2"/><circle cx="382" cy="240" r="2.2"/><circle cx="428" cy="226" r="2.2"/>
-                    <circle cx="466" cy="208" r="2.2"/><circle cx="356" cy="196" r="2"/><circle cx="446" cy="152" r="2"/>
-                  </g>
-                  <path d="M286 262 C360 232 430 186 512 118" stroke="#1d97ba" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M286 282 C368 254 440 212 516 150" stroke="#b9dde6" stroke-width="1.4"/></g>
-                </svg>
               </div>
-              <div class="inner">
-                <div class="eyebrow">Course project · Data report website</div>
-                <div class="ctitle">College-Town Home Sales</div>
-                <p class="csub">Ten questions on home sales around university campuses, answered <b>with the data</b>.</p>
-                <div class="stats">
-                  <div class="stat"><div class="num">35,442</div><div class="cap"><b>Home sales</b> in the dataset.</div></div>
-                  <div class="stat"><div class="num">18</div><div class="cap"><b>College towns</b> covered.</div></div>
-                  <div class="stat"><div class="num">11</div><div class="cap"><b>Campuses</b> in the comparison.</div></div>
-                </div>
+              <div class="copy">
+                <h4 id="projects-town-title">College-town home sales</h4>
+                <p id="projects-town-summary">My interactive report compares home prices and distances to 11 campuses.</p>
               </div>
-            </div>
-            <div>
-              <div class="meta">Course project</div>
-              <h4>College-Town Home Sales: A Data Report Website</h4>
-              <p class="pdesc">A data report website built around ten questions on 35,442 home sales across 18 college towns and 11 campuses.</p>
               <div class="tags">
                 <span class="tag">Data report</span>
                 <span class="tag">Housing</span>
                 <span class="tag">Web</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
-            </div>
-          </a>
-
+            </a>
+          </div>
         </div>
       </article>
 
@@ -785,6 +1076,54 @@
     { r: 2, s: 0.62, col: '#22a9a4', big: 1 }
   ];
 
+  /* Expanded desktop composition. These arrays belong to this flow instance.
+     Keep the baseline objects so a breakpoint change is reversible. */
+  var originalRibbons = RIBBONS, originalNodes = NODES;
+  var heroPreset = host.matches('header .waves') ? {
+    ribbons: [
+      /* Lower blue sweep. */
+      { c: [[-.08,.615],[0,.740],[.08,.761],[.16,.736],[.24,.688],[.32,.642],[.40,.629],[.48,.672],[.56,.756],[.64,.782],[.72,.712],[.80,.526],[.88,.314],[.96,.195],[1.04,.284]],
+        w: [.290,.060,.055,.045,.050,.122,.101,.230],
+        tw: [.35,1.40,2.95,4.60,6.25,7.68,9.30,10.83,12.23],
+        n: 46, a: .54, g: ['#65afff','#65aaff','#297ff3','#1b6be8','#5497ff'] },
+      /* Violet return. */
+      { c: [[-.08,.851],[0,.845],[.08,.844],[.16,.846],[.24,.850],[.32,.835],[.40,.790],[.48,.700],[.56,.545],[.64,.426],[.72,.436],[.80,.499],[.88,.504],[.96,.389],[1.04,.151]],
+        w: [.139,.083,.071,.049,.047,.052,.06,.155],
+        tw: [1.85,.92,-.23,-1.52,-2.91,-4.64,-6.11,-7.87,-9.25],
+        n: 36, a: .23, g: ['#8daadf','#71adf6','#738aff','#437bf5','#5b93ef'] },
+      /* Teal crest. */
+      { c: [[-.08,.344],[0,.318],[.08,.372],[.16,.480],[.24,.620],[.32,.747],[.40,.827],[.48,.810],[.56,.657],[.64,.448],[.72,.354],[.80,.419],[.88,.583],[.96,.698],[1.04,.697]],
+        w: [.285,.092,.023,.044,.127,.148,.112,.145],
+        tw: [.10,.84,1.56,1.14,.33,-.60,-1.16,-2.60],
+        n: 34, a: .49, g: ['#36babb','#4cbbea','#268ee0','#20a7b7','#51c5c6'] },
+      /* High, pale arc across the left margin. */
+      { c: [[-.08,.45],[0,.313],[.08,.204],[.16,.133],[.24,.106],[.32,.119],[.40,.169],[.48,.242],[.56,.317],[.64,.38],[.72,.414],[.80,.412],[.88,.370],[.96,.288],[1.04,.18]],
+        w: [.283,.114,.043,.036,.085,.080,.169],
+        tw: [-.17,.46,1.06,1.56,2.86,4.01,5.23,6.14],
+        n: 20, a: .36, g: ['#74bfea','#6fb8ea','#5bbdee','#58a1e7','#79adfb'] }
+    ],
+    nodes: [
+      {r:0,s:.556,col:'#6397e8',big:0},
+      {r:0,s:.749,col:'#246fe5',big:1},
+      {r:0,s:.889,col:'#246fe5',big:1},
+      {r:1,s:.680,col:'#456ee5',big:0},
+      {r:2,s:.615,col:'#24aaab',big:0},
+      {r:2,s:.737,col:'#2775e5',big:0},
+      {r:2,s:.793,col:'#20aaa8',big:1}
+    ]
+  } : null;
+
+  /* Sample smoothly varying width and twist at the existing desktop stations.
+     Reuse the original spline helper once, outside the animation loop. */
+  if (heroPreset) heroPreset.ribbons.forEach(function (ribbon) {
+    ['w', 'tw'].forEach(function (key) {
+      var knots = ribbon[key].map(function (value, i) { return [i, value]; });
+      var samples = [];
+      for (var j = 0; j <= 44; j++) samples.push(cr(knots, j / 44)[1]);
+      ribbon[key] = samples;
+    });
+  });
+
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var W = 0, H = 0, U = 0, Wv = 0, ox = 0, Hd = 0, oy = 0, mobile = false;
   var lines = [];       // {path, ribbon, t, k}
@@ -832,9 +1171,12 @@
     var r = host.getBoundingClientRect();
     W = Math.max(320, Math.round(r.width)); H = Math.max(120, Math.round(r.height));
     mobile = W < 700;
+    var wide = !!heroPreset && W >= 960;
+    RIBBONS = wide ? heroPreset.ribbons : originalRibbons;
+    NODES = wide ? heroPreset.nodes : originalNodes;
     Hd = refEl ? Math.max(H, Math.round(refEl.getBoundingClientRect().height)) : H;
     oy = (Hd - H) / 2;
-    Wv = Math.max(W, Hd * 2.0); ox = W - Wv;
+    Wv = wide ? W : Math.max(W, Hd * 2.0); ox = W - Wv;
     U = Math.min(Hd * 0.95, Wv * 0.42);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -843,29 +1185,33 @@
     var defs = el('defs', {}, svg);
     /* fade: light on the left, full on the right, eased behind the text */
     var lr = el('linearGradient', { id: P + 'lr', x1: 0, y1: 0, x2: W, y2: 0, gradientUnits: 'userSpaceOnUse' }, defs);
-    [[0, mobile ? 0.45 : 0.10], [mobile ? 0.5 : 0.34, mobile ? 0.75 : 0.42], [mobile ? 1 : 0.66, 1], [1, 1]].forEach(function (s) {
+    var fade = wide
+      ? [[0,1],[.08,.78],[.21,.56],[.36,.4],[.48,.62],[.61,.95],[.69,1],[1,1]]
+      : [[0, mobile ? 0.45 : 0.10], [mobile ? 0.5 : 0.34, mobile ? 0.75 : 0.42], [mobile ? 1 : 0.66, 1], [1, 1]];
+    fade.forEach(function (s) {
       el('stop', { offset: s[0], 'stop-color': '#fff', 'stop-opacity': s[1] }, lr);
     });
     var veil = el('radialGradient', { id: P + 'veil', cx: 0.5, cy: 0.5, r: 0.5 }, defs);
-    el('stop', { offset: 0, 'stop-color': '#000', 'stop-opacity': 0.58 }, veil);
-    el('stop', { offset: 0.62, 'stop-color': '#000', 'stop-opacity': 0.5 }, veil);
+    el('stop', { offset: 0, 'stop-color': '#000', 'stop-opacity': wide ? .93 : 0.58 }, veil);
+    el('stop', { offset: 0.62, 'stop-color': '#000', 'stop-opacity': wide ? .81 : 0.5 }, veil);
     el('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': 0 }, veil);
     var mask = el('mask', { id: P + 'mask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
     el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#' + P + 'lr)' }, mask);
     var hr0 = host.getBoundingClientRect();
-    document.querySelectorAll(textSel).forEach(function (e) {
+    var veilTargets = wide ? textSel + ', nav .brand, nav .nav-links' : textSel;
+    document.querySelectorAll(veilTargets).forEach(function (e) {
       var rg = document.createRange(); rg.selectNodeContents(e);
       var rs = Array.prototype.slice.call(rg.getClientRects()); if (!rs.length) return;
       var l = Math.min.apply(null, rs.map(function (c) { return c.left; })) - hr0.left, t = Math.min.apply(null, rs.map(function (c) { return c.top; })) - hr0.top;
       var r2 = Math.max.apply(null, rs.map(function (c) { return c.right; })) - hr0.left, b2 = Math.max.apply(null, rs.map(function (c) { return c.bottom; })) - hr0.top;
-      var px = 70, py = 34, ecx = (l + r2) / 2;
+      var px = wide ? 128 : 70, py = wide ? 56 : 34, ecx = (l + r2) / 2;
       if (flip) ecx = W - ecx;
       el('ellipse', { cx: ecx, cy: (t + b2) / 2, rx: (r2 - l) / 2 + px, ry: (b2 - t) / 2 + py, fill: 'url(#' + P + 'veil)' }, mask);
     });
     /* a faint airy wash behind the right side */
     var wash = el('radialGradient', { id: P + 'wash', cx: 0.78, cy: 0.48, r: 0.5 }, defs);
-    el('stop', { offset: 0, 'stop-color': '#e9f2ff', 'stop-opacity': 0.9 }, wash);
-    el('stop', { offset: 0.6, 'stop-color': '#eef8fb', 'stop-opacity': 0.45 }, wash);
+    el('stop', { offset: 0, 'stop-color': wide ? '#d7efff' : '#e9f2ff', 'stop-opacity': 0.9 }, wash);
+    el('stop', { offset: 0.6, 'stop-color': wide ? '#e3f5fc' : '#eef8fb', 'stop-opacity': 0.45 }, wash);
     el('stop', { offset: 1, 'stop-color': '#ffffff', 'stop-opacity': 0 }, wash);
     el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#' + P + 'wash)' }, svg);
     /* dot grid on the right, very light */
@@ -890,7 +1236,7 @@
         t = (t < 0 ? -1 : 1) * Math.pow(Math.abs(t), 0.85);
         var edge = Math.abs(t);
         var path = el('path', {
-          'stroke-width': (i % 7 === 0 ? 0.95 : 0.6),
+          'stroke-width': wide ? (i % 7 === 0 ? 1.12 : .86) : (i % 7 === 0 ? 0.95 : 0.6),
           'stroke-opacity': (R.a * (0.55 + 0.45 * edge) * (mobile ? 0.8 : 1)).toFixed(3)
         }, rg);
         lines.push({ el: path, R: R, t: t, k: i / (n - 1) });
@@ -919,8 +1265,8 @@
       var gN = el('g', { class: 'flow-node' + (N.big ? ' big' : '') }, ng);
       if (drop > 12) el('line', { x1: f.x, y1: f.y + 9, x2: f.x, y2: f.y + drop, stroke: N.col, 'stroke-opacity': 0.35, 'stroke-width': 1, 'stroke-dasharray': '2 4' }, gN);
       el('circle', { class: 'halo', cx: f.x, cy: f.y, r: N.big ? 15 : 11, fill: N.col, 'fill-opacity': 0.13 }, gN);
-      el('circle', { cx: f.x, cy: f.y, r: N.big ? 6.5 : 5, fill: '#fff', stroke: N.col, 'stroke-opacity': 0.55, 'stroke-width': 1.4 }, gN);
-      el('circle', { cx: f.x, cy: f.y, r: N.big ? 3.6 : 2.8, fill: N.col }, gN);
+      el('circle', { cx: f.x, cy: f.y, r: N.big ? 6.5 : 5, fill: '#fff', stroke: wide ? '#fff' : N.col, 'stroke-opacity': wide ? 1 : 0.55, 'stroke-width': 1.4 }, gN);
+      el('circle', { cx: f.x, cy: f.y, r: wide ? (N.big ? 5.7 : 4.25) : (N.big ? 3.6 : 2.8), fill: N.col }, gN);
     });
     draw(0);
   }
@@ -966,6 +1312,93 @@
   if (head) flow(head, 'fh-', 'header .pill, header h1, header .conclusion, header .lede', 'nav', false);
   var foot = document.querySelector('footer .foot-lines');
   if (foot) flow(foot, 'ff-', 'footer .email, footer .small', null, true, head);
+})();
+</script>
+<script>
+/* Internship work: More work / Previous work slider */
+/* This section works as an ordinary four-link grid without JavaScript. */
+(() => {
+  const section = document.getElementById('song-internship');
+  if (!section || section.hasAttribute('data-slider') ||
+      !window.ResizeObserver || !CSS.supports('container-type: inline-size')) return;
+
+  const viewport = section.querySelector('.ss-window');
+  const bar = section.querySelector('.rail-bar');
+  const button = bar.querySelector('button');
+  const label = button.querySelector('.rail-label');
+  const count = bar.querySelector('.rail-count');
+  const cards = viewport.querySelectorAll('a.folio-project');
+  if (cards.length !== 4) return;
+
+  const daily = cards[0], dtp = cards[3];
+  let atEnd = false;
+  let small;
+
+  function setAvailable(item, available) {
+    if (!available && item.contains(document.activeElement)) {
+      button.focus({preventScroll:true});
+    }
+    item.toggleAttribute('inert', !available);
+    if (available) {
+      item.removeAttribute('aria-hidden');
+      item.removeAttribute('tabindex');
+    } else {
+      item.setAttribute('aria-hidden','true');
+      item.setAttribute('tabindex','-1');
+    }
+  }
+
+  function render() {
+    section.classList.toggle('on-last', atEnd);
+    setAvailable(daily, small || !atEnd);
+    setAvailable(dtp, atEnd);
+    count.textContent = small ? (atEnd ? '4 of 4' : '3 of 4')
+                              : (atEnd ? '2–4 of 4' : '1–3 of 4');
+    label.textContent = atEnd ? (small ? 'Show less' : 'Previous work') : 'More work';
+    button.setAttribute('aria-label', atEnd
+      ? (small ? 'Show less, hide the DTP report' : 'Previous work, show the daily sales report')
+      : 'More work, show the weekly DTP report');
+    if (small) button.setAttribute('aria-expanded',String(atEnd));
+    else button.removeAttribute('aria-expanded');
+  }
+
+  function updateLayout() {
+    const narrow = getComputedStyle(viewport).getPropertyValue('--ss-narrow').trim() === '1';
+    if (small === narrow) return;
+    small = narrow;
+    render();
+  }
+
+  button.addEventListener('click', event => {
+    atEnd = !atEnd;
+    render();
+    // Give keyboard users immediate access to the newly visible project.
+    if (event.detail === 0 && (atEnd || !small)) {
+      (atEnd ? dtp : daily).focus({preventScroll:true});
+    }
+  });
+
+  let start = null;
+  viewport.addEventListener('touchstart', event => {
+    start = !small && event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  viewport.addEventListener('touchcancel', () => { start = null; }, {passive:true});
+  viewport.addEventListener('touchend', event => {
+    if (!start || small || !event.changedTouches.length) return;
+    const end = event.changedTouches[0];
+    const dx = start.clientX - end.clientX;
+    const dy = start.clientY - end.clientY;
+    start = null;
+    if (Math.abs(dx) < Math.max(40,1.5*Math.abs(dy))) return;
+    if (event.cancelable) event.preventDefault();
+    atEnd = dx > 0;
+    render();
+  }, {passive:false});
+
+  section.setAttribute('data-slider','');
+  bar.hidden = false;
+  updateLayout();
+  new ResizeObserver(updateLayout).observe(section);
 })();
 </script>
 </body>
