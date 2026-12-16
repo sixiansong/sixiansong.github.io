@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-layout="home" lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,9 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <title>Sixian Song — Portfolio</title>
 <meta name="description" content="Sixian Song — Master of Business Analytics student at UIUC, interested in analytics, strategy and business decision-support roles in healthcare and pharmaceuticals." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet" />
+
+
+
 <style>
   :root{
     --ink:#101828;
@@ -501,6 +501,8 @@
     transition:transform .46s cubic-bezier(.2,.65,.3,1)
   }
   #song-internship.on-last .folio-set{transform:translateX(calc((-100% - var(--ss-gap)) / 3))}
+  :is(#song-internship,#song-projects).is-dragging :is(.folio-set,.pc-grid){transition:none!important}
+  :is(#song-internship,#song-projects).is-dragging,:is(#song-internship,#song-projects).is-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
   #song-internship [inert]{pointer-events:none}
   #song-internship .rail-bar{
     display:flex;align-items:center;gap:22px;color:#52647b;padding:6px 2px 0;
@@ -696,7 +698,7 @@
     #song-projects .ss-window{--ss-narrow:1}
     #song-projects[data-slider] .ss-window{touch-action:auto}
     #song-projects .pc-grid,#song-projects[data-slider] .pc-grid{grid-template-columns:minmax(0,1fr);gap:26px;transform:none;transition:none}
-    #song-projects[data-slider]:not(.on-last) .ss-pc-heart{display:none}
+    #song-projects[data-slider]:not(.on-last) .ss-pc-town{display:none}
     #song-projects .rail-bar{gap:14px;margin-top:20px}
     #song-projects.on-last .rail-line::after{transform:none;width:100%}
     #song-projects .rail-next svg{transform:rotate(90deg)}
@@ -709,7 +711,7 @@
     #song-projects .rail-bar{display:none}
     #song-projects[data-slider] .ss-window{overflow:visible}
     #song-projects[data-slider] .pc-grid{transform:none;grid-template-columns:repeat(2,minmax(0,1fr))}
-    #song-projects[data-slider]:not(.on-last) .ss-pc-heart{display:flex}
+    #song-projects[data-slider]:not(.on-last) .ss-pc-town{display:flex}
   }
   /* iRhythm cover: the deck's navy and orange on a light apricot sheet */
   .ss-project-row.ssp-numbers .ss-pc-heart{--pc-ink:#1d2f6f;--pc-bg:#fdefe6;--pc-edge:#f5dccb}
@@ -846,6 +848,8 @@
     #projects .ss-pc-contact .tag {padding-inline:4px}
   }
 </style>
+<link rel="stylesheet" href="css/font.css?v=58">
+<link rel="stylesheet" href="css/hierarchy.css?v=58">
 </head>
 <body>
 
@@ -908,7 +912,7 @@
                 </div>
                 <div class="copy">
                   <h4 id="ss-work-daily-title">Automating daily sales reports</h4>
-                  <p id="ss-work-daily-note">I built a browser tool that combines sales data from 12 regions and three sales groups.</p>
+                  <p id="ss-work-daily-note">I built a browser tool that combines sales data from <strong class="signal">12 regions</strong> and three sales groups.</p>
                 </div>
                 <div class="tag-line">
                   <div class="tags">
@@ -934,7 +938,7 @@
                 </div>
                 <div class="copy">
                   <h4 id="ss-work-vaccine-title">Sizing China’s vaccine market</h4>
-                  <p id="ss-work-vaccine-note">I helped collect vaccine dose data and used it to estimate market size.</p>
+                  <p id="ss-work-vaccine-note">I helped collect <strong class="signal">vaccine dose data</strong> and used it to estimate market size.</p>
                 </div>
                 <div class="tag-line">
                   <div class="tags">
@@ -960,7 +964,7 @@
                 </div>
                 <div class="copy">
                   <h4 id="ss-work-power-title">Power reliability in labs and hospitals</h4>
-                  <p id="ss-work-power-note">I studied how China’s healthcare policies shape demand for backup power.</p>
+                  <p id="ss-work-power-note">I studied how China’s healthcare policies shape <strong class="signal">demand for backup power</strong>.</p>
                 </div>
                 <div class="tag-line">
                   <div class="tags">
@@ -986,7 +990,7 @@
                 </div>
                 <div class="copy">
                   <h4 id="ss-work-dtp-title">Lorbrena’s weekly DTP report</h4>
-                  <p id="ss-work-dtp-note">My Windows app generates an Excel workbook and a slide deck with editable charts.</p>
+                  <p id="ss-work-dtp-note">My Windows app generates an Excel workbook and a slide deck with <strong class="signal">editable charts</strong>.</p>
                 </div>
                 <div class="tag-line">
                   <div class="tags">
@@ -1027,7 +1031,7 @@
               </div>
               <div class="copy">
                 <h4 id="projects-contact-title">Tracking healthcare executive moves</h4>
-                <p id="projects-contact-summary">I co-wrote Snowflake SQL queries and tested evidence rules for an AI-assisted review workflow.</p>
+                <p id="projects-contact-summary">I co-wrote <strong class="signal">Snowflake SQL</strong> queries and tested evidence rules for an AI-assisted review workflow.</p>
               </div>
               <div class="tags">
                 <span class="tag">Agentic workflow</span>
@@ -1048,12 +1052,32 @@
               </div>
               <div class="copy">
                 <h4 id="projects-paper-title">Machine translation of financial texts</h4>
-                <p id="projects-paper-summary">I led a study of how editors revise machine-generated English translations.</p>
+                <p id="projects-paper-summary">I <strong class="signal">led a study</strong> of how editors revise machine-generated English translations.</p>
               </div>
               <div class="tags">
                 <span class="tag">Machine translation</span>
                 <span class="tag">Financial texts</span>
                 <span class="tag">Paper</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="folio-project ss-pc-heart" href="work/irhythm-ai-governance.html" style="--cover-accent:#22358f;--cover-line:#f0d4c2;--tag-bg:#fbeadf;--accent-deep:#22358f;--accent-2:#e2702f;--accent-sheen:#f7c9a6" aria-labelledby="projects-heart-title" aria-describedby="projects-heart-kind projects-heart-fact projects-heart-summary">
+              <div class="sheet">
+                <div class="pc-top"><span id="projects-heart-kind">Course project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
+        <div class="pc-block" id="projects-heart-fact"><span class="author-label">The stock fell 13 percent in three trading days after the FDA warning letter</span>
+          <div class="pc-figure" aria-hidden="true">&minus;13<span class="ss-percent">%</span></div>
+          <div class="pc-topic" aria-hidden="true">Stock drop after<br>the FDA letter</div>
+        </div>
+        <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 138 150" fill="none"><path d="M0 22H138M0 76H138M0 130H138" stroke="#f1cdb6" stroke-width="1.3"/><path d="M101 2V148" stroke="#22358f" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/><polyline points="6,76 19,69 32,65 45,66 58,65 70,71 82,74 94,66 101,63 111,60 121,54 131,52" stroke="#ec7a3a" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="76" r="3.3" fill="#ec7a3a"/><circle cx="19" cy="69" r="3.3" fill="#ec7a3a"/><circle cx="32" cy="65" r="3.3" fill="#ec7a3a"/><circle cx="45" cy="66" r="3.3" fill="#ec7a3a"/><circle cx="58" cy="65" r="3.3" fill="#ec7a3a"/><circle cx="70" cy="71" r="3.3" fill="#ec7a3a"/><circle cx="82" cy="74" r="3.3" fill="#ec7a3a"/><circle cx="94" cy="66" r="3.3" fill="#ec7a3a"/><circle cx="101" cy="63" r="3.3" fill="#ec7a3a"/><circle cx="111" cy="60" r="3.3" fill="#ec7a3a"/><circle cx="121" cy="54" r="3.3" fill="#ec7a3a"/><circle cx="131" cy="52" r="3.3" fill="#ec7a3a"/><polyline points="6,45 19,40 32,15 45,24 58,12 70,37 82,52 94,68 101,60 111,102 121,128 131,142" stroke="#22358f" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="45" r="3.3" fill="#22358f"/><circle cx="19" cy="40" r="3.3" fill="#22358f"/><circle cx="32" cy="15" r="3.3" fill="#22358f"/><circle cx="45" cy="24" r="3.3" fill="#22358f"/><circle cx="58" cy="12" r="3.3" fill="#22358f"/><circle cx="70" cy="37" r="3.3" fill="#22358f"/><circle cx="82" cy="52" r="3.3" fill="#22358f"/><circle cx="94" cy="68" r="3.3" fill="#22358f"/><circle cx="101" cy="60" r="3.3" fill="#22358f"/><circle cx="111" cy="102" r="3.3" fill="#22358f"/><circle cx="121" cy="128" r="3.3" fill="#22358f"/><circle cx="131" cy="142" r="3.3" fill="#22358f"/><circle cx="131" cy="142" r="6.2" fill="#22358f"/><circle cx="131" cy="142" r="10.5" fill="#22358f" opacity=".16"/></svg></div>
+              </div>
+              <div class="copy">
+                <h4 id="projects-heart-title">AI governance at iRhythm</h4>
+                <p id="projects-heart-summary">Our team studied how FDA scrutiny showed in iRhythm&rsquo;s <strong class="signal">stock and AI disclosures</strong>.</p>
+              </div>
+              <div class="tags">
+                <span class="tag">Event study</span>
+                <span class="tag">SEC filings</span>
+                <span class="tag">Wolfram</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </a>
@@ -1069,32 +1093,12 @@
               </div>
               <div class="copy">
                 <h4 id="projects-town-title">College-town home sales</h4>
-                <p id="projects-town-summary">My interactive report compares home prices and distances to 11 campuses.</p>
+                <p id="projects-town-summary">My interactive report compares home prices and distances to <strong class="signal">11 campuses</strong>.</p>
               </div>
               <div class="tags">
                 <span class="tag">Data report</span>
                 <span class="tag">Housing</span>
                 <span class="tag">Web</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </a>
-            <a class="folio-project ss-pc-heart" href="work/irhythm-ai-governance.html" style="--cover-accent:#22358f;--cover-line:#f0d4c2;--tag-bg:#fbeadf;--accent-deep:#22358f;--accent-2:#e2702f;--accent-sheen:#f7c9a6" aria-labelledby="projects-heart-title" aria-describedby="projects-heart-kind projects-heart-fact projects-heart-summary">
-              <div class="sheet">
-                <div class="pc-top"><span id="projects-heart-kind">Course project</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M6 6H18V18"/></svg></div>
-        <div class="pc-block" id="projects-heart-fact"><span class="author-label">The stock fell 13 percent in three trading days after the FDA warning letter</span>
-          <div class="pc-figure" aria-hidden="true">&minus;13<span class="ss-percent">%</span></div>
-          <div class="pc-topic" aria-hidden="true">Stock drop after<br>the FDA letter</div>
-        </div>
-        <div class="pc-graphic" aria-hidden="true"><svg viewBox="0 0 138 150" fill="none"><path d="M0 22H138M0 76H138M0 130H138" stroke="#f1cdb6" stroke-width="1.3"/><path d="M101 2V148" stroke="#22358f" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/><polyline points="6,76 19,69 32,65 45,66 58,65 70,71 82,74 94,66 101,63 111,60 121,54 131,52" stroke="#ec7a3a" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="76" r="3.3" fill="#ec7a3a"/><circle cx="19" cy="69" r="3.3" fill="#ec7a3a"/><circle cx="32" cy="65" r="3.3" fill="#ec7a3a"/><circle cx="45" cy="66" r="3.3" fill="#ec7a3a"/><circle cx="58" cy="65" r="3.3" fill="#ec7a3a"/><circle cx="70" cy="71" r="3.3" fill="#ec7a3a"/><circle cx="82" cy="74" r="3.3" fill="#ec7a3a"/><circle cx="94" cy="66" r="3.3" fill="#ec7a3a"/><circle cx="101" cy="63" r="3.3" fill="#ec7a3a"/><circle cx="111" cy="60" r="3.3" fill="#ec7a3a"/><circle cx="121" cy="54" r="3.3" fill="#ec7a3a"/><circle cx="131" cy="52" r="3.3" fill="#ec7a3a"/><polyline points="6,45 19,40 32,15 45,24 58,12 70,37 82,52 94,68 101,60 111,102 121,128 131,142" stroke="#22358f" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="45" r="3.3" fill="#22358f"/><circle cx="19" cy="40" r="3.3" fill="#22358f"/><circle cx="32" cy="15" r="3.3" fill="#22358f"/><circle cx="45" cy="24" r="3.3" fill="#22358f"/><circle cx="58" cy="12" r="3.3" fill="#22358f"/><circle cx="70" cy="37" r="3.3" fill="#22358f"/><circle cx="82" cy="52" r="3.3" fill="#22358f"/><circle cx="94" cy="68" r="3.3" fill="#22358f"/><circle cx="101" cy="60" r="3.3" fill="#22358f"/><circle cx="111" cy="102" r="3.3" fill="#22358f"/><circle cx="121" cy="128" r="3.3" fill="#22358f"/><circle cx="131" cy="142" r="3.3" fill="#22358f"/><circle cx="131" cy="142" r="6.2" fill="#22358f"/><circle cx="131" cy="142" r="10.5" fill="#22358f" opacity=".16"/></svg></div>
-              </div>
-              <div class="copy">
-                <h4 id="projects-heart-title">AI governance at iRhythm</h4>
-                <p id="projects-heart-summary">Our team studied how FDA scrutiny showed in iRhythm&rsquo;s stock and AI disclosures.</p>
-              </div>
-              <div class="tags">
-                <span class="tag">Event study</span>
-                <span class="tag">SEC filings</span>
-                <span class="tag">Wolfram</span>
                 <span class="project-arrow" aria-hidden="true">→</span>
               </div>
             </a>
@@ -1562,6 +1566,76 @@ function railSlider(section, names) {
     render();
   }, {passive:false});
 
+  // Mouse and pen: drag the row left or right. Trackpad: swipe sideways.
+  const track = viewport.querySelector('.folio-set, .pc-grid');
+  const step = () => cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  let drag = null, blockClickUntil = 0, wheelSum = 0, wheelQuiet = 0, wheelLock = 0;
+
+  viewport.addEventListener('dragstart', event => event.preventDefault());
+  viewport.addEventListener('pointerdown', event => {
+    if (small || event.button !== 0 || event.pointerType === 'touch') return;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, dx:0, live:false,
+            base:atEnd ? -step() : 0, step:step()};
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.live) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      if (Math.abs(dx) < 6) return;
+      drag.live = true;
+      try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
+      section.classList.add('is-dragging');
+    }
+    drag.dx = dx;
+    let x = drag.base + dx;
+    if (x > 0) x /= 3;
+    else if (x < -drag.step) x = -drag.step + (x + drag.step) / 3;
+    track.style.transform = 'translateX(' + x + 'px)';
+    event.preventDefault();
+  });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const done = drag;
+    drag = null;
+    if (!done.live) return;
+    blockClickUntil = performance.now() + 450;
+    section.classList.remove('is-dragging');
+    track.style.transform = '';
+    const threshold = Math.min(60, done.step * .18);
+    if (done.dx <= -threshold) atEnd = true;
+    else if (done.dx >= threshold) atEnd = false;
+    render();
+  }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('lostpointercapture', endDrag);
+  // A drag must not open the project it started on.
+  viewport.addEventListener('click', event => {
+    if (event.detail > 0 && performance.now() < blockClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  viewport.addEventListener('wheel', event => {
+    if (small) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1;
+    const dx = event.deltaX * unit, dy = event.deltaY * unit;
+    if (Math.abs(dx) <= Math.abs(dy)) return;
+    event.preventDefault();  // keeps the browser from going back a page
+    const now = performance.now();
+    if (now - wheelQuiet > 200) wheelSum = 0;
+    wheelQuiet = now;
+    if (now < wheelLock) return;
+    wheelSum += dx;
+    if (Math.abs(wheelSum) < 40) return;
+    const end = wheelSum > 0;
+    wheelSum = 0;
+    wheelLock = now + 600;
+    if (end !== atEnd) { atEnd = end; render(); }
+  }, {passive:false});
+
   section.setAttribute('data-slider','');
   bar.hidden = false;
   updateLayout();
@@ -1574,9 +1648,9 @@ railSlider(document.getElementById('song-internship'), {
   hideLast: 'Show less, hide the DTP report'
 });
 railSlider(document.getElementById('song-projects'), {
-  showLast: 'More work, show the iRhythm AI governance project',
+  showLast: 'More work, show the College-Town home sales project',
   showFirst: 'Previous work, show the Becker\u2019s Healthcare project',
-  hideLast: 'Show less, hide the iRhythm project'
+  hideLast: 'Show less, hide the College-Town project'
 });
 })();
 </script>

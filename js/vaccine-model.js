@@ -78,8 +78,6 @@
           crV30: document.getElementById('cr-v30'),
           crUnit: document.getElementById('cr-unit'),
           crCagr: document.getElementById('cr-cagr'),
-          tbCagr: document.getElementById('tb-cagr'),
-          tbShare: document.getElementById('tb-share'),
           curveSub: document.getElementById('curve-chart-sub'),
           barsSub: document.getElementById('bars-sub'),
           tableSub: document.getElementById('table-sub'),
@@ -139,6 +137,7 @@
 
         var nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
         var nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        function billions(x, s) { return ((s.cur === 'EUR' ? x / s.fx : x) / 1000).toFixed(2); }
         function money(x, s) { return nf0.format(s.cur === 'EUR' ? x / s.fx : x); }
         function pct(x, d) {
           var t = (Math.abs(x) * 100).toFixed(d);
@@ -180,7 +179,7 @@
         function drawCurve(m, s) {
           var conv = function (x) { return s.cur === 'EUR' ? x / s.fx : x; };
           var W = Math.max(280, boxWidth(el.curve));
-          var H = W < 560 ? 320 : 380;
+          var H = W < 400 ? 245 : 288;
           var padL = 52, padR = 18, top = 46, bottom = 36;
           var base = H - bottom, plotH = base - top, plotW = W - padL - padR;
           var rawMax = Math.max.apply(null, m.v2.map(conv)) * 1.38;
@@ -321,10 +320,10 @@
           el.p1Out.textContent = signed(s.p1 * 100, '%', 1) + ' a year';
           el.p2Out.textContent = signed(s.p2 * 100, '%', 1) + ' a year';
 
-          el.kpiV24.textContent = money(m.tot[0], s);
-          el.kpiV30.textContent = money(m.tot[last], s);
-          el.kpiUnit24.textContent = unitLabel(s);
-          el.kpiUnit30.textContent = unitLabel(s);
+          el.kpiV24.textContent = billions(m.tot[0], s);
+          el.kpiV30.textContent = billions(m.tot[last], s);
+          el.kpiUnit24.textContent = s.cur;
+          el.kpiUnit30.textContent = s.cur;
           el.kpiCagr.textContent = pct(m.cagr, 2);
           el.kpiShare.textContent = pct(m.share2, 1);
           el.kpiDoses.textContent = nf1.format(m.doses24);
@@ -332,8 +331,6 @@
           el.crV30.textContent = money(m.tot[last], s);
           el.crUnit.textContent = unitLabel(s);
           el.crCagr.textContent = pct(m.cagr, 2);
-          el.tbCagr.textContent = pct(m.cagr, 2);
-          el.tbShare.textContent = pct(m.share2, 1);
 
           el.curveSub.textContent = unitLabel(s) + ' · simulated';
           el.barsSub.textContent = unitLabel(s) + ' · simulated';
@@ -364,47 +361,16 @@
           setCurrency('RMB');
         }
 
-        /* ---------- step highlighting: flow band + step blocks + control groups ---------- */
-        var activeStep = 1;
-        function setActiveStep(n) {
-          activeStep = n;
-          document.querySelectorAll('.flow-node').forEach(function (node) {
-            node.classList.toggle('active', Number(node.getAttribute('data-step')) === n);
-          });
-          document.querySelectorAll('.step-block').forEach(function (block) {
-            block.classList.toggle('active', Number(block.getAttribute('data-step')) === n);
-          });
-          document.querySelectorAll('.ctl-group').forEach(function (group) {
-            group.classList.toggle('active', Number(group.getAttribute('data-step')) === n);
-          });
-        }
-        document.querySelectorAll('.flow-node').forEach(function (node) {
-          node.addEventListener('click', function () {
-            var n = Number(node.getAttribute('data-step'));
-            setActiveStep(n);
-            var target = document.getElementById('step-' + n);
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
-        });
-        if ('IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) setActiveStep(Number(entry.target.getAttribute('data-step')));
-            });
-          }, { rootMargin: '-42% 0px -42% 0px' });
-          document.querySelectorAll('.step-block').forEach(function (block) { io.observe(block); });
-        }
-
-        /* controls activate their step */
+        /* The methods are read in order. Only direct input changes the model. */
         [[el.adj, 2], [el.p1, 3], [el.p2, 3], [el.fx, 5]].forEach(function (pair) {
-          pair[0].addEventListener('input', function () { setActiveStep(pair[1]); render(); });
-          pair[0].addEventListener('focus', function () { setActiveStep(pair[1]); });
+          pair[0].addEventListener('input', function () { render(); });
+          
         });
-        el.curRmb.addEventListener('click', function () { setActiveStep(5); setCurrency('RMB'); });
-        el.curEur.addEventListener('click', function () { setActiveStep(5); setCurrency('EUR'); });
+        el.curRmb.addEventListener('click', function () { setCurrency('RMB'); });
+        el.curEur.addEventListener('click', function () { setCurrency('EUR'); });
         el.reset.addEventListener('click', reset);
 
-        setActiveStep(1);
+        
         render();
 
         if (window.ResizeObserver) {
