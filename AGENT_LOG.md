@@ -1007,3 +1007,15 @@ On the daily report page, the "How it works" step viewer should leave less white
 - 820, 1260 and 1512 px: viewer width, no sideways scrolling (the glow first pushed the page 60 px wider at 1260 px; fixed).
 - The step 2 animation in the large view: 2560 px file shown 1405 px wide, and the picture changes between screenshots taken 1.2 s apart, so it is playing.
 - All figures on the page open and close at 1512 px and on a 390 px phone; no layout change elsewhere; all 11 pages without sideways scrolling.
+
+## 2026-12-16 — Round 64: daily report step animations show their still while loading
+
+Applied directly by Claude in the chat, as a follow-up to round 63.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html`: each of the four step animations (2.3 to 4.1 MB since round 63) has its still picture (130 to 165 KB) as its background, so the frame is never blank while the animation downloads; the animation covers it once loaded.
+
+**Checked or changed**
+
+- With the animation requests held back, the step 1 frame shows the still. The large view still plays the animation. All 11 pages without sideways scrolling.
