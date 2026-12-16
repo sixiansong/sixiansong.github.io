@@ -1019,3 +1019,19 @@ Applied directly by Claude in the chat, as a follow-up to round 63.
 **Checked or changed**
 
 - With the animation requests held back, the step 1 frame shows the still. The large view still plays the animation. All 11 pages without sideways scrolling.
+
+## 2026-12-16 — Round 65: daily report step 1 fills the card
+
+Applied directly by Claude in the chat, at the owner's request ("处理").
+
+**Asked**
+
+Step 1's animation is wider and flatter than the other three, so the card (as tall as the tallest step) had empty space above and below it on step 1.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html` (page styles, from 641 px up): on step 1 only, the text sits above the animation — "Step 1 of 4" and the heading on the left, the description beside them — and the animation runs across the whole card. At 1440 px it is 1144 px wide (was 916 px), and step 1's content is 596 px tall against 603 px for the other steps, so the card no longer has empty bands. Steps 2 to 4 and phones are unchanged.
+
+**Checked or changed**
+
+- Content heights of the four steps at 900, 1260 and 1512 px; no sideways scrolling on any page; all figures on the page still open in the large view.
