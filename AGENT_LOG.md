@@ -847,3 +847,22 @@ Navigation: Work, About, LinkedIn ↗ and an Email button, shrinking to an in ic
 - 320, 360, 375, 390, 520, 768, 820, 821, 827, 828, 1024 and 1280 px: 187 checks — nav on one line with 44 px targets, the right labels and icons, education label never cut, "Schneider Electric" on one line, the same column count for both groups, no clipped text, tags clear of the round arrow, aligned left edges, no frames, no sideways scrolling.
 - Content: intro and About word for word, the listed card text, LinkedIn opens in a new tab with `noopener noreferrer`, Email and footer address, favicon, all seven project links, back links land on Work, About or Projects, keyboard order with focus rings.
 - Regression: Internship slider (125 checks), Projects interaction (181), hero and Projects layout (122; only the redraw-rate check is below target, as in round 54, because the test machine has no GPU). Site crawl: no broken links or 404s.
+
+## 2026-12-16 — Round 56: BDI 513 iRhythm project in Projects, Projects slider, College-Town fix
+
+Applied directly by Claude in the chat, after a local preview the owner approved.
+
+**Asked**
+
+Add the owner's BDI 513 Data Storytelling team presentation (iRhythm, AI governance) to Projects in the same number-cover style. With four projects, Projects should use the same More work interaction as Internship work. Also fix the College-Town detail page, whose stat boxes ran off the right edge on 320 px phones.
+
+**Agent produced**
+
+- Projects: a fourth card, "AI governance at iRhythm" (Course project, −13%, a small chart of IRTC against the S&P 500 in the deck's navy and orange on a light apricot cover), placed after More work. The Projects grid now sits in the same window and rail as Internship work: three cards in view, More work / Previous work on wide screens, More work / Show less in one column, swipe on wide touch screens, hidden cards out of the tab order. Both groups now share one `railSlider()` function; the Internship labels and behaviour are unchanged.
+- New detail page `work/irhythm-ai-governance.html`, in the College-Town page template: the question, the five disclosure events and their three-day abnormal returns, two charts from the deck (`images/irhythm-ai-governance/`), three findings, how the 10-K AI risk wording changed (with a small chart of "AI" mentions), who oversees AI, method and tools. Back links go to `../index.html#projects`, `#work` and `#about`. It is written as team work ("our team") and states that it reflects the first presentation.
+- `work/college-town-home-sales.html`: the four stat boxes stack in one column below 400 px. Nothing else on that page changed.
+
+**Checked or changed**
+
+- Projects slider and detail page: 95 checks at 14 widths — equal card sizes matching Internship, the cover's figure clear of its chart, More work / Previous work and Show less, keyboard order and focus, Enter, reduced motion, no JavaScript, touch swipe and tap, the two sliders independent; detail page without sideways scrolling from 320 to 1280 px, images loading, back links landing on the right sections.
+- Regression: Internship slider, Projects interaction (181), hero and Projects layout, round 55 home checks. Remaining failures are tests that still count three projects, plus the known redraw-rate check (no GPU on the test machine). Site crawl: 11 pages, no broken links or 404s.
