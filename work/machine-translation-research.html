@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Machine Translation of Financial Texts: A Research Project and Paper — Sixian Song</title>
+<title>Machine translation of financial texts — Sixian Song</title>
 <style>
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -143,6 +143,25 @@
 <link rel="stylesheet" href="../css/reading.css?v=60">
   <link rel="stylesheet" href="../css/zoom.css?v=60">
   <script src="../js/zoom.js?v=60" defer></script>
+  <style>
+    /* A larger poster beside a narrower, smaller text column */
+    html[data-reading=paper] header .spread.research{align-items:start}
+    html[data-reading=paper] header .spread.research .lede{color:#111}
+    @media (min-width:841px){
+      html[data-reading=paper] header .spread.research{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:56px}
+      html[data-reading=paper] header .research .poster{max-width:none;width:100%;margin:6px 0 0}
+      html[data-reading=paper] header .spread.research h1{font-size:44px;line-height:1.08;letter-spacing:-.035em;margin:12px 0 18px}
+      html[data-reading=paper] header .spread.research .lede{font-size:17px;line-height:1.6;max-width:none}
+    }
+    .paper-role{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+    .paper-role h2{margin:0 0 10px;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#000}
+    .paper-role p{color:#111;font-size:16px;line-height:1.62;margin:0 0 12px;text-wrap:pretty}
+    [data-reading=paper] main .wrap>p{text-wrap:pretty}
+    [data-reading=paper] main .wrap .project-credit{color:#111;font-size:14.5px;margin:26px 0 0;line-height:1.55}
+    [data-reading=paper] main .papers strong{font-weight:650}
+    [data-reading=paper] main .wrap span[lang]{white-space:nowrap}
+    @media (max-width:840px){.paper-role{order:1;margin:24px 0 0}.paper-role p{font-size:16px}}
+  </style>
 </head>
 <body>
 
@@ -166,74 +185,43 @@
       </div>
     </nav>
     <a class="back" href="../index.html#projects">← Projects</a>
-    <div class="spread research"><div class="copy-column"><p class="eyebrow">Shanghai Lixin University of Accounting and Finance · Project leader · 2024</p>
-    <h1>Machine Translation of Financial Texts<span class="subhead">A Research Project and Paper</span></h1>
-    <p class="lede">A national-level student research project on machine translation of financial texts, which I led, and the paper I co-wrote on how machine translation technology has developed.</p>
-    <section class="pub-card" aria-label="First-author publication">
-      <span class="pub-badge">First-author paper · 2024</span>
-      <div class="pub-body">
-        <p class="pub-title">“The Iterative Innovation of Machine Translation Technology: A Case Study of Chinese–English Translation of Financial Texts”</p>
-        <p class="pub-meta"><strong>Sixian Song (first author)</strong> and Yuan Yuan · Published in <strong><em>Education Examination and Evaluation</em> (教育考试与评价)</strong>, no. 28, November 2024.</p>
-      </div>
-    </section></div><figure class="poster">
+    <div class="spread research"><div class="copy-column">
+      <p class="eyebrow">Undergraduate research project · 2024</p>
+      <h1>Machine translation of financial texts</h1>
+      <p class="lede">I led a five-person team studying how editors revise machine translations of Chinese financial documents for English-speaking readers. Our team published two papers and won a national first prize in the National College Students’ Innovation and Entrepreneurship Competition.</p>
+      <section class="paper-role">
+        <h2>My contribution</h2>
+        <p>I was the first author of one of the two papers. My co-author Yuan Yuan and I traced the shift from rule-based translation to neural models and compared translations by DeepL, Google Translate, SYSTRAN and ModernMT.</p>
+        <p>We examined translations in both directions between Chinese and English. Alongside specialist terms, we looked at how sentence structure and verb tense affected the reader’s understanding of who took an action and when.</p>
+      </section>
+    </div><figure class="poster">
       <div class="poster-frame">
-        <a class="zoom-link" id="poster-zoom" href="../images/machine-translation-research/poster-full.webp" target="_blank" rel="noopener" data-zoom data-zoom-width="3200" data-zoom-height="5176" aria-label="Open the project poster at full size">
-          <img src="../images/machine-translation-research/figure-1.jpg" width="1600" height="863" loading="eager" fetchpriority="high"
+        <a class="zoom-link" id="poster-zoom" href="../images/machine-translation-research/poster-full.webp?v=2" target="_blank" rel="noopener" data-zoom data-zoom-width="3200" data-zoom-height="5176" aria-label="Open the project poster at full size">
+          <img src="../images/machine-translation-research/figure-1.jpg?v=2" width="1600" height="863" loading="eager" fetchpriority="high"
                alt="English version of the project poster, top part: the project title, the team, and the first points on what was new about the project." />
-          <img src="../images/machine-translation-research/figure-2.jpg" width="1600" height="863" loading="eager" alt="" />
-          <img src="../images/machine-translation-research/figure-3.jpg" width="1600" height="862" loading="eager"
+          <img src="../images/machine-translation-research/figure-2.jpg?v=2" width="1600" height="863" loading="eager" alt="" />
+          <img src="../images/machine-translation-research/figure-3.jpg?v=2" width="1600" height="862" loading="eager"
                alt="Bottom part of the poster: the two published papers and what the team gained." />
         </a>
       </div>
-      <figcaption><strong>Project poster.</strong> English version of the original Chinese poster. <a href="../images/machine-translation-research/poster-full.webp" target="_blank" rel="noopener" data-zoom data-zoom-from="#poster-zoom" data-zoom-width="3200" data-zoom-height="5176">Full size ↗</a></figcaption>
+      <figcaption><strong>Project poster.</strong> English version of the original Chinese poster. <a href="../images/machine-translation-research/poster-full.webp?v=2" target="_blank" rel="noopener" data-zoom data-zoom-from="#poster-zoom" data-zoom-width="3200" data-zoom-height="5176">Full size ↗</a></figcaption>
     </figure></div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-
-    
-
-    <h2>The project</h2>
-    <p>“An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts” (金融文本中译英机器翻译译后编辑探析) was a 2024 national-level project in China’s College Students’ Innovation and Entrepreneurship Training Program (project no. S202411047023), at the School of Foreign Languages, Shanghai Lixin University of Accounting and Finance. <strong class="notable">I led a team of five</strong>, advised by Mei Han. The project won a <strong class="notable">national-level First Prize</strong> in the National College Students’ Innovation and Entrepreneurship Competition.</p>
-
-    
-
-    <h2>My paper</h2>
-
-    <h3>What it covers</h3>
-    <p>How machine translation evolved, from rule-based (RBMT) and statistical (SMT) systems to neural machine translation (NMT), RNN models and the Transformer, including how attention and the Transformer’s encoder and decoder work.</p>
-
-    <h3>What we compared</h3>
-    <p>Financial texts translated in both directions by two mainstream engines, DeepL and Google Translate, and by two smaller services, SYSTRAN and ModernMT, which we used to represent the older rule-based and statistical approaches.</p>
-
-    <div class="note" role="note">
-      <p><span class="note-label">A note on dates:</span> this comparison reflects the engines as we tested them for the 2024 paper. Translation engines change often, so read the findings below as a snapshot from that time — not as a ranking of how these services perform today.</p>
-    </div>
-
-    <h3>What we looked at</h3>
-    <p>Word choice, specialist terms, mistranslations and unclear subjects, tense, sentence structure, and the choice of subject.</p>
-
-    <h3>Example</h3>
-    <div class="example">
-      <p>For “banking trojan”, DeepL gave 银行木马, the usual Chinese term, while Google gave 银行特洛伊木马 (“banking Trojan horse”), which is not wrong but is harder to read.</p>
-    </div>
-
-    <h3>Findings</h3>
-    <p>In our English-to-Chinese examples, DeepL’s wording was more formal and professional than Google’s. In one Chinese-to-English example, Google handled the tense better. Of the two smaller services, SYSTRAN was the more concise. Even the best engines still had weaknesses in word choice, wordiness and specialist terms, and sometimes mistranslated or left the subject unclear, so post-editing by people is still needed.</p>
-
-    
-
-    <h2>Two published papers</h2>
+    <h2>Findings</h2>
+    <p>In our 2024 comparison, DeepL generally used more formal wording than Google Translate in the English-to-Chinese passages. SYSTRAN tended to be more concise than ModernMT.</p>
+    <p>For “banking trojan,” DeepL used the standard Chinese term <span lang="zh-Hans">银行木马</span>. Google Translate’s version, <span lang="zh-Hans">银行特洛伊木马</span>, preserved the reference to Troy. Both conveyed the meaning, but the shorter version was closer to established usage in financial writing.</p>
+    <p>In one Chinese-to-English passage, Google Translate captured the tense more accurately than DeepL. Across the passages, we also found instances where the translation left the subject of a sentence unclear.</p>
+    <p>An unusual term can stand out on a first reading. A shift in tense is easier to miss. The sentence may sound perfectly natural until an editor compares it with the original.</p>
+    <h2>Publications</h2>
     <ul class="papers">
-      <li><strong>Sixian Song (first author)</strong> and Yuan Yuan, “The Iterative Innovation of Machine Translation Technology: A Case Study of Chinese–English Translation of Financial Texts,” <em>Education Examination and Evaluation</em> (教育考试与评价), no. 28, 2024 (November 2024).</li>
-      <li>Yijing Gu, Jinxiu Che and Peini Wu, “An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts,” <em>Overseas English</em> (海外英语), March 2024.</li>
-    </ul><section class="credits">
-      <h2>Credits</h2>
-      <p>Project team: Sixian Song (project leader), Yuan Yuan, Yijing Gu, Jinxiu Che and Peini Wu. Advisor: Mei Han. I co-wrote the paper in <em>Education Examination and Evaluation</em> with Yuan Yuan. Yijing Gu, Jinxiu Che and Peini Wu wrote the paper in <em>Overseas English</em>.</p>
-    </section>
-
+      <li><strong>Sixian Song</strong> and Yuan Yuan. “The Iterative Innovation of Machine Translation Technology: A Case Study of Chinese–English Translation of Financial Texts.” <em>Education Examination and Evaluation</em>, no. 28, November 2024.</li>
+      <li>Yijing Gu, Jinxiu Che and Peini Wu. “An Exploration of Post-Editing in Chinese-to-English Machine Translation of Financial Texts.” <em>Overseas English</em>, March 2024.</li>
+    </ul>
+    <p class="project-credit">Mei Han advised the team at the School of Foreign Languages. The project was part of the national College Students’ Innovation and Entrepreneurship Training Program (S202411047023).</p>
   </div>
 </main>
 

@@ -949,3 +949,22 @@ Give every figure on the site the one-click large view that the DTP deck page ha
 - All 26 enlargeable figures on the 9 detail pages, at 1512 × 982 and on a 390 px touch phone: each opens large (images at full resolution) and closes; no page errors. The DTP deck page's 13 checks from round 59 still pass.
 - Picture positions and page heights compared with and without the script at 1440 and 390 px: no change (an early version shrank lazy-loaded full-width pictures; fixed by shrink-wrapping only pictures narrower than their column).
 - All 11 pages at 320 to 1440 px: no sideways scrolling, no element past the screen edge.
+
+## 2026-12-16 — Round 61: machine-translation page rewritten, larger poster, school name removed
+
+Applied directly by Claude in the chat, at the owner's request.
+
+**Asked**
+
+Rewrite the machine-translation page from the owner's reference (`financial-translation-research.html`, made with Codex), but keep the poster where it was, make it larger and the text beside it smaller. Remove the Shanghai Lixin University of Accounting and Finance logo and name from the poster, and remove the university's name from the page.
+
+**Agent produced**
+
+- `work/machine-translation-research.html`: the reference's text word for word — the lede, "My contribution", "Findings", "Publications" and the closing credit line — except the eyebrow, which is now "Undergraduate research project · 2024" instead of the university's name. The title is in sentence case, as in the reference and on the home page card. The poster stays on the right of the opening section; on wide screens the columns are now about 45 : 55, so the poster is 587 px wide at 1440 px (was 407 px), and the title (44 px), intro (17 px) and contribution text (16 px) are smaller. On phones the order is title, intro, poster, then "My contribution". Intro, contribution and credit text are black (#111).
+- Poster: the source (`poster.html`) was rendered again without the university seal and name; the project number moves to the left and nothing else changes size or position. New `figure-1.jpg` to `figure-3.jpg` (1600 px) and `poster-full.webp` (3200 px), linked with `?v=2`.
+- Removed two unused images that still showed the university's seal and name: `images/machine-translation-research/project-poster-en.webp` and `project-card.webp`.
+
+**Checked or changed**
+
+- The university's name no longer appears in any page, script or stylesheet, or on the poster.
+- 320 to 1440 px on all 11 pages: no sideways scrolling. The poster opens in the large view from the picture and from the caption link, at 1512 px and on a 390 px phone. Site crawl: no broken links or 404s.
