@@ -925,3 +925,27 @@ One click on the deck page at the top of the DTP page should turn it straight in
 **Checked or changed**
 
 - 1512 × 982 (a 14-inch MacBook), 390 px phone with touch, reduced motion: 13 checks — one click opens the 3840 px file at 1472 px wide, the "Full size" badge opens it too, each way of closing works, focus returns to the picture, phone tap zoom, no page errors. All 11 pages at 320 to 1440 px: no sideways scrolling.
+
+## 2026-12-16 — Round 60: every figure grows into the large view with one click
+
+Applied directly by Claude in the chat, at the owner's request ("网站中所有卡片内示意图都要这个效果").
+
+**Asked**
+
+Give every figure on the site the one-click large view that the DTP deck page has.
+
+**Agent produced**
+
+- `js/zoom.js` now works on every detail page and finds the figures itself:
+  - links to a larger file (`a[data-zoom]`): the DTP deck page, and now the Becker and machine-translation posters and their "Full size" caption links, which open in the same view instead of a new tab;
+  - every other picture in a figure (screenshots, step animations, charts saved as images): shown at full resolution, as large as the screen allows;
+  - every figure drawn in the page (the two vaccine charts, the Schneider ICL chart, the three small Becker evidence charts): a copy on a white sheet, scaled up as vector graphics, so it stays sharp.
+  Tall posters open as wide as the screen allows (up to 1100 px) and scroll. The page's own figures, links and charts are unchanged; pictures that are not inside a link keep no link.
+- A "Full size" button on each figure: with a mouse it appears when the figure is pointed at or focused, so it never covers part of a screenshot; on touch screens it is a small icon. The DTP deck page keeps its visible button. On small charts the button sits on the corner, clear of the numbers.
+- `css/zoom.css` (new) holds these styles, moved out of `css/reading.css`. Every detail page loads `zoom.css?v=60` and `zoom.js?v=60`; `reading.css` is now `?v=60`.
+
+**Checked or changed**
+
+- All 26 enlargeable figures on the 9 detail pages, at 1512 × 982 and on a 390 px touch phone: each opens large (images at full resolution) and closes; no page errors. The DTP deck page's 13 checks from round 59 still pass.
+- Picture positions and page heights compared with and without the script at 1440 and 390 px: no change (an early version shrank lazy-loaded full-width pictures; fixed by shrink-wrapping only pictures narrower than their column).
+- All 11 pages at 320 to 1440 px: no sideways scrolling, no element past the screen edge.
