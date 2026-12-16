@@ -1053,3 +1053,21 @@ Remove the white, blurred halo around the step animations, cut the empty space b
 
 - 1024, 1260 and 1512 px: viewer and animation sizes, clean edges in screenshots, no sideways scrolling on any of the 11 pages.
 - The step 2 animation keeps playing in the large view; all 26 enlargeable figures open and close at 1512 px and on a 390 px phone; no picture moved on the other pages.
+
+## 2026-12-16 — Round 67: daily report step viewer, text at the top, floating arrows, arrows in the large view
+
+Applied directly by Claude in the chat, at the owner's request ("字挪到绿圈如图所示，直接在页面上加一个悬浮半透明的左右切换step按钮类似<、>，full size的时候同样生效").
+
+**Asked**
+
+Move the step text to the top of its column. Put translucent floating < and > buttons on the step viewer itself, and let them work in the large view too.
+
+**Agent produced**
+
+- `work/pfizer-daily-sales-report.html` (page styles, from 641 px up): the step text sits at the top of its column (step 1 keeps its text above the picture). The < and > buttons now float on the card, vertically centred: 50 px, translucent white with a blur behind them, more solid on hover; the one that cannot be used (< on step 1, > on step 4) is hidden. On wide screens < sits in the free space under the step text; from 641 to 1080 px, where the text fills its column, it sits on the picture's left edge. The dots stay under the card. Phones keep their row of buttons under the card.
+- `js/zoom.js` and `css/zoom.css`: pictures from a step viewer can be browsed in the large view with < and > buttons at the screen edges, or the ← and → keys. The page's step viewer moves along, so the large view shrinks back to the step you ended on. The same works on the novel-library page. Single figures show no arrows. Version queries `zoom.js?v=61`, `zoom.css?v=61` on every detail page.
+
+**Checked or changed**
+
+- 14 checks at 820, 900, 1024, 1260 and 1512 px: arrows on the card and centred, < hidden on step 1, > moves to step 2, text at the top, < clear of the step text at every width, no sideways scrolling; in the large view the arrows show, > and → go to steps 3 and 4 and move the page viewer, > is disabled on step 4, ← back to step 1, Esc closes on the step the view ended on, no arrows for a single figure, no page errors.
+- All 26 enlargeable figures still open and close at 1512 px and on a 390 px phone; the DTP deck page's 13 checks pass; no layout change on other pages; all 11 pages without sideways scrolling.

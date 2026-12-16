@@ -17,11 +17,15 @@
     '<div class="lightbox-stage"></div>' +
     '<button type="button" class="lightbox-close" aria-label="Close the enlarged view">' +
     '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="lightbox-nav lightbox-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
     '<p class="lightbox-hint"></p>';
   document.body.appendChild(dialog);
   var stage = dialog.querySelector('.lightbox-stage');
   var closeBtn = dialog.querySelector('.lightbox-close');
   var hint = dialog.querySelector('.lightbox-hint');
+  var navPrev = dialog.querySelector('.lightbox-prev');
+  var navNext = dialog.querySelector('.lightbox-next');
 
   var current = null;   // the open target
   var shown = null;     // the element in the stage: an <img> or the white sheet
@@ -108,7 +112,7 @@
       pic.parentNode.insertBefore(host, pic);
       host.appendChild(pic);
     }
-    var t = { kind: 'image', img: img, from: host, thumb: img, label: labelOf(img) };
+    var t = { kind: 'image', img: img, from: host, thumb: img, label: labelOf(img), group: img.closest('.stepper') };
     targets.push(t);
     host.setAttribute('data-zoomable', '');
     var badge = addBadge(host, 'bottom', t.label);
@@ -135,6 +139,13 @@
   });
 
   if (!targets.length) return;
+
+  // Pictures in the same step viewer can be browsed with arrows in the large view.
+  targets.forEach(function (t) {
+    if (!t.group) return;
+    t.siblings = targets.filter(function (x) { return x.group === t.group; });
+    t.index = t.siblings.indexOf(t);
+  });
 
   // ---------- open and close ----------
   function travel(fromRect, toEl, inner, back) {
@@ -199,6 +210,7 @@
     stage.innerHTML = '';
     var fromRect = t.from.getBoundingClientRect();
 
+    dialog.classList.remove('has-nav');
     if (t.kind === 'node') {
       // The dialog sits next to the figure while open, so the copy keeps the page's styles for it.
       t.node.parentNode.insertBefore(dialog, t.node.nextSibling);
@@ -218,15 +230,26 @@
       return;
     }
 
-    var src = t.src || t.img.currentSrc || t.img.src;
-    var thumb = t.thumb;
-    var w = t.w || (t.img && t.img.naturalWidth) || 0, h = t.h || (t.img && t.img.naturalHeight) || 0;
     shown = document.createElement('img');
     shown.className = 'lightbox-img';
-    shown.alt = t.label;
     shown.decoding = 'async';
+    setImage(t);
+    stage.appendChild(shown);
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    closeBtn.focus({ preventScroll: true });
+    stage.scrollTop = 0;
+    travel(fromRect, shown, null, false);
+  }
+
+  function setImage(t) {
+    var src = t.src || t.img.currentSrc || t.img.src;
+    var thumb = t.thumb;
+    var w = t.w || (t.img && (t.img.naturalWidth || +t.img.getAttribute('width'))) || 0;
+    var h = t.h || (t.img && (t.img.naturalHeight || +t.img.getAttribute('height'))) || 0;
+    shown.alt = t.label;
     if (w && h) { shown.width = w; shown.height = h; }
-    if (w && h && h / w > 1.15) dialog.classList.add('is-tall');
+    dialog.classList.toggle('is-tall', !!(w && h && h / w > 1.15));
     // Show the picture already on screen while a larger file loads, when it has the same shape.
     var sameShape = thumb && thumb.naturalWidth && w && Math.abs(thumb.naturalHeight / thumb.naturalWidth - h / w) < 0.02;
     var ready = isReady(src) || !t.src;
@@ -236,14 +259,41 @@
         if (dialog.open && current === t) shown.src = src;
       }, { once: true });
     }
-    stage.appendChild(shown);
-    hint.textContent = phone.matches ? 'Tap the image to zoom in.' : (dialog.classList.contains('is-tall') ? 'Scroll to see the rest. Click or press Esc to close.' : 'Click anywhere or press Esc to close.');
-    document.body.appendChild(dialog);
-    dialog.showModal();
-    closeBtn.focus({ preventScroll: true });
-    stage.scrollTop = 0;
-    travel(fromRect, shown, null, false);
+    var many = t.siblings && t.siblings.length > 1;
+    dialog.classList.toggle('has-nav', !!many);
+    if (many) {
+      navPrev.disabled = t.index === 0;
+      navNext.disabled = t.index === t.siblings.length - 1;
+    }
+    hint.textContent = phone.matches ? 'Tap the image to zoom in.' :
+      (dialog.classList.contains('is-tall') ? 'Scroll to see the rest. Click or press Esc to close.' :
+      many ? 'Use the arrows or the arrow keys for the other steps. Click or press Esc to close.' : 'Click anywhere or press Esc to close.');
   }
+
+  // Move to the previous or next step in the large view, and keep the page's step viewer in step.
+  function step(delta) {
+    if (!dialog.open || !current || !current.siblings) return;
+    var next = current.siblings[current.index + delta];
+    if (!next) return;
+    var opener = current.opener;
+    dialog.classList.remove('is-zoomed');
+    current = next;
+    current.opener = opener;
+    setImage(next);
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    dialog.setAttribute('aria-label', 'Enlarged view' + (next.label ? ': ' + next.label : ''));
+    // An arrow that has just become unusable would drop the focus out of the view.
+    if (document.activeElement && document.activeElement.disabled) closeBtn.focus({ preventScroll: true });
+    var dots = next.group.querySelectorAll('.stepper-dot');
+    if (dots[next.index]) dots[next.index].click();
+  }
+  navPrev.addEventListener('click', function (event) { event.stopPropagation(); step(-1); });
+  navNext.addEventListener('click', function (event) { event.stopPropagation(); step(1); });
+  document.addEventListener('keydown', function (event) {
+    if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+  });
 
   function shut() {
     if (!dialog.open || closing) return;
@@ -279,7 +329,7 @@
   dialog.addEventListener('click', function (event) { if (event.target === dialog) shut(); });
   dialog.addEventListener('cancel', function (event) { event.preventDefault(); shut(); });
   dialog.addEventListener('close', function () {
-    dialog.classList.remove('is-zoomed', 'is-tall');
+    dialog.classList.remove('is-zoomed', 'is-tall', 'has-nav');
     if (dialog.getAnimations) dialog.getAnimations().forEach(function (x) { x.cancel(); });
     stage.innerHTML = '';
     shown = copy = null;
