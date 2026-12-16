@@ -1,0 +1,27 @@
+<svg viewBox="0 0 520 340" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none">
+ <defs>
+   <linearGradient id="work-vaccine-tint" gradientUnits="userSpaceOnUse" x1="200" x2="520">
+      <stop stop-color="#0aa4ad" stop-opacity=".015"/><stop offset=".34" stop-color="#0aa4ad" stop-opacity=".25"/>
+      <stop offset=".72" stop-color="#0aa4ad" stop-opacity=".83"/><stop offset="1" stop-color="#0aa4ad" stop-opacity=".94"/>
+   </linearGradient>
+   <radialGradient id="work-vaccine-light"><stop stop-color="#0aa4ad" stop-opacity=".12"/><stop offset="1" stop-color="#0aa4ad" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="515" cy="214" rx="191" ry="200" fill="url(#work-vaccine-light)"/>
+ <g stroke="url(#work-vaccine-tint)" stroke-linecap="round" stroke-linejoin="round"><path d="M161 134 C305 110 377 156 549 -5" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 146 C310 122 386 167 549 10" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 158 C315 134 395 178 549 25" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 170 C320 146 404 189 549 40" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 182 C325 158 413 200 549 55" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 194 C330 170 422 211 549 70" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 206 C335 182 431 222 549 85" stroke-width="1.65" opacity="0.75" vector-effect="non-scaling-stroke"/>
+<path d="M161 218 C340 194 440 233 549 100" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 230 C345 206 449 244 549 115" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 242 C350 218 458 255 549 130" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 254 C355 230 467 266 549 145" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 266 C360 242 476 277 549 160" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 278 C365 254 485 288 549 175" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 290 C370 266 494 299 549 190" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/>
+<path d="M161 302 C375 278 503 310 549 205" stroke-width="0.97" opacity="0.43" vector-effect="non-scaling-stroke"/></g>
+ <g transform="translate(475.97 150.56)" fill="#0aa4ad" class="pin"><g class="round"><circle r="11.25" opacity=".13"/><circle r="5" stroke="#fff" stroke-width="1.8"/></g></g>
+<g transform="translate(462.83 233.15)" fill="#0aa4ad" class="pin"><g class="round"><circle r="8.325000000000001" opacity=".13"/><circle r="3.7" stroke="#fff" stroke-width="1.8"/></g></g>
+<style>@media(max-width:355px){.round{transform:scaleY(.96)}}</style></svg>

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 520 340" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none">
+ <defs>
+   <linearGradient id="work-dtp-tint" gradientUnits="userSpaceOnUse" x1="200" x2="520">
+      <stop stop-color="#129bc8" stop-opacity=".015"/><stop offset=".34" stop-color="#129bc8" stop-opacity=".25"/>
+      <stop offset=".72" stop-color="#129bc8" stop-opacity=".83"/><stop offset="1" stop-color="#129bc8" stop-opacity=".94"/>
+   </linearGradient>
+   <radialGradient id="work-dtp-light"><stop stop-color="#129bc8" stop-opacity=".12"/><stop offset="1" stop-color="#129bc8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="515" cy="214" rx="191" ry="200" fill="url(#work-dtp-light)"/>
+ <g stroke="url(#work-dtp-tint)" stroke-linecap="round" stroke-linejoin="round"><path d="M241 358H284V318H327V278H370V238H413V198H456V158H499V118H542V78H585V38" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M253 364H296V324H339V284H382V244H425V204H468V164H511V124H554V84H597V44" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M265 370H308V330H351V290H394V250H437V210H480V170H523V130H566V90H609V50" stroke-width="1.6" opacity="0.7" vector-effect="non-scaling-stroke"/>
+<path d="M277 376H320V336H363V296H406V256H449V216H492V176H535V136H578V96H621V56" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M289 382H332V342H375V302H418V262H461V222H504V182H547V142H590V102H633V62" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M301 388H344V348H387V308H430V268H473V228H516V188H559V148H602V108H645V68" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M313 394H356V354H399V314H442V274H485V234H528V194H571V154H614V114H657V74" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/>
+<path d="M325 400H368V360H411V320H454V280H497V240H540V200H583V160H626V120H669V80" stroke-width="1" opacity="0.38" vector-effect="non-scaling-stroke"/></g>
+ <g transform="translate(437 210)" fill="#129bc8" class="pin"><g class="round"><circle r="11.25" opacity=".13"/><circle r="5" stroke="#fff" stroke-width="1.8"/></g></g>
+<g transform="translate(473 228)" fill="#129bc8" class="pin"><g class="round"><circle r="8.549999999999999" opacity=".13"/><circle r="3.8" stroke="#fff" stroke-width="1.8"/></g></g>
+<style>@media(max-width:355px){.round{transform:scaleY(.96)}}</style></svg>
