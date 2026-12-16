@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-reading="vaccine" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Sizing China&rsquo;s Vaccine Market: A Model with Simulated Data — Sixian Song</title>
   <meta name="description" content="A market-sizing method rebuilt with simulated numbers, as an interactive calculator based on my Excel model.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&amp;display=swap">
+  
+  
+  
   <link rel="stylesheet" href="../css/site.css?v=27">
   <link rel="stylesheet" href="../css/vaccine.css?v=28">
   <script src="../js/site.js?v=27" defer></script>
   <script src="../js/vaccine-model.js?v=27" defer></script>
+<link rel="stylesheet" href="../css/font.css?v=58">
+<link rel="stylesheet" href="../css/reading.css?v=58">
 </head>
 <body class="vac">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,73 +35,62 @@
   </header>
         <a class="vback" href="../index.html#work">← All work</a>
         <p class="veyebrow">BenHealth (Shanghai) Medical Consulting · Industry Research Intern · Jun to Aug 2025</p>
-        <h1>Self-paid vaccines <span class="hl">carry the market</span></h1>
-        <p class="subtitle">Sizing China’s Vaccine Market: A Model with Simulated Data</p>
-        <p class="vlead">A market-sizing method rebuilt with simulated numbers, as an interactive calculator based on my Excel model.</p>
-        <ul class="vtags" aria-label="Tags">
-          <li>Market sizing</li>
-          <li>Forecasting</li>
-          <li>Healthcare</li>
-        </ul>
-        <p class="vnote"><b>All numbers on this page are simulated.</b> The method is based on a vaccine market-sizing model I worked on during my internship at BenHealth. No figures, estimates or client information from that project are shown.</p>
-        <div class="mypart">
+        <div class="spread landscape"><div class="copy-column"><h1>Self-paid vaccines <span class="hl">carry the market</span></h1>
+        <p class="subtitle">China’s vaccine market, 2024–2030</p><p class="vlead">The model estimates the value of 14 vaccines in China by combining dose volumes and prices. I rebuilt the Excel calculations here using simulated inputs.</p><div class="mypart">
           <h2>My part</h2>
           <p>I helped collect the volume data and worked on the calculations.</p>
-        </div>
-
-        <dl class="kpis" aria-label="Headline results, simulated">
-          <div class="kpi">
-            <dt>Market value, 2024</dt>
-            <dd><span id="kpi-v24">—</span><span class="unit" id="kpi-unit24">RMB million</span></dd>
+        </div></div><figure class="vcard" style="margin-left:0;margin-right:0">
+          <h3 id="curve-chart-title">Market value by vaccine class</h3>
+          <p class="card-sub" id="curve-chart-sub">RMB million · simulated</p>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="sw-line"></span> Class II (self-paid)</li>
+            <li><span class="sw-line grey"></span> Class I (government-funded)</li>
+          </ul>
+          <div class="chart-box" id="curve-box">
+            
+            <div id="curve-chart"></div>
           </div>
-          <div class="kpi">
-            <dt>Market value, 2030</dt>
-            <dd class="blue"><span id="kpi-v30">—</span><span class="unit" id="kpi-unit30">RMB million</span></dd>
-          </div>
-          <div class="kpi">
-            <dt>CAGR, 2024 to 2030</dt>
-            <dd><span id="kpi-cagr">—</span><span class="unit">a year</span></dd>
-          </div>
-          <div class="kpi">
-            <dt>Class II share, 2030</dt>
-            <dd class="blue"><span id="kpi-share">—</span><span class="unit">of total value</span></dd>
-          </div>
-        </dl>
-        <p class="doses-line">Total doses in 2024: <b id="kpi-doses">—</b> million, across 14 vaccines. Move a control below and every number on this page updates.</p>
+          <table class="sr-only" id="curve-data"></table>
+          <figcaption>Under the original assumptions, self-paid vaccine sales grow each year while the value of government-funded vaccines declines. The dashed line marks 2030.</figcaption>
+        </figure></div><p class="report-result">The model puts the market at <strong><span id="kpi-unit24"></span> <span id="kpi-v24"></span> billion</strong> in 2024 and <strong><span id="kpi-unit30"></span> <span id="kpi-v30"></span> billion</strong> in 2030. That implies <strong id="kpi-cagr"></strong> annual growth. Self-paid vaccines account for <strong id="kpi-share"></strong> of the 2030 total.</p><p class="vnote"><b>All numbers on this page are simulated.</b> The method is based on a vaccine market-sizing model I worked on during my internship at BenHealth. No figures, estimates or client information from that project are shown.</p>
       </div>
     </div>
 
     <main id="main" class="vwrap">
-      <section aria-labelledby="how-title">
-        <h2 class="sec" id="how-title">How the model works</h2>
-        <p class="sec-lead">Five steps, from doses to value. Scroll through the steps — or tap one — and the calculator beside them shows which control belongs to which step.</p>
+      
 
-        <nav class="flow" aria-label="The five model steps">
-          <button type="button" class="flow-node" data-step="1">
-            <span class="num">1</span><span class="ft">Start with doses</span>
-            <span class="fl">Base-year doses, 2024</span>
-          </button>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <button type="button" class="flow-node" data-step="2">
-            <span class="num">2</span><span class="ft">Grow the volumes</span>
-            <span class="fl">Each vaccine at its own rate</span>
-          </button>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <button type="button" class="flow-node" data-step="3">
-            <span class="num">3</span><span class="ft">Turn doses into value</span>
-            <span class="fl">Doses times price</span>
-          </button>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <button type="button" class="flow-node" data-step="4">
-            <span class="num">4</span><span class="ft">Group by class</span>
-            <span class="fl">Class I vs Class II</span>
-          </button>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <button type="button" class="flow-node" data-step="5">
-            <span class="num">5</span><span class="ft">Report the results</span>
-            <span class="fl">Total, CAGR, shares, EUR</span>
-          </button>
-        </nav>
+      
+
+      <section aria-labelledby="compare-title">
+        <h2 class="sec" id="compare-title">Class I vs Class II, vaccine by vaccine</h2>
+        <p class="sec-lead">The same result two ways: the class totals, then every vaccine behind them.</p>
+        <div class="split">
+          <figure class="vcard" style="margin-left:0;margin-right:0">
+            <h3 id="bars-title">Value by class, 2024 vs 2030</h3>
+            <p class="card-sub" id="bars-sub">RMB million · simulated</p>
+            <ul class="legend" aria-label="Legend">
+              <li><span class="sw-box"></span> 2024</li>
+              <li><span class="sw-box deep"></span> 2030</li>
+            </ul>
+            <div class="chart-box" id="bars-chart"></div>
+            <figcaption class="footnote">Class I shrinks in value by 2030 under the default settings; Class II grows. All values are simulated.</figcaption>
+          </figure>
+
+          <div class="vcard">
+            <h3>By vaccine</h3>
+            <p class="card-sub" id="table-sub">Market value, RMB million · simulated</p>
+            <table aria-describedby="table-sub">
+              <thead id="vm-table-head"></thead>
+              <tbody id="vm-table-body"></tbody>
+            </table>
+            <p class="footnote">Growth rates and prices are the simulated inputs of the model. In the real project, the base volumes came from public batch-release data and industry databases, combined with the firm’s own estimates.</p>
+          </div>
+        </div>
+      </section><section aria-labelledby="how-title">
+        <h2 class="sec" id="how-title">How the model works</h2>
+        <p class="sec-lead">The model starts with <strong id="kpi-doses"></strong> million doses in 2024. Each vaccine has its own growth rate, and the two classes have different price assumptions.</p>
+
+        
 
         <div class="lab">
           <div class="steps" id="steps">
@@ -115,14 +106,14 @@
               <h3>Grow the volumes</h3>
               <p>Each vaccine grows at its own annual rate to 2030. Class I volumes mostly shrink; Class II growth vaccines — herpes zoster, influenza, HPV — pull the other way.</p>
               <span class="chip">doses × (1 + growth)<sup>(year − 2024)</sup></span>
-              <p class="try"><b>Try it:</b> the volume growth adjustment adds the same shift to every vaccine’s own rate.</p>
+              
             </article>
             <article class="step-block" data-step="3" id="step-3">
               <span class="snum">3</span>
               <h3>Turn doses into value</h3>
               <p>Value is doses times price, with a yearly price change for each class. This is where Class II pulls away: a herpes zoster dose is priced at 1,300 RMB in the simulated inputs, a Class I dose at 8–30 RMB.</p>
               <span class="chip">doses × price × (1 + price change)<sup>(year − 2024)</sup></span>
-              <p class="try"><b>Try it:</b> set a price change for Class I and Class II separately.</p>
+              
             </article>
             <article class="step-block" data-step="4" id="step-4">
               <span class="snum">4</span>
@@ -135,13 +126,13 @@
               <h3>Report the results</h3>
               <p>Total value, growth, CAGR, class shares, and EUR at an input rate.</p>
               <span class="chip">CAGR = (2030 ÷ 2024)<sup>1/6</sup> − 1</span>
-              <p class="try"><b>Try it:</b> switch the reporting currency and set the exchange rate.</p>
+              
             </article>
           </div>
 
           <div class="calc" id="calc" aria-labelledby="try-title">
-            <h3 id="try-title">Try the model</h3>
-            <p class="calc-sub">The same formulas as my Excel model, computed in your browser. With the default settings, the results match the Excel model.</p>
+            <h3 id="try-title">Test your assumptions</h3>
+            <p class="calc-sub">These controls use the formulas from my Excel model. Changing an assumption also updates the charts and table above.</p>
 
             <div class="ctl-group" data-step="2">
               <div class="ctl-head"><span class="step-badge">Step 2</span><span>Grow the volumes</span></div>
@@ -194,56 +185,6 @@
 
             <button type="button" class="reset" id="vm-reset">Reset to defaults</button>
             <p class="sr-only" id="vm-live" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="curve-title">
-        <h2 class="sec" id="curve-title">One class grows, the other fades</h2>
-        <p class="sec-lead">Class II value climbs every year to 2030 while Class I drifts down — the two lines are the whole story of the model.</p>
-        <figure class="vcard" style="margin-left:0;margin-right:0">
-          <h3 id="curve-chart-title">Market value by year, by class</h3>
-          <p class="card-sub" id="curve-chart-sub">RMB million · simulated</p>
-          <ul class="legend" aria-label="Legend">
-            <li><span class="sw-line"></span> Class II (self-paid)</li>
-            <li><span class="sw-line grey"></span> Class I (government-funded)</li>
-          </ul>
-          <div class="chart-box" id="curve-box">
-            <div class="teal-box" id="teal-box">
-              <div class="tb-label">CAGR, 2024 to 2030</div>
-              <div class="tb-big" id="tb-cagr">—</div>
-              <div class="tb-line">Class II share in 2030: <b id="tb-share">—</b></div>
-            </div>
-            <div id="curve-chart"></div>
-          </div>
-          <table class="sr-only" id="curve-data"></table>
-          <figcaption class="footnote">Simulated values from the calculator above; move a control and the curves redraw. The dashed marker is 2030, the model’s end year.</figcaption>
-        </figure>
-      </section>
-
-      <section aria-labelledby="compare-title">
-        <h2 class="sec" id="compare-title">Class I vs Class II, vaccine by vaccine</h2>
-        <p class="sec-lead">The same result two ways: the class totals, then every vaccine behind them.</p>
-        <div class="split">
-          <figure class="vcard" style="margin-left:0;margin-right:0">
-            <h3 id="bars-title">Value by class, 2024 vs 2030</h3>
-            <p class="card-sub" id="bars-sub">RMB million · simulated</p>
-            <ul class="legend" aria-label="Legend">
-              <li><span class="sw-box"></span> 2024</li>
-              <li><span class="sw-box deep"></span> 2030</li>
-            </ul>
-            <div class="chart-box" id="bars-chart"></div>
-            <figcaption class="footnote">Class I shrinks in value by 2030 under the default settings; Class II grows. All values are simulated.</figcaption>
-          </figure>
-
-          <div class="vcard">
-            <h3>By vaccine</h3>
-            <p class="card-sub" id="table-sub">Market value, RMB million · simulated</p>
-            <table aria-describedby="table-sub">
-              <thead id="vm-table-head"></thead>
-              <tbody id="vm-table-body"></tbody>
-            </table>
-            <p class="footnote">Growth rates and prices are the simulated inputs of the model. In the real project, the base volumes came from public batch-release data and industry databases, combined with the firm’s own estimates.</p>
           </div>
         </div>
       </section>

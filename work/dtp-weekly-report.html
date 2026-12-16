@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-reading="weekly" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lorbrena DTP Weekly Report Automation — Sixian Song</title>
   <meta name="description" content="A Windows .exe that turns two weekly workbooks into the Lorbrena DTP report, with QA checks before export.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap">
+  
+  
+  
   <link rel="stylesheet" href="../css/site.css?v=27">
   <script src="../js/site.js?v=27" defer></script>
-  <script src="../js/stepper.js?v=27" defer></script>
+  
+<link rel="stylesheet" href="../css/font.css?v=58">
+<link rel="stylesheet" href="../css/reading.css?v=58">
+<script src="../js/zoom.js?v=58" defer></script>
 </head>
 <body class="work-body">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,15 +34,16 @@
     <div class="wrap">
       <section>
         <a class="back-link" href="../index.html#work">&larr; All work</a>
-        <p class="eyebrow">Pfizer (China) internship &middot; May to Aug 2026</p>
+        <div class="spread landscape"><div class="copy-column"><p class="eyebrow">Pfizer (China) internship &middot; May to Aug 2026</p>
         <h1>Lorbrena DTP Weekly Report Automation</h1>
         <p class="lead prose">A Windows application, packaged as a single .exe, that turns two weekly workbooks into the Lorbrena DTP (direct-to-patient) report, with quality checks before anything is exported.</p>
-        <ul class="tags" aria-label="Tags">
-          <li>Automation</li>
-          <li>Reporting</li>
-          <li>Pharma</li>
-        </ul>
-        <p class="note">All numbers on this page are made up for this example. The video and the screenshots show the original tool (version r21, August 2026), run on example input files. In the video, the Excel, PowerPoint and think-cell windows of the manual routine are re-drawn with the same made-up numbers. The report page is re-drawn in the layout of the weekly deck with the same made-up numbers. A few labels that the tool shows only in Chinese were translated into English. The pointer in the animations was added afterwards.</p>
+        </div><figure id="step-example" class="zoom-figure">
+              <a class="zoom-link" href="../images/dtp-weekly-report/report-page-example-full.webp" data-zoom data-zoom-width="3840" data-zoom-height="2160" aria-label="Open the deck page at full size">
+              <img src="../images/dtp-weekly-report/report-page-example.webp?v=3" width="1920" height="1080" alt="A DTP report page with three charts: DTP share of total sales by period, monthly sales split into days 1 to 24 and 25 to 31, and daily cumulative sales against Q4 and Q1 averages and earlier months." loading="eager">
+              <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Full size</span>
+              </a>
+              <figcaption><strong>One page of the exported deck.</strong> DTP contribution, monthly sales and daily cumulative sales, redrawn with simulated figures. Click or tap the page to see it at full size.</figcaption></figure></div>
+        <p class="note">All figures are simulated. The screenshots show the original tool (version r21, August 2026) with example files. The report page and the manual process in the video were redrawn. Some labels were translated into English, and the demo pointer was added afterwards.</p>
       </section>
 
       <section aria-labelledby="about-title">
@@ -50,16 +54,42 @@
         </div>
       </section>
 
-      <section aria-labelledby="watch-title">
-        <h2 id="watch-title">Watch the demo</h2>
-        <figure class="video-block">
-          <video controls controlslist="nodownload" oncontextmenu="return false" preload="metadata" playsinline width="1920" height="1080" poster="../images/dtp-weekly-report/video-poster.webp">
-            <source src="../videos/dtp-weekly-report-demo.mp4" type="video/mp4">
-            Your browser cannot play this video.
-          </video>
-          <figcaption>A walkthrough with voice: what DTP is, the weekly routine by hand in Excel and think-cell, the key rule, how the tool was packaged as a Windows .exe, the tool itself, the exports and the result. All figures in the video are made up.</figcaption>
-        </figure>
-      </section>
+      <section aria-labelledby="rule-title">
+        <h2 id="rule-title">The key rule</h2>
+        <div class="prose">
+          <p>A month in progress is compared with <strong class="notable">the same number of days</strong> in earlier periods (for example, the first 24 days of each month), against the previous months and quarterly averages. This way, a partial month is not read as a drop in sales.</p>
+        </div>
+      </section><section aria-labelledby="how-title"><h2 id="how-title">How it works</h2><ol class="sequence"><li class="spread step-row" id="step-load">
+              <div class="copy-column">
+                <p class="stepper-count">Step 1 of 3</p>
+                <h3>Load the two weekly workbooks</h3>
+                <p>The tool reads the fiscal month (AP), the cutoff date and the time progress, and lists the comparison lines it can draw.</p>
+              </div>
+              <figure>
+              <img src="../images/dtp-weekly-report/dtp-step1-load-still.webp?v=3" width="2732" height="1536" alt="Loading the two weekly workbooks: the tool reads the period and adds AP5 as a comparison line." loading="lazy">
+              
+              </figure>
+            </li><li class="spread step-row" id="step-generate">
+              <div class="copy-column">
+                <p class="stepper-count">Step 2 of 3</p>
+                <h3>Generate the report</h3>
+                <p>Five steps run in order, and the run summary and the QA checks appear. Nothing is exported until the checks pass.</p>
+              </div>
+              <figure>
+              <img src="../images/dtp-weekly-report/dtp-step2-generate-still.webp?v=3" width="2732" height="1536" alt="Generating the report: the five run steps turn to Ready, then the run summary and the QA checks fill in." loading="lazy">
+              
+              </figure>
+            </li><li class="spread step-row" id="step-export">
+              <div class="copy-column">
+                <p class="stepper-count">Step 3 of 3</p>
+                <h3>Export</h3>
+                <p>The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell; the deck is then saved to PDF from PowerPoint.</p>
+              </div>
+              <figure>
+              <img src="../images/dtp-weekly-report/dtp-step3-export-still.webp?v=3" width="2059" height="1030" alt="Exporting the think-cell deck: a chart in the exported deck is still a think-cell chart, and its datasheet already holds the new numbers." loading="lazy">
+              
+              </figure>
+            </li></ol></section>
 
       <section aria-labelledby="does-title">
         <h2 id="does-title">What it does</h2>
@@ -71,7 +101,7 @@
             <li>monthly trends and the daily cumulative trend;</li>
             <li>province results.</li>
           </ul>
-          <p>It runs QA checks before anything is exported. It then exports the report: an Excel workbook, and a 17-slide PowerPoint deck whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
+          <p>It runs QA checks before anything is exported. It then exports the report: <strong class="notable">an Excel workbook, and a 17-slide PowerPoint deck</strong> whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
         </div>
       </section>
 
@@ -83,83 +113,18 @@
         </div>
       </section>
 
-      <section aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <div class="stepper">
-          <div class="stepper-stage">
-            <button type="button" class="stepper-btn stepper-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <ol class="stepper-track" tabindex="0" aria-label="Steps">
-            <li class="stepper-item" id="step-load">
-              <div class="stepper-text">
-                <p class="stepper-count">Step 1 of 3</p>
-                <h3>Load the two weekly workbooks</h3>
-                <p>The tool reads the fiscal month (AP), the cutoff date and the time progress, and lists the comparison lines it can draw.</p>
-              </div>
-              <figure>
-              <picture>
-              <source srcset="../images/dtp-weekly-report/dtp-step1-load-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/dtp-weekly-report/dtp-step1-load.webp?v=2" width="1968" height="1106" alt="An animation of loading the two weekly workbooks: the tool reads the period and adds AP5 as a comparison line." loading="lazy">
-              </picture>
-              <figcaption>Loading the two weekly workbooks. The tool reads the period, and AP5 is added as a comparison line.</figcaption>
-              </figure>
-            </li>
-            <li class="stepper-item" id="step-generate">
-              <div class="stepper-text">
-                <p class="stepper-count">Step 2 of 3</p>
-                <h3>Generate the report</h3>
-                <p>Five steps run in order, and the run summary and the QA checks appear. Nothing is exported until the checks pass.</p>
-              </div>
-              <figure>
-              <picture>
-              <source srcset="../images/dtp-weekly-report/dtp-step2-generate-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/dtp-weekly-report/dtp-step2-generate.webp?v=2" width="1968" height="1106" alt="An animation of generating the report: the five run steps turn to Ready, then the run summary and the QA checks fill in." loading="lazy">
-              </picture>
-              <figcaption>Generating: the five steps turn to Ready, then the run summary and the QA checks fill in.</figcaption>
-              </figure>
-            </li>
-            <li class="stepper-item" id="step-export">
-              <div class="stepper-text">
-                <p class="stepper-count">Step 3 of 3</p>
-                <h3>Export</h3>
-                <p>The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell; the deck is then saved to PDF from PowerPoint.</p>
-              </div>
-              <figure>
-              <picture>
-              <source srcset="../images/dtp-weekly-report/dtp-step3-export-still.webp?v=2" media="(prefers-reduced-motion: reduce)">
-              <img src="../images/dtp-weekly-report/dtp-step3-export.webp?v=2" width="1968" height="984" alt="An animation of exporting the think-cell deck: a chart in the exported deck is still a think-cell chart, and its datasheet already holds the new numbers." loading="lazy">
-              </picture>
-              <figcaption>Exporting think-cell PPT: in the exported deck, each chart is still a think-cell chart, and its datasheet already holds the new numbers. The deck is re-drawn with made-up numbers.</figcaption>
-              </figure>
-            </li>
-            <li class="stepper-item" id="step-example">
-              <div class="stepper-text">
-                <p class="stepper-count">Example page</p>
-                <h3>One page of the exported deck</h3>
-                <p>One page of the deck, re-drawn with made-up numbers: DTP contribution, the monthly trend, and the daily running total against earlier periods.</p>
-              </div>
-              <figure>
-              <img src="../images/dtp-weekly-report/report-page-example.webp" width="1600" height="900" alt="A DTP report page with three charts: DTP share of total sales by period, monthly sales split into days 1 to 24 and 25 to 31, and daily cumulative sales against Q4 and Q1 averages and earlier months." loading="lazy">
-              </figure>
-            </li>
-            </ol>
-            <div class="stepper-dots"><button type="button" class="stepper-dot" aria-label="Go to step 1"></button><button type="button" class="stepper-dot" aria-label="Go to step 2"></button><button type="button" class="stepper-dot" aria-label="Go to step 3"></button><button type="button" class="stepper-dot" aria-label="Go to step 4"></button></div>
-            <button type="button" class="stepper-btn stepper-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-          <div class="stepper-thumbs" style="--n:4">
-          <button type="button" class="stepper-thumb"><img src="../images/dtp-weekly-report/dtp-step1-load-still.webp?v=2" width="1968" height="1106" alt="" loading="lazy" decoding="async"><span>Load workbooks</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/dtp-weekly-report/dtp-step2-generate-still.webp?v=2" width="1968" height="1106" alt="" loading="lazy" decoding="async"><span>Generate</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/dtp-weekly-report/dtp-step3-export-still.webp?v=2" width="1968" height="984" alt="" loading="lazy" decoding="async"><span>Export</span></button>
-          <button type="button" class="stepper-thumb"><img src="../images/dtp-weekly-report/report-page-example.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><span>Example page</span></button>
-          </div>
-        </div>
+      <section aria-labelledby="watch-title">
+        <h2 id="watch-title">Watch the demo</h2>
+        <figure class="video-block">
+          <video controls controlslist="nodownload" oncontextmenu="return false" preload="none" playsinline width="1920" height="1080" poster="../images/dtp-weekly-report/video-poster.webp?v=3">
+            <source src="../videos/dtp-weekly-report-demo.mp4?v=2" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <figcaption>A walkthrough with voice: what DTP is, the weekly routine by hand in Excel and think-cell, the key rule, how the tool was packaged as a Windows .exe, the tool itself, the exports and the result. All figures in the video are made up.</figcaption>
+        </figure>
       </section>
 
-      <section aria-labelledby="rule-title">
-        <h2 id="rule-title">The key rule</h2>
-        <div class="prose">
-          <p>A month in progress is compared with the same number of days in earlier periods (for example, the first 24 days of each month), against the previous months and quarterly averages. This way, a partial month is not read as a drop in sales.</p>
-        </div>
-      </section>
+      
 
     </div>
   </main>

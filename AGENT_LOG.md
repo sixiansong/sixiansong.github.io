@@ -883,3 +883,27 @@ Fix the vaccine market page, where the two cards in "Class I vs Class II, vaccin
 **Checked or changed**
 
 - 320, 340, 360, 375, 390, 480, 640, 768, 900, 901 and 1280 px: no element of any card past the screen edge, no sideways scrolling, the chart and table inside their cards, no console errors. Wider layouts are unchanged.
+
+## 2026-12-16 — Round 58: the owner's illustrated redesign, rail dragging, full-size deck page, sharper images
+
+Applied directly by Claude in the chat, at the owner's request ("这次直接实装").
+
+**Asked**
+
+Start from the owner's `sixian-illustrated.zip`. Let the Work and Projects rails move with a mouse drag or a sideways trackpad swipe, not only the button. On the DTP page, let the exported deck page open at full size so it can be read clearly, and narrow the text column of every step so the screenshots get more room. Put the College-Town home sales project last in Projects. Make every image sharper. Give the DTP demo video the same voice-over as the daily report video.
+
+**Agent produced**
+
+- The zip's pages, styles and images merged over `main`: self-hosted Inter (`css/font.css`, `css/inter.woff2`, `css/OFL.txt`), `css/hierarchy.css`, `css/reading.css`, the new detail-page layouts and their figure files. Kept from `main`: `tools.html`, the novel library page, the videos, `AGENTS.md`, this log and the README. The zip's preview-only absolute links (Personal tools, the two videos) were turned back into relative links.
+- `index.html`: College-Town is now the fourth Projects card, behind More work, with the button labels updated. `railSlider()` now also follows a mouse or pen drag (the row moves with the pointer, then settles on the nearer position; a drag never opens the card it started on) and a sideways trackpad swipe. Vertical scrolling, the button, keyboard use, touch swipes and the one-column layout below 680 px work as before.
+- DTP page: the deck page is a link that opens a full-size view (`js/zoom.js`, a `<dialog>`): fitted to the screen, click to zoom to 1920 px wide around the clicked point, Esc, the close button or the dark area to close, focus back on the page. Without JavaScript the link opens the image. A "Full size" badge and the caption say so. The step rows use a text column of 17% (at least 176 px) instead of 26%, so the screenshots are about 870 px wide instead of 744 px at 1440 px.
+- Sharper images, same pictures: the DTP step screenshots at their recorded size (2732 px, the export step 2059 px); the deck page at 1920 px on the page and 3840 px in the full-size view, rendered again from its source; the three daily-report figures at 1920 px from the source video (in the Excel picture, city and province names are letters, as before; the background slide now says "business analyst intern", as on the page); both video posters at 1920 px; the two notes animations on the novel page at their full recorded size, shown at half that width; the iRhythm stock chart shown at most 840 px wide (half its pixel width); the Becker and machine-translation posters' full-size links at 3456 and 3200 px wide.
+- DTP video: it already had the voice-over, in the same voice as the daily report video, but about 6 dB quieter (−22.4 against −16.4 LUFS) and in 24 kHz mono. The sound is now at −16.4 LUFS in 48 kHz stereo, like the daily video; the picture is unchanged. The link has `?v=2`.
+- Version queries: `?v=58` on the new stylesheets and script, `?v=3` on every replaced image.
+
+**Checked or changed**
+
+- 320, 375, 768, 1024, 1280 and 1440 px on all 11 pages: no sideways scrolling, no element past the screen edge, no console errors. Site crawl: no broken links or 404s.
+- Rails (both): mouse drag left and right, short drags snapping back, no leftover inline transform, no page change after a drag, a plain click still opening a project, sideways wheel forward and back, vertical wheel still scrolling the page, the button, and the one-column layout ignoring drags.
+- Full-size view: opens with the 3840 px image, zooms to 1920 px, closes with Esc, the button and the dark area, and returns focus.
+- New images compared with the old ones at the old size: the same pictures (mean difference 0.4 to 2.6 of 255).
