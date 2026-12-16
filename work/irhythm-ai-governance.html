@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Governance at iRhythm — Sixian Song</title>
+<meta name="description" content="A BDI 513 Data Storytelling team project: how iRhythm's stock reacted to FDA and Justice Department disclosures, and how its AI risk disclosure and oversight changed.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--ink:#0b1622;--body:#33475c;--muted:#6b7f93;--blue:#0e7ea8;--deep:#0a5d80;--teal:#12a594;--line:#e2edf3;--wash:#f2f8fa;--tag:#eaf4f7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.waves{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;inset:0;width:100%;height:100%}
+header.hero{position:relative;padding-bottom:64px}
+footer{position:relative;margin-top:96px;padding:72px 0 56px;text-align:center}
+footer .waves svg{transform:rotate(180deg) scaleY(-1)}
+nav{display:flex;align-items:center;gap:34px;padding:26px 0}
+nav .name{font-weight:700;color:var(--ink);font-size:17px;margin-right:auto;min-height:36px;display:flex;align-items:center}
+nav a.link{font-size:15px;padding:8px 2px}
+nav a.link:hover{color:var(--blue)}
+nav .mail{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px;color:var(--ink);background:rgba(255,255,255,.7)}
+nav .mail:hover{border-color:var(--blue);color:var(--blue)}
+.crumb{font-size:14px;color:var(--muted);margin:34px 0 26px}
+.crumb a{padding:8px 0}
+.crumb a:hover{color:var(--blue)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.06;letter-spacing:-.025em;color:var(--ink);font-weight:800;max-width:880px;margin:16px 0 22px}
+h1 .hl{color:var(--blue)}
+.lede{font-size:clamp(17px,2vw,20px);line-height:1.65;max-width:760px}
+.lede strong,.prose strong,.finding p strong{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-size:15.5px;font-weight:600;min-height:48px;transition:background .25s,color .25s,border-color .25s}
+.btn:hover .arr{animation:bounce .7s ease infinite}
+@keyframes bounce{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--deep)}
+.btn.ghost{border:1px solid #c9dde7;color:var(--ink);background:rgba(255,255,255,.75)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--tag);color:var(--deep);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;transition:background .45s,color .45s}
+.tags:hover .tag{background:var(--blue);color:#fff}
+.tags:hover .tag:nth-child(2){transition-delay:.12s}
+.tags:hover .tag:nth-child(3){transition-delay:.24s}
+.tags:hover .tag:nth-child(4){transition-delay:.36s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:rgba(255,255,255,.85)}
+.stat .n{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.02em;color:var(--blue);line-height:1}
+.stat .d{margin-top:10px;font-size:14.5px;line-height:1.5}
+.stat .d strong{color:var(--ink);font-weight:600}
+section{padding:64px 0 8px}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;color:var(--ink);font-weight:800;line-height:1.15;margin-bottom:18px}
+.prose{font-size:17.5px;line-height:1.75;max-width:780px}
+.prose+.prose{margin-top:16px}
+.steps,.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px 26px;background:#fff}
+.step .k{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+.step h3{font-size:19px;color:var(--ink);letter-spacing:-.01em;margin:12px 0 10px;line-height:1.3}
+.step p{font-size:15px;line-height:1.65}
+.findings{margin-top:12px;border-top:1px solid var(--line)}
+.finding{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:24px 56px;align-items:center;padding:44px 8px;border-bottom:1px solid var(--line)}
+.sheen{color:var(--ink);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 42%,var(--blue) 50%,var(--teal) 56%,var(--ink) 66%,var(--ink) 100%);background-size:280% 100%;background-position:110% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position 2.2s ease}
+.finding .big{font-size:clamp(56px,8vw,96px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.finding:hover .big,.more:hover .t{background-position:-30% 0}
+.finding h3{font-size:clamp(20px,2.4vw,25px);color:var(--ink);letter-spacing:-.015em;line-height:1.3;margin-bottom:10px}
+.finding p{font-size:16.5px;line-height:1.7;max-width:560px}
+figure{max-width:960px;margin:44px auto 0;min-width:0}
+.shot{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(10,93,128,.08)}
+.shot img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+figcaption{font-size:14px;color:var(--muted);line-height:1.65;margin:14px 0 0;padding:0 6px;overflow-wrap:break-word}
+figcaption strong{color:var(--ink);font-weight:600}
+.more{margin-top:72px;border:1px solid var(--line);border-radius:24px;padding:34px 36px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--wash)}
+.more .t{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.more .go{color:var(--blue);font-weight:600;font-size:15.5px;display:inline-flex;gap:8px;align-items:center;min-height:36px}
+.more:hover .go .arr{animation:bounce .7s ease infinite}
+footer .fmail{font-size:19px;font-weight:700;color:var(--blue);display:inline-block;padding:8px 4px}
+footer .fmail:hover{text-decoration:underline}
+footer .who{margin-top:12px;font-size:14.5px;color:var(--muted)}
+footer .course{margin:26px auto 0;font-size:12.5px;line-height:1.7;color:#93a7b8;max-width:720px}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr}.steps,.decisions{grid-template-columns:1fr}.finding{grid-template-columns:1fr;gap:14px;padding:36px 2px}nav{gap:18px;flex-wrap:wrap}nav .mail{display:none}section{padding-top:48px}.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.sources{margin-top:18px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:780px}
+.tablebox{margin-top:30px;border:1px solid var(--line);border-radius:20px;overflow-x:auto;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:760px}
+table.data th{background:var(--wash);color:var(--ink);font-weight:600;text-align:left;font-size:13.5px;padding:14px 16px;border-bottom:1px solid var(--line)}
+table.data td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data td.num,table.data th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.data td.num{color:var(--ink);font-weight:600}
+table.data td.date{white-space:nowrap;color:var(--ink)}
+.ev{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;border-radius:999px;background:var(--tag);color:var(--deep);font-size:13px;font-weight:700}
+.ev.reg{background:#22358f;color:#fff}
+table.gov{min-width:700px}
+table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.timeline{margin-top:30px;border-top:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:10px 32px;padding:22px 6px;border-bottom:1px solid var(--line)}
+.tl .yr{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tl h3{font-size:18px;color:var(--ink);letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.tl p{font-size:16px;line-height:1.7;max-width:640px}
+.bars{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:26px 28px 22px;background:#fff;max-width:780px}
+.bars h3{font-size:17px;color:var(--ink);letter-spacing:-.01em;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:14px;padding:5px 0;font-size:15px}
+.bar .y{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bar .track{height:14px;border-radius:999px;background:var(--wash);overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3c5fbf,#22358f)}
+.bar .v{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.chart-shot img{background:#fff}
+@media (max-width:820px){.tl{grid-template-columns:1fr;gap:4px}.bars{padding:22px 18px}}
+@media (max-width:400px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="none" fill="none"><g stroke-width="1.6">
+    <path d="M-60 560 C 420 470, 900 300, 1500 -40" stroke="#bfe0ec"/><path d="M-60 600 C 440 500, 940 330, 1500 10" stroke="#a8d8e6"/>
+    <path d="M-60 640 C 460 535, 980 365, 1500 60" stroke="#cde9dd"/><path d="M-60 515 C 400 435, 860 265, 1500 -95" stroke="#d7ecf3"/>
+    <path d="M-60 680 C 480 570, 1020 400, 1500 115" stroke="#b9e2d8"/><path d="M-60 470 C 380 400, 820 230, 1500 -150" stroke="#e3f2f6"/>
+    <path d="M-60 720 C 500 605, 1060 440, 1500 170" stroke="#d3ecec"/></g></svg></div>
+  <div class="wrap">
+    <nav>
+      <a class="name" href="https://sixiansong.github.io/">Sixian Song</a>
+      <a class="link" href="../index.html#work">Work</a>
+      <a class="link" href="../index.html#about">About</a>
+      <a class="mail" href="mailto:sixians2@illinois.edu">sixians2@illinois.edu</a>
+    </nav>
+    <p class="crumb"><a href="../index.html#projects">Projects</a> &nbsp;/&nbsp; AI Governance at iRhythm</p>
+    <p class="eyebrow">Data storytelling &middot; Course team project</p>
+    <h1>Has iRhythm strengthened <span class="hl">its AI governance?</span></h1>
+    <p class="lede">For BDI 513 Data Storytelling, our team studied <strong>iRhythm Technologies</strong>, whose Zio heart monitor relies on an FDA-cleared deep-learning algorithm to read ECG signals. We asked when regulatory concerns became public, <strong>how investors reacted</strong>, how the company&rsquo;s annual reports describe <strong>AI risk</strong>, and who oversees its AI.</p>
+    <div class="tags" style="margin-top:30px"><span class="tag">Event study</span><span class="tag">SEC filings</span><span class="tag">Wolfram</span><span class="tag">Data storytelling</span></div>
+    <div class="stats">
+      <div class="stat"><div class="n">&minus;13%</div><p class="d"><strong>IRTC in three trading days</strong> after the FDA warning-letter 8-K, while the S&amp;P 500 rose 1.8%.</p></div>
+      <div class="stat"><div class="n">5</div><p class="d"><strong>Disclosure events</strong> dated from SEC filings and measured against the market, 2022&ndash;2024.</p></div>
+      <div class="stat"><div class="n">FY2018</div><p class="d"><strong>Earliest verified</strong> explicit AI risk passage in iRhythm&rsquo;s annual reports.</p></div>
+      <div class="stat"><div class="n">0 &rarr; 36</div><p class="d"><strong>&ldquo;AI&rdquo; mentions</strong> in the risk factors, from FY2019&ndash;2022 to FY2025.</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>The question</h2>
+    <p class="prose">iRhythm&rsquo;s Zio AT patch records the heart continuously, and its ZEUS algorithm separates critical cardiac events from noise so physicians can act quickly. In May 2023 the company disclosed a <strong>Justice Department subpoena</strong> and an <strong>FDA warning letter</strong> about the Zio AT service; new FDA inspection findings (Form 483s) followed in August 2024.</p>
+    <p class="prose">Our course track was AI exposure and AI policy: when an AI-driven medical service comes under scrutiny, does it show up in the stock price, in the company&rsquo;s risk disclosures and in who oversees the AI? This page reflects our first presentation (November 2026). The final adds what moved the stock before two of the filings, the proxy-statement record of AI oversight, and five policy recommendations.</p>
+  </section>
+
+  <section>
+    <h2>What became public, and how the stock reacted</h2>
+    <p class="prose">We dated each disclosure from its SEC filing and measured iRhythm&rsquo;s stock (IRTC) against the market over the same three-day window. Four of the five events are regulatory; the first, an earnings guidance cut, is there for comparison.</p>
+    <div class="tablebox">
+      <table class="data">
+        <thead><tr><th></th><th>Day 0</th><th>What became public</th><th>Filing</th><th class="num">3-day, vs. market</th><th class="num">3-day, market model</th><th class="num">Day 0 volume</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ev">A</span></td><td class="date">Nov 2, 2022</td><td>Guidance cut for Zio AT &mdash; earnings, not regulatory</td><td>Earnings release</td><td class="num">&minus;12.6%</td><td class="num">&minus;10.7%</td><td class="num">4.8&times;</td></tr>
+          <tr><td><span class="ev reg">B</span></td><td class="date">May 5, 2023</td><td>Justice Department subpoena</td><td>10-Q, same evening as earnings</td><td class="num">&minus;5.1%</td><td class="num">&minus;5.8%</td><td class="num">2.3&times;</td></tr>
+          <tr><td><span class="ev reg">C</span></td><td class="date">May 31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">&minus;8.0%</td><td class="num">&minus;7.9%</td><td class="num">2.1&times;</td></tr>
+          <tr><td><span class="ev reg">C2</span></td><td class="date">Jun 6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">&minus;3.2%</td><td class="num">&minus;3.0%</td><td class="num">5.6&times;</td></tr>
+          <tr><td><span class="ev reg">D</span></td><td class="date">Aug 2, 2024</td><td>New FDA Form 483s</td><td>10-Q, same evening as earnings</td><td class="num">&minus;12.7%</td><td class="num">&minus;10.1%</td><td class="num">3.7&times;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sources">Day 0 is the first trading day after each filing; all were filed after 4 pm ET. Three-day return = abnormal return from day &minus;1 to day +1: IRTC minus SPY, or minus a market model fitted on days &minus;210 to &minus;11. Volume = day-0 volume divided by the median day. Returns: Wolfram FinancialData; filing times: SEC EDGAR.</p>
+
+    <figure>
+      <div class="shot chart-shot"><img src="../images/irhythm-ai-governance/irtc-vs-sp500-2022-2026.png" width="1680" height="880" loading="lazy" alt="Line chart of weekly closes from 2022 to 2026, indexed to January 2022: iRhythm (IRTC) in navy and the S&amp;P 500 in orange, with dashed lines at events A, B, C and D. IRTC drops at each dashed line and ends near 120, while the S&amp;P 500 rises steadily to about 160."></div>
+      <figcaption><strong>IRTC dropped at each disclosure, 2022&ndash;2026.</strong> Over the whole period IRTC ends about 20% above January 2022, while the S&amp;P 500 is up about 60%. Source: Yahoo Finance weekly closes; S&amp;P 500 cross-checked with FRED.</figcaption>
+    </figure>
+
+    <div class="findings" style="margin-top:40px">
+      <article class="finding"><div class="big sheen">&minus;8.0%</div><div><h3>The cleanest case: the FDA warning letter</h3><p>The 8-K came out after the close on May 30, 2023, with no other iRhythm news in the window. Over our standard three days IRTC fell <strong>8.0 points behind the market</strong> (7.9 with the market model); over days 0 to +2 it was 15.6 points behind.</p></div></article>
+      <article class="finding"><div class="big sheen">5&ndash;13 pts</div><div><h3>Regulatory news hurt, but not uniquely</h3><p>The regulatory disclosures put IRTC <strong>5 to 13 points below the market</strong> in three days. Yet the earnings guidance cut (A) moved it just as much, and B and D came out the same evening as earnings &mdash; so size alone does not show the regulatory news mattered more.</p></div></article>
+      <article class="finding"><div class="big sheen">5.6&times;</div><div><h3>The busiest day was the FDA posting</h3><p>When the FDA published the full letter on June 6, 2023, the price move was smaller (&minus;3.2%), but trading volume was <strong>5.6 times a normal day</strong>, the heaviest of the period. Two team members computed this event independently and got the same result.</p></div></article>
+    </div>
+
+    <figure>
+      <div class="shot chart-shot"><img src="../images/irhythm-ai-governance/fda-letter-window-2023.png" width="1548" height="1052" loading="lazy" alt="Line chart of daily closes from May 16 to June 9, 2023, indexed to May 30: after the FDA warning-letter 8-K on May 30, iRhythm (navy) falls to about 87 by June 2 while the S&amp;P 500 (orange) rises to about 102."></div>
+      <figcaption><strong>Event C up close.</strong> IRTC fell 13.2% by June 2 while the S&amp;P 500 rose 1.8%. This is consistent with the market pricing in governance risk; it is not proof of cause. Source: Yahoo Finance daily closes, cross-checked with Stooq and FRED; filing times from SEC EDGAR.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>How the AI risk wording changed</h2>
+    <p class="prose">We read the risk factors (Item 1A) of every annual report from FY2016 to FY2025. A passage counts as <strong>explicit AI risk</strong> only if it uses AI terminology, describes an adverse risk and ties it directly to iRhythm&rsquo;s own system.</p>
+    <div class="timeline">
+      <div class="tl"><div class="yr">FY2016&ndash;17</div><div><h3>Machine-learning risk, recorded separately</h3><p>The reports already discuss performance failures of a &ldquo;machine-learned&rdquo; analytics engine, but without explicit AI wording.</p></div></div>
+      <div class="tl"><div class="yr">FY2018</div><div><h3>First verified explicit AI risk</h3><p>The same risk factor links &ldquo;new capabilities incorporating artificial intelligence&rdquo; to performance problems and errors.</p></div></div>
+      <div class="tl"><div class="yr">FY2023</div><div><h3>A dedicated AI risk factor</h3><p>It names the Zio AT service and flags flawed algorithms, insufficient data and biased datasets. &ldquo;Negative outcomes&rdquo; remains broad.</p></div></div>
+      <div class="tl"><div class="yr">FY2024&ndash;25</div><div><h3>Named regulations and mechanisms</h3><p>FY2024 adds the compliance impact of the EU AI Act; FY2025 names model drift, explainability limits and re-identification risk.</p></div></div>
+    </div>
+    <div class="bars" role="img" aria-label="Standalone AI mentions in iRhythm's Item 1A risk factors: zero in each of FY2019 to FY2022, then 11 in FY2023, 22 in FY2024 and 36 in FY2025.">
+      <h3>&ldquo;AI&rdquo; mentions in the risk factors</h3>
+      <div class="bar"><span class="y">FY2019</span><span class="track"><span class="fill" style="width:0.0%"></span></span><span class="v">0</span></div>
+      <div class="bar"><span class="y">FY2020</span><span class="track"><span class="fill" style="width:0.0%"></span></span><span class="v">0</span></div>
+      <div class="bar"><span class="y">FY2021</span><span class="track"><span class="fill" style="width:0.0%"></span></span><span class="v">0</span></div>
+      <div class="bar"><span class="y">FY2022</span><span class="track"><span class="fill" style="width:0.0%"></span></span><span class="v">0</span></div>
+      <div class="bar"><span class="y">FY2023</span><span class="track"><span class="fill" style="width:30.6%"></span></span><span class="v">11</span></div>
+      <div class="bar"><span class="y">FY2024</span><span class="track"><span class="fill" style="width:61.1%"></span></span><span class="v">22</span></div>
+      <div class="bar"><span class="y">FY2025</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">36</span></div>
+    </div>
+    <p class="sources">Counts use standalone uppercase &ldquo;AI&rdquo; only; earlier reports can spell the term out. More detailed wording is not evidence of realized harm or of effective controls. Source: iRhythm Form 10-K, Item 1A, FY2016&ndash;FY2025 (SEC EDGAR).</p>
+  </section>
+
+  <section>
+    <h2>Who oversees AI at iRhythm?</h2>
+    <p class="prose">Public records show who owns each control, and also how much is still unverified. This is where our final work picks up.</p>
+    <div class="tablebox">
+      <table class="data gov">
+        <thead><tr><th>Control</th><th>What public records show</th><th>Still unverified</th></tr></thead>
+        <tbody>
+          <tr><td>Algorithm release</td><td>Design Quality owns design controls. Regulatory Affairs reviews major changes.</td><td>Who gives final approval to release the ZEUS algorithm</td></tr>
+          <tr><td>Serious event reporting</td><td>Complaint specialists assess whether an event must be reported. A supervisor handles first escalation.</td><td>Final filing sign-off and the on-time rate</td></tr>
+          <tr><td>Performance monitoring</td><td>Post-Market Quality reviews sensitivity. The FDA found that some errors were left out.</td><td>Who verifies that the data are complete</td></tr>
+          <tr><td>Corrective action</td><td>AF sensitivity breached its limit at 88.710%. No corrective action had begun at inspection.</td><td>The current trigger, owner and response time</td></tr>
+          <tr><td>Board oversight</td><td>The full Board receives AI updates. The governance committee reports on quality at least once a year.</td><td>Which clinical safety metrics reach the Board</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sources">Sources: FDA warning letter (2023) and Forms 483 (2024), iRhythm 2026 proxy statement and governance committee charter, iRhythm role descriptions.</p>
+  </section>
+
+  <section>
+    <h2>How we worked</h2>
+    <div class="steps">
+      <div class="step"><p class="k">Dated every disclosure</p><h3>Filing times from SEC EDGAR</h3><p>Each event is tied to its EDGAR acceptance time. All were filed after 4 pm Eastern, so day 0 is the next trading day, and every number in the deck lists its filing for checking.</p></div>
+      <div class="step"><p class="k">Measured against the market</p><h3>Two return methods in Wolfram</h3><p>Abnormal returns are IRTC minus SPY and IRTC minus a market model fitted on days &minus;210 to &minus;11, using the course&rsquo;s event-study helpers. Reporting both keeps us from picking the larger number.</p></div>
+      <div class="step"><p class="k">Read the filings closely</p><h3>One rule, verbatim quotes</h3><p>Every annual report was classified with the same three-part rule, and excerpts are quoted word for word, so each claim about AI risk wording can be checked against the filing.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tools</h2>
+    <div class="tags"><span class="tag">Wolfram (FinancialData)</span><span class="tag">SEC EDGAR</span><span class="tag">Yahoo Finance and FRED</span><span class="tag">PowerPoint</span></div>
+    <a class="more" href="../index.html#projects"><span class="t sheen">More work</span><span class="go">Back to all projects <span class="arr">&rarr;</span></span></a>
+  </section>
+</main>
+
+<footer>
+  <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="none" fill="none"><g stroke-width="1.6">
+    <path d="M-60 560 C 420 470, 900 300, 1500 -40" stroke="#bfe0ec"/><path d="M-60 600 C 440 500, 940 330, 1500 10" stroke="#a8d8e6"/>
+    <path d="M-60 640 C 460 535, 980 365, 1500 60" stroke="#cde9dd"/><path d="M-60 515 C 400 435, 860 265, 1500 -95" stroke="#d7ecf3"/>
+    <path d="M-60 680 C 480 570, 1020 400, 1500 115" stroke="#b9e2d8"/><path d="M-60 470 C 380 400, 820 230, 1500 -150" stroke="#e3f2f6"/>
+    <path d="M-60 720 C 500 605, 1060 440, 1500 170" stroke="#d3ecec"/></g></svg></div>
+  <div class="wrap">
+    <a class="fmail" href="mailto:sixians2@illinois.edu">sixians2@illinois.edu</a>
+    <p class="who">Sixian Song &middot; MSBA, University of Illinois Urbana-Champaign</p>
+    <p class="course">A team project for BDI 513 Data Storytelling at UIUC (Fall 2026), first presentation. Prices: Wolfram FinancialData and Yahoo Finance, cross-checked with Stooq and FRED. Filings: SEC EDGAR.</p>
+  </div>
+</footer>
+</body>
+</html>
