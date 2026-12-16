@@ -866,3 +866,20 @@ Add the owner's BDI 513 Data Storytelling team presentation (iRhythm, AI governa
 
 - Projects slider and detail page: 95 checks at 14 widths — equal card sizes matching Internship, the cover's figure clear of its chart, More work / Previous work and Show less, keyboard order and focus, Enter, reduced motion, no JavaScript, touch swipe and tap, the two sliders independent; detail page without sideways scrolling from 320 to 1280 px, images loading, back links landing on the right sections.
 - Regression: Internship slider, Projects interaction (181), hero and Projects layout, round 55 home checks. Remaining failures are tests that still count three projects, plus the known redraw-rate check (no GPU on the test machine). Site crawl: 11 pages, no broken links or 404s.
+
+## 2026-12-16 — Round 57: vaccine page on 320 px phones
+
+Applied directly by Claude in the chat, at the owner's request.
+
+**Asked**
+
+Fix the vaccine market page, where the two cards in "Class I vs Class II, vaccine by vaccine" ran past the right edge of the screen at 320 px.
+
+**Agent produced**
+
+- `css/vaccine.css`: below 900 px the two-card grid uses `minmax(0,1fr)` instead of `1fr`, so the cards can shrink to the screen instead of growing to their content's widest size. Below 360 px the cards use slightly smaller padding and the table slightly smaller type and cell padding, so it fits inside its card.
+- `work/vaccine-market-model.html`: only the stylesheet version query, `vaccine.css?v=27` to `?v=28`, so browsers load the new rules. Nothing else on the page changed.
+
+**Checked or changed**
+
+- 320, 340, 360, 375, 390, 480, 640, 768, 900, 901 and 1280 px: no element of any card past the screen edge, no sideways scrolling, the chart and table inside their cards, no console errors. Wider layouts are unchanged.
