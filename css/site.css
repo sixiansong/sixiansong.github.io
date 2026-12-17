@@ -264,6 +264,13 @@ figcaption { margin-top: 0.6rem; font-size: 0.875rem; font-weight: 300; font-sty
   .js .stepper-thumbs { display: flex; overflow-x: auto; gap: 0.5rem; padding-bottom: 0.25rem; }
   .stepper-thumb { flex: 0 0 8.5rem; }
 }
+/* Phones: each step dot is 44px tall to tap. The padding is transparent and the dot itself is drawn
+   in the middle at its usual size. */
+@media (max-width: 40em) {
+  .js .stepper-dot { height: auto; padding: calc((44px - 0.6rem) / 2) 0; border: 0; border-radius: 0; background: none; }
+  .js .stepper-dot::before { content: ""; display: block; box-sizing: border-box; width: 100%; height: 0.6rem; border: 1px solid var(--line); border-radius: 0.3rem; background: #fff; }
+  .js .stepper-dot[aria-current="true"]::before { background: var(--accent); border-color: var(--accent); }
+}
 @media (prefers-reduced-motion: reduce) { .stepper-dot { transition: none; } }
 
 /* Single-picture panel: same frame as the step viewer */

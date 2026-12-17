@@ -9,13 +9,14 @@
   
   
   
-  <link rel="stylesheet" href="../css/site.css?v=27">
+  <link rel="stylesheet" href="../css/site.css?v=76">
   <link rel="stylesheet" href="../css/vaccine.css?v=28">
   <script src="../js/site.js?v=27" defer></script>
   <script src="../js/vaccine-model.js?v=27" defer></script>
 <link rel="stylesheet" href="../css/font.css?v=58">
 <link rel="stylesheet" href="../css/reading.css?v=71">
-  <link rel="stylesheet" href="../css/zoom.css?v=61">
+  <link rel="stylesheet" href="../css/zoom.css?v=76">
+<link rel="stylesheet" href="../css/nav.css?v=76">
   <script src="../js/zoom.js?v=61" defer></script>
 </head>
 <body class="vac">
@@ -25,17 +26,25 @@
       <div class="vwrap">
         <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html">Sixian Song</a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul class="nav-list">
-          <li><a href="../index.html#work" aria-current="page">Work</a></li>
-          <li><a href="../index.html#about">About</a></li>
-        </ul>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="tn-brand" href="../index.html">Sixian Song</a>
+        <div class="tn-links">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#about">About</a>
+          <a class="tn-linkedin" href="https://www.linkedin.com/in/sixian-song" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+            <span class="tn-word">LinkedIn</span>
+            <svg class="tn-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5l9-9M4.5 3.5h8v8"/></svg>
+            <svg class="tn-li" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.8 2h16.4Q22 2 22 3.8v16.4Q22 22 20.2 22H3.8Q2 22 2 20.2V3.8Q2 2 3.8 2M5 9.4h3.1V19H5zM6.55 4.7a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 1 0 0-3.56M10.1 9.4H13v1.3h.04q.84-1.58 2.92-1.58 3.6 0 3.6 4.32V19h-3.1v-5.1q0-2.1-1.55-2.1-1.75 0-1.75 2.2v5H10.1Z"/></svg>
+          </a>
+          <a class="tn-mail" href="mailto:sixians2@illinois.edu" aria-label="Email Sixian Song">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="3"/><path d="m3.2 6.3 7.5 5.7q1.3 1 2.6 0l7.5-5.7"/></svg>
+            <span class="tn-word">Email</span>
+          </a>
+        </div>
       </nav>
     </div>
   </header>
-        <a class="vback" href="../index.html#work">← All work</a>
+        <a class="back-all" href="../index.html#work">&larr; All work</a>
         <p class="veyebrow">BenHealth (Shanghai) Medical Consulting · Industry Research Intern · Jun to Aug 2025</p>
         <div class="spread landscape"><div class="copy-column"><h1>Self-paid vaccines <span class="hl">carry the market</span></h1>
         <p class="subtitle">China’s vaccine market, 2024–2030</p><p class="vlead">The model estimates the value of 14 vaccines in China by combining dose volumes and prices. I rebuilt the Excel calculations here using simulated inputs.</p><div class="mypart">

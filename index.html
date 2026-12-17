@@ -262,6 +262,7 @@
   .job .role{font-weight:700;font-size:18px;letter-spacing:-.01em}
   .job .when{color:var(--faint);font-size:14px;font-weight:500;white-space:nowrap}
   .job .org{margin-top:3px;color:var(--muted);font-size:15.5px}
+  @media (max-width:600px){.job .row{flex-direction:column;align-items:flex-start;gap:2px}}
   /* Experience dots: the line draws down and each dot pops in with a ripple when the list scrolls into view; pointing at a role lifts its dot */
   .job::before{transition:scale .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
   .job::after{content:"";position:absolute;left:-30px;top:8px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:2px solid var(--dot,#98a2b3);opacity:0;pointer-events:none}

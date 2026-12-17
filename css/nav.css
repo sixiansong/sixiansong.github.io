@@ -1,0 +1,79 @@
+/* Top navigation and "All work" back link shared by every page except the home page.
+   The navigation copies the home page's own (index.html): Sixian Song | Work | About | LinkedIn | Email,
+   with the same sizes, spacing and phone layout (LinkedIn and Email become icons below 520px). */
+
+nav.top-nav.top-nav.top-nav {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap;
+  gap: 16px; width: 100%; margin: 0; padding: 22px 0;
+  background: none; border: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.top-nav .tn-brand {
+  font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.65;
+  color: #111; text-decoration: none; padding: 8px 0; white-space: nowrap;
+}
+.top-nav .tn-brand:hover { text-decoration: underline; text-decoration-color: #1747c4; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.top-nav .tn-links { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; }
+.top-nav .tn-links a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 10px 14px; border: 0; border-radius: 999px; background: none;
+  font-size: 15px; font-weight: 500; line-height: 1.65; letter-spacing: normal;
+  color: #111; text-decoration: none; white-space: nowrap;
+}
+.top-nav .tn-links a:hover { background: #eef1f6; color: #111; text-decoration: none; }
+.top-nav .tn-links svg { flex: none; display: block; }
+.top-nav .tn-links .tn-li { display: none; }
+.top-nav .tn-links .tn-out { margin-top: -1px; }
+.top-nav .tn-links a.tn-mail { padding: 9px 17px; gap: 8px; border: 1px solid #e6eaf0; background: rgba(255,255,255,.9); }
+.top-nav .tn-links a.tn-mail:hover { border-color: #cfd8e3; background: #fff; }
+.top-nav .tn-links a.tn-linkedin:is(:hover, :focus-visible) { color: #155daf; }
+.top-nav a:focus-visible { outline: 2px solid #096baa; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .top-nav .tn-out { transition: transform .2s ease; }
+  .top-nav .tn-linkedin:is(:hover, :focus-visible) .tn-out { transform: translate(1.5px, -1.5px); }
+}
+@media (max-width: 820px) {
+  .top-nav .tn-links a:not(.tn-mail) { padding: 10px 10px; }
+}
+@media (min-width: 520px) and (max-width: 620px) {
+  .top-nav .tn-links { gap: 3px; }
+  .top-nav .tn-links a:not(.tn-mail) { padding-inline: 8px; }
+  .top-nav .tn-links a.tn-mail { padding-inline: 12px; }
+}
+@media (max-width: 519px) {
+  nav.top-nav.top-nav.top-nav { gap: 4px; padding-block: 18px; }
+  .top-nav .tn-links { gap: clamp(2px, 1vw, 5px); }
+  .top-nav .tn-links a:not(.tn-mail) { padding: 0 7px; min-width: 44px; font-size: 14px; }
+  .top-nav .tn-links a.tn-mail, .top-nav .tn-links a.tn-linkedin { width: 44px; height: 44px; padding: 0; }
+  .top-nav .tn-links .tn-li { display: block; }
+  .top-nav .tn-links .tn-out, .top-nav .tn-links .tn-word { display: none; }
+  .top-nav .tn-links .tn-mail svg { width: 19px; height: 19px; }
+}
+@media (max-width: 354px) {
+  .top-nav .tn-brand { font-size: 15px; }
+  nav.top-nav.top-nav.top-nav, .top-nav .tn-links { gap: 0; }
+  .top-nav .tn-links a:not(.tn-mail) { padding-inline: 4px; }
+}
+
+/* The pages built on site.css wrap the navigation in their old header; the header adds no space of its own. */
+header.site-header.site-header { padding: 0; }
+header.site-header .header-inner.header-inner { display: block; padding-block: 0; }
+/* No extra space between the navigation and the back link on any page. */
+.work-page .wrap > section:has(> a.back-all:first-child),
+.sch .hero-inner:has(> a.back-all),
+header:has(> a.back-all:first-child) { padding-top: 0; }
+
+/* "← All work": the same link in the same place above the title on every project page.
+   The text sits 12px below the navigation and 26px above what follows; the padding makes the link
+   44px tall to tap without moving the text. */
+a.back-all.back-all {
+  display: block; width: max-content; max-width: 100%;
+  margin: 0 0 14px; padding: 12px 0;
+  font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: normal;
+  color: #111; text-decoration: none; background: none; border: 0;
+}
+a.back-all.back-all:hover { text-decoration: underline; text-decoration-color: #1747c4; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a.back-all.back-all:focus-visible { outline: 2px solid #096baa; outline-offset: 2px; }
+a.back-all.back-all + * { margin-top: 0; }

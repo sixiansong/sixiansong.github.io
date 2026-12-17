@@ -123,6 +123,20 @@ table.events tbody tr.is-on .ev:not(.reg){box-shadow:0 0 0 4px rgba(10,93,128,.1
 table.events tbody tr.is-on td.num::after{background:#22358f}
 table.events tbody tr.is-on td.vol::after{background:#0e7ea8}
 @media (prefers-reduced-motion:reduce){table.events *,table.events td.num::after{transition:none!important}}
+/* Phones: drop the Filing and market-model columns so "What became public" gets the room */
+.swipe-hint{display:none;margin:30px 0 -18px;font-size:13.5px;font-weight:500;color:#111}
+.swipe-hint.is-shown{display:block}
+@media (max-width:599px){
+  table.data.events{min-width:0}
+  table.events :is(th,td):nth-child(4),table.events :is(th,td):nth-child(6){display:none}
+  table.events :is(th,td){padding:12px 6px}
+  table.events :is(th,td):first-child{padding-left:10px}
+  table.events :is(th,td):last-child{padding-right:10px}
+  table.data.events :is(th,th.num,td.date){white-space:normal}
+  table.data.events th{vertical-align:bottom}
+  table.events td.num::after{right:6px;top:39px;width:calc((100% - 12px) * var(--v,0))}
+  table.events td.vol::after{right:10px;width:calc((100% - 16px) * var(--v,0))}
+}
 table.gov{min-width:700px}
 table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 .timeline{margin-top:30px;border-top:1px solid var(--line)}
@@ -143,7 +157,8 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="../css/font.css?v=58">
 <link rel="stylesheet" href="../css/reading.css?v=71">
-  <link rel="stylesheet" href="../css/zoom.css?v=61">
+  <link rel="stylesheet" href="../css/zoom.css?v=76">
+<link rel="stylesheet" href="../css/nav.css?v=76">
   <script src="../js/zoom.js?v=61" defer></script>
 </head>
 <body>
@@ -154,13 +169,23 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
     <path d="M-60 680 C 480 570, 1020 400, 1500 115" stroke="#b9e2d8"/><path d="M-60 470 C 380 400, 820 230, 1500 -150" stroke="#e3f2f6"/>
     <path d="M-60 720 C 500 605, 1060 440, 1500 170" stroke="#d3ecec"/></g></svg></div>
   <div class="wrap">
-    <nav>
-      <a class="name" href="../index.html">Sixian Song</a>
-      <a class="link" href="../index.html#work">Work</a>
-      <a class="link" href="../index.html#about">About</a>
-      <a class="mail" href="mailto:sixians2@illinois.edu">sixians2@illinois.edu</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="tn-brand" href="../index.html">Sixian Song</a>
+      <div class="tn-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a class="tn-linkedin" href="https://www.linkedin.com/in/sixian-song" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+          <span class="tn-word">LinkedIn</span>
+          <svg class="tn-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5l9-9M4.5 3.5h8v8"/></svg>
+          <svg class="tn-li" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.8 2h16.4Q22 2 22 3.8v16.4Q22 22 20.2 22H3.8Q2 22 2 20.2V3.8Q2 2 3.8 2M5 9.4h3.1V19H5zM6.55 4.7a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 1 0 0-3.56M10.1 9.4H13v1.3h.04q.84-1.58 2.92-1.58 3.6 0 3.6 4.32V19h-3.1v-5.1q0-2.1-1.55-2.1-1.75 0-1.75 2.2v5H10.1Z"/></svg>
+        </a>
+        <a class="tn-mail" href="mailto:sixians2@illinois.edu" aria-label="Email Sixian Song">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="3"/><path d="m3.2 6.3 7.5 5.7q1.3 1 2.6 0l7.5-5.7"/></svg>
+          <span class="tn-word">Email</span>
+        </a>
+      </div>
     </nav>
-    <p class="crumb"><a href="../index.html#projects">Projects</a> &nbsp;/&nbsp; AI Governance at iRhythm</p>
+    <a class="back-all" href="../index.html#work">&larr; All work</a>
     <div class="spread landscape"><div class="copy-column"><p class="eyebrow">Data storytelling &middot; Course team project</p>
     <h1>Has iRhythm strengthened <span class="hl">its AI governance?</span></h1>
     <p class="lede">For BDI 513 Data Storytelling, our team studied <strong>iRhythm Technologies</strong>, whose Zio heart monitor relies on an FDA-cleared deep-learning algorithm to read ECG signals. We asked when regulatory concerns became public, <strong>how investors reacted</strong>, how the company&rsquo;s annual reports describe <strong>AI risk</strong>, and who oversees its AI.</p>
@@ -188,15 +213,16 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
   <section>
     <h2>What became public, and how the stock reacted</h2>
     <p class="prose">We dated <strong>five disclosures</strong> from their SEC filings and measured iRhythm&rsquo;s stock (IRTC) against the market over the same three-day window. Four of the five events are regulatory; the first, an earnings guidance cut, is there for comparison.</p>
+    <p class="swipe-hint" id="events-hint">Swipe to see more &rarr;</p>
     <div class="tablebox">
       <table class="data events">
         <thead><tr><th></th><th>Day 0</th><th>What became public</th><th>Filing</th><th class="num">3-day, vs. market</th><th class="num">3-day, market model</th><th class="num">Day 0 volume</th></tr></thead>
         <tbody>
-          <tr><td><span class="ev">A</span></td><td class="date">Nov 2, 2022</td><td>Guidance cut for Zio AT &mdash; earnings, not regulatory</td><td>Earnings release</td><td class="num">&minus;12.6%</td><td class="num">&minus;10.7%</td><td class="num vol">4.8&times;</td></tr>
-          <tr><td><span class="ev reg">B</span></td><td class="date">May 5, 2023</td><td>Justice Department subpoena</td><td>10-Q, same evening as earnings</td><td class="num">&minus;5.1%</td><td class="num">&minus;5.8%</td><td class="num vol">2.3&times;</td></tr>
-          <tr class="central"><td><span class="ev reg">C</span></td><td class="date">May 31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">&minus;8.0%</td><td class="num">&minus;7.9%</td><td class="num vol">2.1&times;</td></tr>
-          <tr><td><span class="ev reg">C2</span></td><td class="date">Jun 6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">&minus;3.2%</td><td class="num">&minus;3.0%</td><td class="num vol">5.6&times;</td></tr>
-          <tr><td><span class="ev reg">D</span></td><td class="date">Aug 2, 2024</td><td>New FDA Form 483s</td><td>10-Q, same evening as earnings</td><td class="num">&minus;12.7%</td><td class="num">&minus;10.1%</td><td class="num vol">3.7&times;</td></tr>
+          <tr><td><span class="ev">A</span></td><td class="date">Nov&nbsp;2, 2022</td><td>Guidance cut for Zio AT &mdash; earnings, not regulatory</td><td>Earnings release</td><td class="num">&minus;12.6%</td><td class="num">&minus;10.7%</td><td class="num vol">4.8&times;</td></tr>
+          <tr><td><span class="ev reg">B</span></td><td class="date">May&nbsp;5, 2023</td><td>Justice Department subpoena</td><td>10-Q, same evening as earnings</td><td class="num">&minus;5.1%</td><td class="num">&minus;5.8%</td><td class="num vol">2.3&times;</td></tr>
+          <tr class="central"><td><span class="ev reg">C</span></td><td class="date">May&nbsp;31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">&minus;8.0%</td><td class="num">&minus;7.9%</td><td class="num vol">2.1&times;</td></tr>
+          <tr><td><span class="ev reg">C2</span></td><td class="date">Jun&nbsp;6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">&minus;3.2%</td><td class="num">&minus;3.0%</td><td class="num vol">5.6&times;</td></tr>
+          <tr><td><span class="ev reg">D</span></td><td class="date">Aug&nbsp;2, 2024</td><td>New FDA Form 483s</td><td>10-Q, same evening as earnings</td><td class="num">&minus;12.7%</td><td class="num">&minus;10.1%</td><td class="num vol">3.7&times;</td></tr>
         </tbody>
       </table>
     </div>
@@ -315,6 +341,9 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
     cell=c;t.classList.add('is-on');setRow(c.parentNode);setCol(c);
   });
   document.addEventListener('click',function(e){if(row&&!t.contains(e.target))off()});
+  var box=t.parentNode,hint=document.getElementById('events-hint');
+  function fit(){if(hint)hint.classList.toggle('is-shown',box.scrollWidth>box.clientWidth+1)}
+  fit();window.addEventListener('resize',fit);
 })();
 </script>
 </body>
