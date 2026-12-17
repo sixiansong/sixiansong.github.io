@@ -1071,3 +1071,22 @@ Move the step text to the top of its column. Put translucent floating < and > bu
 
 - 14 checks at 820, 900, 1024, 1260 and 1512 px: arrows on the card and centred, < hidden on step 1, > moves to step 2, text at the top, < clear of the step text at every width, no sideways scrolling; in the large view the arrows show, > and → go to steps 3 and 4 and move the page viewer, > is disabled on step 4, ← back to step 1, Esc closes on the step the view ended on, no arrows for a single figure, no page errors.
 - All 26 enlargeable figures still open and close at 1512 px and on a 390 px phone; the DTP deck page's 13 checks pass; no layout change on other pages; all 11 pages without sideways scrolling.
+
+## 2026-12-17 — Round 68: iRhythm page "My part", no presentation wording, new home card figure
+
+Applied directly by Claude in the chat, from the owner's written instructions.
+
+**Asked**
+
+1. `work/irhythm-ai-governance.html`: add a "My part" section before "The question", with the owner's sentence and the team line; delete every sentence that mentions "first presentation" or "our final", then check that the text still reads well.
+2. `index.html`, iRhythm card: "−13%" becomes "−8.0 pts", the caption "vs. the market, 3 days around the FDA warning letter", and the screen-reader text to match.
+
+**Agent produced**
+
+- "My part" (same two-column chapter layout as "The question"), the owner's text word for word, with "Team: Sixian Song, Duyuen Zhao, Aiqi Wang, Yiqing Liu" below.
+- Removed: "This page reflects our first presentation (November 2026)." with the sentence after it, "The final adds what moved the stock…", which only made sense with it; "This is where our final work picks up." In the footer credit, which also names the course and the data sources, only ", first presentation" was cut, so the credit stays. No other mention of either phrase on the site.
+- Home card: figure "−8.0 pts" (the "pts" smaller, like the "%" before), caption as given, screen-reader text "The stock fell 8.0 percentage points behind the market over the three trading days around the FDA warning letter". The number is slightly smaller and the caption wraps to the left of the mini chart, so neither runs into it at 390, 700, 1024 or 1512 px. The figure matches the page ("IRTC fell 8.0 points behind the market" over the standard three days).
+
+**Checked or changed**
+
+- Home page rails and Projects checks pass; all 11 pages at 320 to 1440 px without sideways scrolling; site crawl without broken links.
