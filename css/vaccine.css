@@ -242,3 +242,16 @@
   .vac .menu-toggle { background: #fff; border-color: #000; color: #000; }
 }
 .vac .vhero { padding: 0 0 8px; }
+
+/* By-vaccine table: a faint tint follows the pointer, and the matching Class I or Class II total row deepens slightly with it */
+@media (hover:hover){
+  .vac #vm-table-body tr > *{transition:background-color .2s ease}
+  .vac #vm-table-body .cls-tag{transition:box-shadow .2s ease}
+  .vac #vm-table-body tr:not(.total):hover > *{background:#f6f7fe}
+  .vac #vm-table-body tr:not(.total):hover .cls-tag{box-shadow:0 0 0 3px rgba(0,0,200,.09)}
+  .vac #vm-table-body tr:not(.total):hover .cls-tag.grey{box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+  .vac #vm-table-body:has(tr:not(.total):hover .cls-tag.grey) tr.total:nth-last-child(3) > *,
+  .vac #vm-table-body:has(tr:not(.total):hover .cls-tag:not(.grey)) tr.total:nth-last-child(2) > *,
+  .vac #vm-table-body tr.total:hover > *{background:#e8eafa}
+}
+@media (prefers-reduced-motion:reduce){.vac #vm-table-body tr > *,.vac #vm-table-body .cls-tag{transition:none}}
