@@ -1244,3 +1244,16 @@ Applied directly by Claude in the chat, from the owner's request: "这个表里�
 **Checked or changed**
 
 - Hovering Influenza (Class II) and DTaP (Class I) tints the row and the right total row, and everything returns to normal when the pointer leaves; no console errors.
+
+## 2026-12-17 — Round 78: vaccine names on one line in the "By vaccine" table
+
+Applied directly by Claude in the chat. The owner asked why "Pneumococcal conjugate (PCV13)" took two lines, with its II tag on the second, and wanted it on one normal line.
+
+**Agent produced**
+
+- `css/vaccine.css` (`?v=78`): from 600px wide, each vaccine name and its class tag stay on one line; the first column takes the room it needs, and the table still fits its card.
+- `js/vaccine-model.js` (`?v=78`): the last word of each name and its tag are kept together. On phones, where four columns leave too little room, a long name can still wrap, but the tag never ends up on a line by itself.
+
+**Checked or changed**
+
+- At 600, 1024 and 1280px, all 14 names sit on one line; at 320 to 390px only Japanese encephalitis, Meningococcal polysaccharide and Pneumococcal conjugate (PCV13) wrap, and no tag is left alone. No sideways scrolling at any width and no console errors.
