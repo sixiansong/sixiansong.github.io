@@ -1188,3 +1188,22 @@ Applied directly by Claude in the chat, from the owner's instructions. Only the 
 **Checked or changed**
 
 - At 1280 and 390 px (fourth cards opened with the More work buttons), every tag on all eight cards stays on one line and each card's tags stay in one row.
+
+## 2026-12-17 — Round 75: Schneider "My part", plain-English terms on the two Pfizer pages
+
+Applied by Claude in the chat; the owner reviewed the changes before they were committed. Text only, no invented content.
+
+**Asked**
+
+1. `work/schneider-healthcare-research.html`: add a "My part" section after the opening, formatted like the iRhythm page's, with the owner's sentence.
+2. `work/pfizer-daily-sales-report.html` and `work/dtp-weekly-report.html`: explain abbreviations and company jargon in a few words where each first appears; ask about any term that is unclear.
+
+**Agent produced**
+
+- Schneider: new first section "My part" ("I researched China's healthcare policies and market data on medical labs and infectious-disease hospitals, and put the findings together for the sales team."), heading on the left and text on the right as on the iRhythm page, stacked on phones. A few lines of page-only CSS lay out this section; nothing else on the page changed.
+- Pfizer daily report: "franchise (the lung cancer business)", with the meaning confirmed by the owner; "PowerPoint charts built with think-cell (a chart add-in for PowerPoint)"; "Attainment (sales as a share of the monthly target) … units (boxes sold) …".
+- DTP report: "DTP contribution (DTP's share of total sales)", "Codex (an AI coding assistant)", "time progress (how much of the month has passed)", "QA (quality) checks", "think-cell (a chart add-in for PowerPoint)", "PyInstaller (a tool that turns Python code into a program)". "BAI" removed from the text at the owner's request ("one DTP workbook"). DTP, TTH and AP were already explained on the page. The screenshots, animations and video still show the tool's own labels, which the owner chose to leave.
+
+**Checked or changed**
+
+- All 11 pages at 320 to 1440 px without sideways scrolling; the new section checked at 1280 and 390 px.

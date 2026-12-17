@@ -14,6 +14,12 @@
   <script src="../js/site.js?v=27" defer></script>
 <link rel="stylesheet" href="../css/font.css?v=58">
 <link rel="stylesheet" href="../css/reading.css?v=71">
+<style>
+  /* My part, laid out like the My part section on the iRhythm page: heading on the left, text on the right */
+  .sch .my-part .wrap{display:grid;grid-template-columns:26% minmax(0,1fr);gap:0 5%;align-items:start}
+  .sch .my-part p{margin:0;font-size:17px;line-height:1.62;max-width:76ch;color:var(--ink)}
+  @media (max-width:760px){.sch .my-part .wrap{grid-template-columns:1fr;gap:12px}}
+</style>
   <link rel="stylesheet" href="../css/zoom.css?v=61">
   <script src="../js/zoom.js?v=61" defer></script>
 </head>
@@ -122,6 +128,13 @@
 </div>
 
 <main id="main">
+  <section class="block my-part">
+    <div class="wrap">
+      <h2>My part</h2>
+      <p>I researched China&rsquo;s healthcare policies and market data on medical labs and infectious-disease hospitals, and put the findings together for the sales team.</p>
+    </div>
+  </section>
+
   <!-- 01 · Market -->
   <section class="block">
     <div class="wrap">
