@@ -1175,3 +1175,16 @@ Each new figure matches its project page (93.5% of 2030 value; the 2025 forecast
 **Checked or changed**
 
 - At 1280 and 390 px (fourth cards opened with the More work buttons): every description is at most two lines, every title one line, and on the Projects cards the figure and caption stay clear of the graphic on the right.
+
+## 2026-12-17 — Round 74: four tag labels on the home page cards
+
+Applied directly by Claude in the chat, from the owner's instructions. Only the tag text in `index.html` changed; nothing else.
+
+- BenHealth card: "Forecasting" → "Excel".
+- DTP card: "Reporting" → "Python" (the Pfizer daily card keeps its own "Reporting").
+- Becker's card: "Human review" → "SQL".
+- College-Town card: "Web" → "pandas".
+
+**Checked or changed**
+
+- At 1280 and 390 px (fourth cards opened with the More work buttons), every tag on all eight cards stays on one line and each card's tags stay in one row.
