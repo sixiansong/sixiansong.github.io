@@ -60,7 +60,7 @@
         <h2 id="about-title">About the tool</h2>
         <div class="prose">
           <p>DTP (Direct to Patient) counts the sales that reach patients through pharmacies rather than hospitals. TTH is total sales to hospitals and pharmacies, so DTP divided by TTH shows how much of Lorbrena&rsquo;s sales come through this channel. The DTP report tracks this every week, for the whole country and for each key province.</p>
-          <p>This was my second tool during the same Pfizer (China) internship, built with Codex (an AI coding assistant).</p>
+          <p>This was my second tool during the same Pfizer (China) internship, built with Codex (an AI coding assistant). The team used it.</p>
         </div>
       </section>
 
@@ -80,7 +80,7 @@
               <div class="copy-column">
                 <p class="stepper-count">Step 1 of 3</p>
                 <h3>Load the two weekly workbooks</h3>
-                <p>The tool reads the fiscal month (AP), the cutoff date and the time progress (how much of the month has passed), and lists the comparison lines it can draw.</p>
+                <p>The analyst loads one DTP workbook and one TTH history workbook. The tool reads the fiscal month (AP), the cutoff date and the time progress (how much of the month has passed), and lists the comparison lines it can draw.</p>
               </div>
               <figure>
               <img src="../images/dtp-weekly-report/dtp-step1-load-still.webp?v=3" width="2732" height="1536" alt="Loading the two weekly workbooks: the tool reads the period and adds AP5 as a comparison line." loading="lazy">
@@ -90,7 +90,7 @@
               <div class="copy-column">
                 <p class="stepper-count">Step 2 of 3</p>
                 <h3>Generate the report</h3>
-                <p>Five steps run in order, and the run summary and the QA (quality) checks appear. Nothing is exported until the checks pass.</p>
+                <p>Five steps run in order and build the DTP and TTH totals, DTP contribution, the monthly and daily cumulative trends and the province results. The run summary and the QA (quality) checks then appear; nothing is exported until the checks pass.</p>
               </div>
               <figure>
               <img src="../images/dtp-weekly-report/dtp-step2-generate-still.webp?v=3" width="2732" height="1536" alt="Generating the report: the five run steps turn to Ready, then the run summary and the QA checks fill in." loading="lazy">
@@ -100,7 +100,7 @@
               <div class="copy-column">
                 <p class="stepper-count">Step 3 of 3</p>
                 <h3>Export</h3>
-                <p>The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell (a chart add-in for PowerPoint); the deck is then saved to PDF from PowerPoint.</p>
+                <p>The tool writes an Excel workbook and a 17-slide PowerPoint deck whose charts are updated through think-cell (a chart add-in for PowerPoint); the deck is then saved to PDF from PowerPoint. The Excel file has a &ldquo;chart data&rdquo; sheet with exactly the numbers sent to think-cell, and after export the tool checks every chart and rejects an incomplete deck.</p>
               </div>
               <figure>
               <img src="../images/dtp-weekly-report/dtp-step3-export-still.webp?v=3" width="2059" height="1030" alt="Exporting the think-cell deck: a chart in the exported deck is still a think-cell chart, and its datasheet already holds the new numbers." loading="lazy">
@@ -108,25 +108,11 @@
               </figure>
             </li></ol></section>
 
-      <section aria-labelledby="does-title">
-        <h2 id="does-title">What it does</h2>
-        <div class="prose">
-          <p>The tool is a Windows application that runs locally on the laptop. The analyst loads one DTP workbook and one TTH history workbook. The tool then detects:</p>
-          <ul class="bullets">
-            <li>the cutoff date, the fiscal month (AP) and the time progress;</li>
-            <li>DTP and TTH totals, and DTP contribution (DTP divided by TTH);</li>
-            <li>monthly trends and the daily cumulative trend;</li>
-            <li>province results.</li>
-          </ul>
-          <p>It runs QA checks before anything is exported. It then exports the report: <strong class="notable">an Excel workbook, and a 17-slide PowerPoint deck</strong> whose charts are updated through think-cell and which is saved to PDF from PowerPoint.</p>
-        </div>
-      </section>
 
       <section aria-labelledby="delivered-title">
         <h2 id="delivered-title">Packaged as a Windows .exe</h2>
         <div class="prose">
-          <p>I built and tested the tool on my Mac with Codex. The team works on Windows laptops without Python, so I packaged it with PyInstaller (a tool that turns Python code into a program) as a single Windows .exe. On a company laptop, the analyst unzips one folder and double-clicks to start.</p>
-          <p>The tool runs locally on the laptop and uses the laptop&rsquo;s own Excel, PowerPoint and think-cell for the exports. The Excel export has a &ldquo;chart data&rdquo; sheet with exactly the numbers sent to think-cell, and after export the tool checks every chart and rejects an incomplete deck. The team used it.</p>
+          <p>I built the tool on my Mac, but the team works on Windows laptops without Python, so I packaged it with PyInstaller (a tool that turns Python code into a program) as a single Windows .exe. On a company laptop, the analyst unzips one folder and double-clicks to start.</p>
         </div>
       </section>
 

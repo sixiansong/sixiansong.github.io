@@ -1268,3 +1268,15 @@ Applied by Claude in the chat; the owner reviewed screenshots before the commit.
 **Checked or changed**
 
 - Both pages at 1280 and 390 px without sideways scrolling; section order on the DTP page is About the tool, Before the tool, The key rule, How it works.
+
+## 2026-12-17 — Round 80: Schneider, DTP and Pfizer daily pages trimmed
+
+Applied by Claude in the chat after the owner approved a written plan ("按建议") and reviewed screenshots. Text only; no new facts; styles and layout unchanged.
+
+- `work/schneider-healthcare-research.html`: the body is now three blocks. 01 Market & policy is unchanged. 02 "Why labs need such reliable power" keeps only the office / data center / medical lab comparison: the "Standard" (GB) row and the hospital-lab vs ICL comparison were removed. 03 "Where the demand lands" (kicker now "Industry chain and regions") keeps the chain and the three region types, and opens with the page's existing sentence on China's tiered infectious-disease treatment network. The P1–P4 power-class section and the two-hospital section (with the 1+5+N diagram and the −10 to −20 Pa and 24-hour cards) were removed. The opening chart and My part are unchanged.
+- `work/dtp-weekly-report.html`: "What it does" was merged into "How it works" and removed. Step 1 now names the two workbooks; Step 2 lists what the run builds; Step 3 is the one place that describes the Excel and 17-slide deck export, and now also mentions the "chart data" sheet and the chart check. "Packaged as a Windows .exe" keeps only why and how it was packaged and how to open it. "The team used it." moved to the end of "About the tool".
+- `work/pfizer-daily-sales-report.html`: the opening note is now one sentence, "All figures, files and screenshots on this page are simulated." "About 2 hours" remains only in the subtitle and in "The result". The result caption reads "Before and after, every working day and at the start of each month." The repeated "All figures in the video are simulated." was removed from the video caption.
+
+**Checked or changed**
+
+- All three pages at 1280 and 390 px without sideways scrolling or console errors.

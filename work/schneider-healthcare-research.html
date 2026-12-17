@@ -205,7 +205,6 @@
             <p>High (minutes)</p>
           </div>
           <div class="row"><p class="r-k">Load</p><p>Mostly linear</p></div>
-          <div class="row"><p class="r-k">Standard</p><p>GB 50052</p></div>
           <div class="row"><p class="r-k">Concern</p><p>Comfort and lighting</p></div>
         </div>
 
@@ -217,7 +216,6 @@
             <p>Very low (millisecond switchover)</p>
           </div>
           <div class="row"><p class="r-k">Load</p><p>Constant IT load</p></div>
-          <div class="row"><p class="r-k">Standard</p><p>GB 50174</p></div>
           <div class="row"><p class="r-k">Concern</p><p>No data loss</p></div>
         </div>
 
@@ -229,117 +227,21 @@
             <p>Very low: millisecond switchover plus long-term continuity</p>
           </div>
           <div class="row"><p class="r-k">Load</p><p>Complex: centrifuge surges and harmonics</p></div>
-          <div class="row"><p class="r-k">Standard</p><p>GB 50346 and GB 50333</p></div>
           <div class="row"><p class="r-k">Concern</p><p>Air pressure, sample viability, accurate results</p></div>
         </div>
       </div>
-
-      <h3 class="subhead">Priorities differ by type of lab</h3>
-      <div class="priorities">
-        <div>
-          <h3>Top-tier (Grade 3A) hospital lab</h3>
-          <p><b>24/7 continuity.</b> One UPS covers the whole automated line, because samples such as blood are time-sensitive.</p>
-        </div>
-        <div>
-          <h3>ICL, such as KingMed and Dian</h3>
-          <p><b>Runs like a factory:</b> cost and availability. Often in converted factory buildings, where harmonics from variable-frequency equipment can disturb precise instruments.</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 03 · Biosafety -->
+  <!-- 03 · Chain and regions -->
   <section class="block">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker"><span class="idx">03</span>Power classes · GB 50346</p>
-          <h2>Biosafety level sets the power class.</h2>
-        </div>
-        <p class="sec-intro">The higher the biosafety level, the less the building may rely on a single supply. At <b>P4, dual supply plus emergency power</b> protects the safety systems themselves.</p>
-      </div>
-
-      <div class="steps">
-        <div class="step s1"><div class="p">P1</div><p>Reliable supply; backup only where equipment needs it.</p></div>
-        <div class="step s2"><div class="p">P2</div><p>Class II load or better; backup for cabinets and cold storage.</p></div>
-        <div class="step s3"><div class="p">P3</div><p>Reliable backup power for safety systems.</p></div>
-        <div class="step s4"><div class="p">P4</div><p>Dual supply plus emergency power for key safety systems.</p></div>
-      </div>
-      <div class="steps-note">
-        <span>Lower biosafety level</span>
-        <span class="arrow">Higher biosafety level &rarr;</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · Two buildings -->
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker"><span class="idx">04</span>Infectious-disease hospitals</p>
-          <h2>Two buildings, two power logics.</h2>
-        </div>
-        <p class="sec-intro">An infectious-disease hospital treats patients inside pressure-controlled zones. A specialty disease-prevention institute screens and watches. <b>Only one of them can never let the air go still.</b></p>
-      </div>
-
-      <div class="two">
-        <div class="col">
-          <h3>Infectious-disease hospital</h3>
-          <p class="sub">Treatment, severe and complex cases, clinical research.</p>
-          <div class="row"><p class="r-k">Layout</p><p>Green, yellow and red zones, negative-pressure wards, clean labs, separate CT rooms.</p></div>
-          <div class="row"><p class="r-k">Typical equipment</p><p>Ventilators, ECMO, large imaging, central monitoring.</p></div>
-          <div class="row">
-            <p class="r-k">Energy demand</p>
-            <div class="demand"><i style="width:92%;background:var(--pine)"></i></div>
-            <p><b>Very high:</b> 24-hour ventilation, energy-heavy negative-pressure systems, key equipment never loses power.</p>
-          </div>
-        </div>
-        <div class="col alt">
-          <h3>Specialty disease-prevention institute</h3>
-          <p class="sub">Screening, surveillance, chronic infectious-disease management, technical guidance.</p>
-          <div class="row"><p class="r-k">Layout</p><p>Clinics, testing labs, health-education halls, mobile screening vehicles.</p></div>
-          <div class="row"><p class="r-k">Typical equipment</p><p>Digital X-ray, automated biochemistry analyzers, cold storage.</p></div>
-          <div class="row">
-            <p class="r-k">Energy demand</p>
-            <div class="demand"><i style="width:44%;background:var(--celadon)"></i></div>
-            <p><b>Medium:</b> lab monitoring, vaccine and drug cold chains.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="layout">
-        <div>
-          <h3>The national &ldquo;1+5+N&rdquo; layout</h3>
-          <p class="sub">China&rsquo;s infectious-disease treatment network is built in tiers — one national center, regional centers, and at least one high-level hospital in every province.</p>
-          <div class="tiers" role="img" aria-label="Tier diagram: one national center at the top, regional centers covering seven regions in the middle, and at least one high-level infectious-disease hospital per province at the base.">
-            <div class="tier t1"><div class="t-name">National</div><div class="t-desc">One national center</div></div>
-            <div class="tier t2"><div class="t-name">Regional</div><div class="t-desc">Centers covering seven regions</div></div>
-            <div class="tier t3"><div class="t-name">Provincial (N)</div><div class="t-desc">At least one high-level infectious-disease hospital per province</div></div>
-          </div>
-        </div>
-        <div>
-          <div class="fact">
-            <div class="f-num">&minus;10 to &minus;20<span class="unit"> Pa</span></div>
-            <p><b>Pressure difference</b> negative-pressure wards must keep — the ventilation load behind the energy bill.</p>
-          </div>
-          <div class="fact">
-            <div class="f-num">24<span class="unit"> hours</span></div>
-            <p><b>Peacetime&ndash;emergency dual use</b> since SARS (2003) and COVID-19 (2020): normal wards, convertible into fully enclosed treatment centers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 · Chain -->
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker"><span class="idx">05</span>The industry chain</p>
+          <p class="kicker"><span class="idx">03</span>Industry chain and regions</p>
           <h2>Where the demand lands.</h2>
         </div>
+        <p class="sec-intro">China&rsquo;s infectious-disease treatment network is built in tiers — one national center, regional centers, and at least one high-level hospital in every province.</p>
         <p class="sec-intro">Hospital labs — clinical laboratory, pathology, nuclear medicine — and ICLs sit downstream. Schneider&rsquo;s healthcare unit works <b>upstream and midstream</b>: the infrastructure those labs run on.</p>
       </div>
 
