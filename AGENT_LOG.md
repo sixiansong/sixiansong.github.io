@@ -1232,3 +1232,15 @@ Applied by Claude in the chat; the owner reviewed screenshots at 390 and 1280 px
 - At 1280 and 390 px, the navigation and back link are in the same place on all ten pages, and the navigation links have the same measured sizes as on the home page.
 - All 11 pages at 320 to 1440 px without sideways scrolling; every enlarged-image view opens and closes; the Pfizer step arrows pass 14/14; no broken links.
 - On a touch phone, tapping the top edge of a step dot and the corner of a "Full size" button both work.
+
+## 2026-12-17 — Round 77: a light hover on the vaccine page's "By vaccine" table
+
+Applied directly by Claude in the chat, from the owner's request: "这个表里也做交互，不用很夸张，有点淡淡的反应就行" — interaction on this table too, nothing dramatic, just a light response.
+
+**Agent produced**
+
+- `css/vaccine.css` (`?v=77` on the vaccine page): on screens with a mouse, the row under the pointer gets a very light blue tint. Its I/II class tag gets a thin soft ring, and the matching Class I or Class II total row at the bottom deepens slightly. Pointing at a total row deepens it the same way. Transitions are 0.2 s, and none with reduced motion. CSS only, so it keeps working when the table is rebuilt after the assumptions change. Phones are unchanged.
+
+**Checked or changed**
+
+- Hovering Influenza (Class II) and DTaP (Class I) tints the row and the right total row, and everything returns to normal when the pointer leaves; no console errors.
