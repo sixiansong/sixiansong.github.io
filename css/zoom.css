@@ -45,6 +45,14 @@ html:has(.lightbox[open]){overflow:hidden}
 }
 /* Small charts: the button sits on the corner, clear of the numbers */
 .zoom-host > .zoom-badge.is-corner{top:-12px!important;right:-12px;bottom:auto}
+/* Phones and touch screens: an 8px transparent ring of padding makes the button at least 44px to tap;
+   the visible pill is drawn inside that ring, so it keeps its size and place. */
+@media (hover:none),(max-width:767px){
+  .zoom-badge{padding:13px 17px 13px 16px;right:0;bottom:0;background:none!important;box-shadow:none!important}
+  .zoom-badge::before{content:"";position:absolute;inset:8px;z-index:-1;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px -2px rgba(17,34,68,.35),0 0 0 1px #d5deec}
+  .zoom-host > .zoom-badge,.zoom-badge.is-small{padding:14px}
+  .zoom-host > .zoom-badge.is-corner{top:-20px!important;right:-20px}
+}
 @media (prefers-reduced-motion:reduce){.zoom-host > .zoom-badge{transition:none}}
 
 /* Arrows in the large view, for pictures from a step viewer */

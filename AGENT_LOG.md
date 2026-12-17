@@ -1207,3 +1207,28 @@ Applied by Claude in the chat; the owner reviewed the changes before they were c
 **Checked or changed**
 
 - All 11 pages at 320 to 1440 px without sideways scrolling; the new section checked at 1280 and 390 px.
+
+## 2026-12-17 — Round 76: one navigation, one back link, phone fixes
+
+Applied by Claude in the chat; the owner reviewed screenshots at 390 and 1280 px before the commit. UI only; no content or overall style changed.
+
+**Asked**
+
+1. The same top navigation on every page as on the home page (Sixian Song | Work | About | LinkedIn | Email), shown directly on phones with no Menu button.
+2. The same "← All work" back link (to the home page's #work) in the same place above the title on every project page, replacing the "Projects / …" breadcrumbs (Becker's, iRhythm, College-Town), "← Projects" (machine translation) and "Home / Personal tools" (tools page).
+3. iRhythm event table on phones (under 600px): hide "Filing" and "3-day, market model" so "What became public" is wider; if it still does not fit, add "Swipe to see more →" above it.
+4. Home Experience list on phones: every date on its own line under the role.
+5. Tap targets on phones at least 44px tall ("← All work", the "Full size" buttons, the step dots), enlarged with padding only, with no visible change.
+
+**Agent produced**
+
+- New `css/nav.css` (`?v=76`), linked from `tools.html` and all nine project pages. It holds a copy of the home page's navigation (same sizes, spacing, hover states and phone layout, LinkedIn and Email as icons below 520px), and the shared `a.back-all` link. The old navigation markup, the Menu buttons and the breadcrumbs were replaced. `js/site.js` already does nothing when no Menu button is present. The navigation lines up with each page's own text column. The back link sits directly under the navigation, with its text 12px below it and 26px above what follows, on every page. On the tools page this removes the header's top padding, so its title moved up.
+- `work/irhythm-ai-governance.html`: under 600px the two columns are hidden, the cells are tighter, the headers and dates may wrap (the month and day stay together), and the comparison bars follow the new padding. The table fits without scrolling at 390px. A "Swipe to see more →" line appears above it only when the table is still wider than its box (for example at 375px, or 600 to 760px where the full table scrolls).
+- `index.html`: under 600px each Experience row stacks, with the date under the role.
+- `css/zoom.css` (`?v=76`): on touch screens and under 768px the "Full size" button gets an 8px transparent ring of padding (45×45, or 104×44 with its label). The visible pill is drawn inside the ring, so its size and position are unchanged. `css/site.css` (`?v=76`): under 40em each step dot is 44px tall through transparent padding, and the dot itself is drawn at its usual size.
+
+**Checked or changed**
+
+- At 1280 and 390 px, the navigation and back link are in the same place on all ten pages, and the navigation links have the same measured sizes as on the home page.
+- All 11 pages at 320 to 1440 px without sideways scrolling; every enlarged-image view opens and closes; the Pfizer step arrows pass 14/14; no broken links.
+- On a touch phone, tapping the top edge of a step dot and the corner of a "Full size" button both work.
