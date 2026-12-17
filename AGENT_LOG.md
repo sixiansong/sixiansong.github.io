@@ -1139,3 +1139,18 @@ Applied directly by Claude in the chat, from the owner's request: "全站的灰�
 **Checked or changed**
 
 - The same check at 1440 and 390 px now finds no grey text on any page; the home timeline, iRhythm page and tools page were looked at in the browser.
+
+## 2026-12-17 — Round 72: animated dots in the home page Experience list
+
+Applied directly by Claude in the chat, from the owner's request (screenshot of the Experience list): "这边点做成动效" — animate the dots.
+
+**Agent produced**
+
+- `index.html`, Experience timeline:
+  - When the list scrolls into view, the vertical line draws from top to bottom (1.3 s) and each coloured dot pops in as the line reaches it, with a thin ring in the dot's own colour rippling outwards. It plays once per visit. The text is never hidden.
+  - Pointing at a role enlarges its dot slightly, adds a soft halo in its colour and sends one ripple out.
+  - A short script at the end of the page starts the reveal (IntersectionObserver). Without the script, or with reduced motion turned on, the list shows as before with no movement; the hover halo still appears without animation.
+
+**Checked or changed**
+
+- Frames taken during the reveal show the dots appearing in order from Pfizer down to Zhongshan Hospital, and the end state matches the static list; hovering the Schneider role shows the halo. No console errors.
