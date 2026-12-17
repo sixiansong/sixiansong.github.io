@@ -36,6 +36,7 @@ h1{font-size:clamp(38px,5.6vw,64px);line-height:1.06;letter-spacing:-.025em;colo
 h1 .hl{color:var(--blue)}
 .lede{font-size:clamp(17px,2vw,20px);line-height:1.65;max-width:760px}
 .lede strong,.prose strong,.finding p strong{color:var(--ink);font-weight:600}
+html[data-reading] .spread .lede + .lede{margin-top:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-size:15.5px;font-weight:600;min-height:48px;transition:background .25s,color .25s,border-color .25s}
 .btn:hover .arr{animation:bounce .7s ease infinite}
@@ -188,6 +189,7 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
     <a class="back-all" href="../index.html#work">&larr; All work</a>
     <div class="spread landscape"><div class="copy-column"><p class="eyebrow">Data storytelling &middot; Course team project</p>
     <h1>Has iRhythm strengthened <span class="hl">its AI governance?</span></h1>
+    <p class="lede">Our answer: iRhythm&rsquo;s AI risk disclosures became more detailed over time, but public records are not enough to show that its AI controls work in practice.</p>
     <p class="lede">For BDI 513 Data Storytelling, our team studied <strong>iRhythm Technologies</strong>, whose Zio heart monitor relies on an FDA-cleared deep-learning algorithm to read ECG signals. We asked when regulatory concerns became public, <strong>how investors reacted</strong>, how the company&rsquo;s annual reports describe <strong>AI risk</strong>, and who oversees its AI.</p>
     </div><figure>
       <div class="shot chart-shot"><img src="../images/irhythm-ai-governance/fda-letter-window-2023.png" width="1548" height="1052" loading="eager" alt="Line chart of daily closes from May 16 to June 9, 2023, indexed to May 30: after the FDA warning-letter 8-K on May 30, iRhythm (navy) falls to about 87 by June 2 while the S&amp;P 500 (orange) rises to about 102."></div>
