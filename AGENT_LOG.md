@@ -1154,3 +1154,24 @@ Applied directly by Claude in the chat, from the owner's request (screenshot of 
 **Checked or changed**
 
 - Frames taken during the reveal show the dots appearing in order from Pfizer down to Zhongshan Hospital, and the end state matches the static list; hovering the Schneider role shows the halo. No console errors.
+
+## 2026-12-17 — Round 73: new text on the eight home page cards
+
+Applied directly by Claude in the chat, from the owner's exact wording for each card. Only text in `index.html` changed; styles, structure, colours, layout and the rails are untouched.
+
+**Asked and produced** (HTML copied as given)
+
+1. Pfizer daily report: description now "I built a tool that turns the daily sales export into the **report my manager uses every morning**."
+2. BenHealth: headline "Self-paid vaccines / carry the market"; figure "93.5%", caption "self-paid share of / 2030 value (simulated)"; description "I helped collect **vaccine dose data** for a model of China's vaccine market to 2030."
+3. Schneider: headline "Policy is deciding / where labs get built"; figure "2×", caption "ICL testing market, / 2021 to 2025 forecast"; description "I researched healthcare policies and market data for **Schneider's sales team**."
+4. DTP: title "Weekly pharmacy sales report"; description "My Windows app turns two weekly workbooks into one report, **checked before export**."
+5. Becker's: figure "3.6×", caption "higher change rate / in flagged records".
+6. Machine translation: description "I led a five-person study of machine translation in finance. It won a **national First Prize**."
+7. iRhythm: caption "vs. the market around / the FDA warning letter"; screen-reader text "The stock fell 8.0 percentage points behind the market around the FDA warning letter"; description "I measured how the stock reacted to the FDA letter. Our team also traced its **AI risk disclosures**."
+8. College-Town: figure "+7.6%", caption "UIUC, the fastest / rise of 11 campuses"; description "I built a website that answers ten questions about **35,442 home sales**, computed live from the data."
+
+Each new figure matches its project page (93.5% of 2030 value; the 2025 forecast double the 2021 ICL market; 3.6× more title changes; UIUC +7.6%; five-person team and national first prize).
+
+**Checked or changed**
+
+- At 1280 and 390 px (fourth cards opened with the More work buttons): every description is at most two lines, every title one line, and on the Projects cards the figure and caption stay clear of the graphic on the right.
