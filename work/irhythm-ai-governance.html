@@ -98,6 +98,31 @@ table.data td.num{color:var(--ink);font-weight:600}
 table.data td.date{white-space:nowrap;color:var(--ink)}
 .ev{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;border-radius:999px;background:var(--tag);color:var(--deep);font-size:13px;font-weight:700}
 .ev.reg{background:#22358f;color:#fff}
+/* Event table: pointing at it draws comparison bars under the numbers; the row under the pointer lights up */
+table.events tbody tr{transition:background-color .18s ease}
+table.events tbody td{transition:color .18s ease}
+table.events .ev{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease}
+table.events td.num{position:relative}
+table.events td.num::after{content:"";position:absolute;right:16px;top:41px;height:4px;width:calc((100% - 32px) * var(--v,0));border-radius:2px;background:rgba(34,53,143,.2);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.2,.7,.2,1),background-color .18s ease;pointer-events:none}
+table.events td.vol::after{background:rgba(14,126,168,.24)}
+table.events th.num{transition:color .18s ease,box-shadow .18s ease}
+table.events.is-on td.num::after{transform:scaleX(1)}
+table.events.is-on tbody tr:nth-child(2) td.num::after{transition-delay:.04s,0s}
+table.events.is-on tbody tr:nth-child(3) td.num::after{transition-delay:.08s,0s}
+table.events.is-on tbody tr:nth-child(4) td.num::after{transition-delay:.12s,0s}
+table.events.is-on tbody tr:nth-child(5) td.num::after{transition-delay:.16s,0s}
+table.events[data-col="5"] th:nth-child(5),table.events[data-col="6"] th:nth-child(6),table.events[data-col="7"] th:nth-child(7){color:#22358f;box-shadow:inset 0 -2px 0 #22358f}
+table.events[data-col="7"] th:nth-child(7){color:#0a6d93;box-shadow:inset 0 -2px 0 #0e7ea8}
+table.events[data-col="5"] td:nth-child(5)::after,table.events[data-col="6"] td:nth-child(6)::after{background:rgba(34,53,143,.5)}
+table.events[data-col="7"] td:nth-child(7)::after{background:rgba(14,126,168,.55)}
+table.events tbody tr.is-on{background:#eef3fc}
+table.events tbody tr.central.is-on{background:#ffeed6}
+table.events tbody tr.is-on td{color:var(--ink)}
+table.events tbody tr.is-on .ev{transform:scale(1.14);box-shadow:0 0 0 4px rgba(34,53,143,.14)}
+table.events tbody tr.is-on .ev:not(.reg){box-shadow:0 0 0 4px rgba(10,93,128,.14)}
+table.events tbody tr.is-on td.num::after{background:#22358f}
+table.events tbody tr.is-on td.vol::after{background:#0e7ea8}
+@media (prefers-reduced-motion:reduce){table.events *,table.events td.num::after{transition:none!important}}
 table.gov{min-width:700px}
 table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 .timeline{margin-top:30px;border-top:1px solid var(--line)}
@@ -164,14 +189,14 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
     <h2>What became public, and how the stock reacted</h2>
     <p class="prose">We dated <strong>five disclosures</strong> from their SEC filings and measured iRhythm&rsquo;s stock (IRTC) against the market over the same three-day window. Four of the five events are regulatory; the first, an earnings guidance cut, is there for comparison.</p>
     <div class="tablebox">
-      <table class="data">
+      <table class="data events">
         <thead><tr><th></th><th>Day 0</th><th>What became public</th><th>Filing</th><th class="num">3-day, vs. market</th><th class="num">3-day, market model</th><th class="num">Day 0 volume</th></tr></thead>
         <tbody>
-          <tr><td><span class="ev">A</span></td><td class="date">Nov 2, 2022</td><td>Guidance cut for Zio AT &mdash; earnings, not regulatory</td><td>Earnings release</td><td class="num">&minus;12.6%</td><td class="num">&minus;10.7%</td><td class="num">4.8&times;</td></tr>
-          <tr><td><span class="ev reg">B</span></td><td class="date">May 5, 2023</td><td>Justice Department subpoena</td><td>10-Q, same evening as earnings</td><td class="num">&minus;5.1%</td><td class="num">&minus;5.8%</td><td class="num">2.3&times;</td></tr>
-          <tr class="central"><td><span class="ev reg">C</span></td><td class="date">May 31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">&minus;8.0%</td><td class="num">&minus;7.9%</td><td class="num">2.1&times;</td></tr>
-          <tr><td><span class="ev reg">C2</span></td><td class="date">Jun 6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">&minus;3.2%</td><td class="num">&minus;3.0%</td><td class="num">5.6&times;</td></tr>
-          <tr><td><span class="ev reg">D</span></td><td class="date">Aug 2, 2024</td><td>New FDA Form 483s</td><td>10-Q, same evening as earnings</td><td class="num">&minus;12.7%</td><td class="num">&minus;10.1%</td><td class="num">3.7&times;</td></tr>
+          <tr><td><span class="ev">A</span></td><td class="date">Nov 2, 2022</td><td>Guidance cut for Zio AT &mdash; earnings, not regulatory</td><td>Earnings release</td><td class="num">&minus;12.6%</td><td class="num">&minus;10.7%</td><td class="num vol">4.8&times;</td></tr>
+          <tr><td><span class="ev reg">B</span></td><td class="date">May 5, 2023</td><td>Justice Department subpoena</td><td>10-Q, same evening as earnings</td><td class="num">&minus;5.1%</td><td class="num">&minus;5.8%</td><td class="num vol">2.3&times;</td></tr>
+          <tr class="central"><td><span class="ev reg">C</span></td><td class="date">May 31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">&minus;8.0%</td><td class="num">&minus;7.9%</td><td class="num vol">2.1&times;</td></tr>
+          <tr><td><span class="ev reg">C2</span></td><td class="date">Jun 6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">&minus;3.2%</td><td class="num">&minus;3.0%</td><td class="num vol">5.6&times;</td></tr>
+          <tr><td><span class="ev reg">D</span></td><td class="date">Aug 2, 2024</td><td>New FDA Form 483s</td><td>10-Q, same evening as earnings</td><td class="num">&minus;12.7%</td><td class="num">&minus;10.1%</td><td class="num vol">3.7&times;</td></tr>
         </tbody>
       </table>
     </div>
@@ -259,5 +284,38 @@ table.gov td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
     <p class="course">A team project for BDI 513 Data Storytelling at UIUC (Fall 2026). Prices: Wolfram FinancialData and Yahoo Finance, cross-checked with Stooq and FRED. Filings: SEC EDGAR.</p>
   </div>
 </footer>
+<script>
+(function(){
+  var t=document.querySelector('table.events');if(!t)return;
+  var groups={ret:[],vol:[]};
+  t.querySelectorAll('tbody td.num').forEach(function(td){
+    var v=Math.abs(parseFloat(td.textContent.replace('\u2212','-')));
+    if(!isNaN(v))groups[td.classList.contains('vol')?'vol':'ret'].push([td,v]);
+  });
+  Object.keys(groups).forEach(function(k){
+    var m=Math.max.apply(null,groups[k].map(function(x){return x[1]}));
+    groups[k].forEach(function(x){x[0].style.setProperty('--v',(x[1]/m).toFixed(3))});
+  });
+  var row=null,cell=null,last='mouse';
+  function setRow(r){if(row===r)return;if(row)row.classList.remove('is-on');row=r;if(r)r.classList.add('is-on')}
+  function setCol(c){c=c&&c.classList.contains('num')?c.cellIndex+1:0;if(c)t.setAttribute('data-col',c);else t.removeAttribute('data-col')}
+  function off(){t.classList.remove('is-on');setRow(null);setCol(null);cell=null}
+  t.addEventListener('pointerdown',function(e){last=e.pointerType});
+  t.addEventListener('pointerover',function(e){
+    if(e.pointerType==='touch')return;
+    var c=e.target.closest('td,th');
+    t.classList.add('is-on');
+    setRow(c&&c.tagName==='TD'?c.parentNode:null);setCol(c);
+  });
+  t.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')off()});
+  t.addEventListener('click',function(e){
+    if(last!=='touch')return;
+    var c=e.target.closest('tbody td');if(!c)return;
+    if(c===cell){off();return}
+    cell=c;t.classList.add('is-on');setRow(c.parentNode);setCol(c);
+  });
+  document.addEventListener('click',function(e){if(row&&!t.contains(e.target))off()});
+})();
+</script>
 </body>
 </html>

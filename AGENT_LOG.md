@@ -1090,3 +1090,21 @@ Applied directly by Claude in the chat, from the owner's written instructions.
 **Checked or changed**
 
 - Home page rails and Projects checks pass; all 11 pages at 320 to 1440 px without sideways scrolling; site crawl without broken links.
+
+## 2026-12-17 — Round 69: the iRhythm event table reacts to the pointer
+
+Applied directly by Claude in the chat, from the owner's request (screenshot of the five-event table): "这边做交互，放上去有反应" — make the table interactive so it responds when the pointer is on it.
+
+**Agent produced**
+
+- `work/irhythm-ai-governance.html`, the table of events A to D (now `table.data.events`):
+  - Pointing at the table draws a thin bar under every number, row by row. The bar length is the size of the move: the two return columns share one scale (largest is D, −12.7%), the volume column has its own (largest is C2, 5.6×). The bars retract when the pointer leaves, so the table at rest looks as before.
+  - The row under the pointer gets a light blue background (deeper cream for the highlighted row C), its text turns solid black, its letter badge grows slightly with a ring, and its bars turn solid navy (teal for volume).
+  - Pointing at a number column also underlines that column's header and darkens that column's bars in every row, so one measure can be compared across the five events.
+  - On a phone, a tap on a row does the same; a second tap on the same cell or a tap outside the table clears it. Sideways scrolling of the table is unaffected.
+  - With reduced motion turned on, the bars and highlights change without animation. Bar lengths are read from the numbers in the table by a short script at the end of the page; without it the table is simply static.
+
+**Checked or changed**
+
+- Hover on rows A, C and D at 1440 px and taps at 390 px (touch) behave as described, with no console errors; bars stay inside their cells.
+- All 11 pages at 320 to 1440 px without sideways scrolling; every enlarged-image view still opens and closes.
