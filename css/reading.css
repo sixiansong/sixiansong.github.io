@@ -265,3 +265,5 @@ html[data-reading=weekly] .sequence .step-row{grid-template-columns:26% minmax(0
 
 /* The deck's own chart image is 1680 px wide: shown no wider than 840 px, it stays sharp on high-density screens. */
 [data-reading=heart] main figure.native-2x{max-width:840px}
+/* The name in the top bar is underlined on hover, as on the earlier version of the site */
+html[data-reading] nav .name:hover{text-decoration:underline;text-decoration-color:#1747c4;text-decoration-thickness:2px;text-underline-offset:.2em}
