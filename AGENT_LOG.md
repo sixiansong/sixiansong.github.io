@@ -1108,3 +1108,16 @@ Applied directly by Claude in the chat, from the owner's request (screenshot of 
 
 - Hover on rows A, C and D at 1440 px and taps at 390 px (touch) behave as described, with no console errors; bars stay inside their cells.
 - All 11 pages at 320 to 1440 px without sideways scrolling; every enlarged-image view still opens and closes.
+
+## 2026-12-17 — Round 70: the name in the top bar is underlined again on hover
+
+Applied directly by Claude in the chat. The owner asked why the underline that the earlier version showed when pointing at the name "Sixian Song" was gone.
+
+**Agent produced**
+
+- Cause: the earlier pages took the hover underline from `css/site.css` (`.brand:hover`: 2 px underline in #1747c4, offset 0.2em). The home page rebuilt in Round 38, Personal tools and the four reading pages (Becker's, College-Town, iRhythm, machine translation) do not load that rule, so their name had no hover state.
+- Added the same underline: `.brand:hover` in `index.html`, `.nav-name:hover` in `tools.html`, and `html[data-reading] nav .name:hover` at the end of `css/reading.css` (now `?v=70` on the seven pages that load it). Pages that already had it (Pfizer daily, DTP, novel library, and the Schneider and vaccine pages in their own colours) are unchanged.
+
+**Checked or changed**
+
+- Pointing at the name on all 11 pages now underlines it; size, colour and layout of the name are otherwise unchanged.
