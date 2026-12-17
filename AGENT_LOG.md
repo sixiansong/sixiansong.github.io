@@ -1257,3 +1257,14 @@ Applied directly by Claude in the chat. The owner asked why "Pneumococcal conjug
 **Checked or changed**
 
 - At 600, 1024 and 1280px, all 14 names sit on one line; at 320 to 390px only Japanese encephalitis, Meningococcal polysaccharide and Pneumococcal conjugate (PCV13) wrap, and no tag is left alone. No sideways scrolling at any width and no console errors.
+
+## 2026-12-17 — Round 79: iRhythm answer line, DTP "Before the tool"
+
+Applied by Claude in the chat; the owner reviewed screenshots before the commit. Text only, in the owner's words.
+
+- `work/irhythm-ai-governance.html`: under the title and before the intro paragraph, a new paragraph in the same intro style: "Our answer: iRhythm's AI risk disclosures became more detailed over time, but public records are not enough to show that its AI controls work in practice." One page rule adds 12px between the two intro paragraphs; otherwise they would touch.
+- `work/dtp-weekly-report.html`: a new section "Before the tool" between "About the tool" and "The key rule", built like its neighbours: "Before the tool, the report was made by hand every week: the numbers were prepared in Excel, then copied into the think-cell charts of a 17-slide PowerPoint deck, for the whole country and each key province." No time figures added.
+
+**Checked or changed**
+
+- Both pages at 1280 and 390 px without sideways scrolling; section order on the DTP page is About the tool, Before the tool, The key rule, How it works.
