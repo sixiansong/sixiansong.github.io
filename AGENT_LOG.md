@@ -1280,3 +1280,23 @@ Applied by Claude in the chat after the owner approved a written plan ("按建�
 **Checked or changed**
 
 - All three pages at 1280 and 390 px without sideways scrolling or console errors.
+
+## 2026-12-17 — Round 81: sharper images, especially in the large view
+
+Applied directly by Claude in the chat. The owner noted that some images were still not sharp enough, especially after opening the large view.
+
+**Agent produced**
+
+- Measured every image on all pages at 1512 px with 2× pixel density, inline and in the large view (image pixels per screen pixel; 1.0 is fully sharp on a Retina screen). Rebuilt the ones below about 0.9 wherever a sharper source exists:
+  - Novel library: the two note animations were recorded again at 2.8× (in slow motion, so they stay smooth): 1074 → 2150 px wide, 0.51 → 1.02. The image-viewer animation likewise: 1968 → 2816 px, 0.70 → 1.00. The library screenshot was made from the 2880 px original: 1600 → 2880 px, 0.57 → 1.02. The save animation now uses its full 2560 px frames: 0.70 → 0.91. Same framing and content as before.
+  - DTP: the Step 3 export picture was rendered again at 2× from its source page: 2059 → 2944 px, 0.70 → 1.00.
+  - Pfizer daily report: the "background" slide and the before/after result graphic were only 1920 px video frames. Both were redrawn at 3840 px with the same fonts (Lora and Inter), text, colours and layout, checked against the originals by overlay: 0.65 → 1.30.
+- Updated the width/height attributes (same aspect ratios, so no layout change) and the `?v=` numbers of every replaced file.
+
+**Not changed (no sharper source)**
+
+- iRhythm's two charts (1548 and 1680 px) are the largest versions in the team deck, so they still soften in the large view (about 0.6). The pivot-table screenshot on the Pfizer page is a 1920 px frame of the original screen recording (0.65). The Pfizer step animations (0.84–0.91) and the DTP step 1–2 pictures (0.93) are close to sharp and were left as they are.
+
+**Checked or changed**
+
+- All 11 pages at 320 to 1440 px without sideways scrolling; every large view opens and closes at 1512 and 390 px; the Pfizer step arrows pass 14/14.
