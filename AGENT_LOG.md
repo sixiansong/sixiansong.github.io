@@ -1121,3 +1121,21 @@ Applied directly by Claude in the chat. The owner asked why the underline that t
 **Checked or changed**
 
 - Pointing at the name on all 11 pages now underlines it; size, colour and layout of the name are otherwise unchanged.
+
+## 2026-12-17 — Round 71: grey text made solid black (#111) across the site
+
+Applied directly by Claude in the chat, from the owner's request: "全站的灰色文字（公司名、日期、页脚等）都改成纯黑 #111" — every grey text on the site (company names, dates, footers and so on) becomes solid black #111.
+
+**Agent produced**
+
+- Found the grey text by rendering all 11 pages at 1440 and 390 px and listing every text whose colour is a grey or blue-grey (not black and not a deliberate accent colour) on a light background, then traced each one to its rule.
+- `index.html`: the grey colour variables `--ink-2`, `--muted`, `--faint` and `--copy`, plus the fixed greys on the internship captions and the "1–3 of 4" counters, are now #111. This covers the company names and dates in Experience, the nav links, the intro, card text, skills, languages and the footer. `css/hierarchy.css` (the emphasised card figures, breadcrumb and captions) likewise; now `?v=71`.
+- `tools.html`: every grey text colour (nav, breadcrumb and its separator, intro, card text, the labels in the browser drawing, back link, footer) is #111.
+- Becker's, College-Town and iRhythm pages: `--body` and `--muted` are #111, and so is the course credit in the footer.
+- Machine-translation page: chips, publication details, credit and footer are #111.
+- `css/reading.css` (`?v=71` on the seven pages that load it): the shared text and quiet colours, the lede, figure source lines, the Becker's chart figures, the Schneider hero footnote, the vaccine page's result and note lines, and the DTP page's note are #111.
+- Kept as they are, because they are accent colours rather than grey: the blue eyebrows, highlighted words and numbers, the green text and figures on the Schneider page, the dark navy headings and tables on the vaccine page, and white text on dark bars or boxes. Timeline dots and other non-text greys (lines, dots, chart bars) are unchanged.
+
+**Checked or changed**
+
+- The same check at 1440 and 390 px now finds no grey text on any page; the home timeline, iRhythm page and tools page were looked at in the browser.
