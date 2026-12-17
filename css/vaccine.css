@@ -255,3 +255,6 @@
   .vac #vm-table-body tr.total:hover > *{background:#e8eafa}
 }
 @media (prefers-reduced-motion:reduce){.vac #vm-table-body tr > *,.vac #vm-table-body .cls-tag{transition:none}}
+/* Vaccine names stay on one line with their class tag */
+@media (min-width:600px){.vac #vm-table-body th{white-space:nowrap}}
+.vac #vm-table-body .name-end{white-space:nowrap}

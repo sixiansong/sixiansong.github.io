@@ -284,11 +284,18 @@
           var last = YEARS.length - 1;
           rows.forEach(function (r, k) {
             var tr = document.createElement('tr');
-            var th = cell('th', r.vaccine, '', { scope: 'row' });
+            // The last word of the name and the class tag stay together if the name has to wrap
+            var words = r.vaccine.split(' ');
+            var lastWord = words.pop();
+            var th = cell('th', words.length ? words.join(' ') + ' ' : '', '', { scope: 'row' });
+            var nameEnd = document.createElement('span');
+            nameEnd.className = 'name-end';
+            nameEnd.textContent = lastWord;
             var tag = document.createElement('span');
             tag.className = 'cls-tag' + (r.cls === 'Class I' ? ' grey' : '');
             tag.textContent = r.cls === 'Class I' ? 'I' : 'II';
-            th.appendChild(tag);
+            nameEnd.appendChild(tag);
+            th.appendChild(nameEnd);
             tr.appendChild(th);
             tr.appendChild(cell('td', money(m.val[k][0], s)));
             tr.appendChild(cell('td', money(m.val[k][last], s)));
